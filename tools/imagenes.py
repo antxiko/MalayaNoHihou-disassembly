@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Las imagenes de la web, pintadas EJECUTANDO el cartucho en tools/malaya_run.py: nada se dibuja a mano.
+
+  pantallas   cada entrada del mundo montada con la rutina del juego (b0:55C4: casillas, paleta de su zona,
+              objetos) y fotografiada del V9938: work/pantallas/NNN.png (256 x 144, la zona de juego)
+  mapa        el mosaico de las 508 entradas, 10 por fila como las recorre el juego (b0:5627): work/mapa.png
+
+Uso:  imagenes.py pantallas | mapa
+"""
+import os
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(AQUI)
+sys.path.insert(0, AQUI)
+import formatos as F  # noqa: E402
+
+SAL = os.path.join(RAIZ, "work", "pantallas")
+
+
+def pantallas():
+    from malaya_run import Malaya
+    os.makedirs(SAL, exist_ok=True)
+    g = Malaya()
+    g.arranca()
+    g.cuadros(300)
+    g.botones = {0}
+    g.cuadros(5)
+    g.botones = set()
+    g.cuadros(1500)                                 # ya en la partida: marcador y patrones cargados
+    m = [e for e in F.mundo() if not e.get("fin")]
+    for i, e in enumerate(m):
+        g.mem[0xCC8E] = e["dir"] & 255
+        g.mem[0xCC8F] = e["dir"] >> 8
+        try:
+            g.rutina(0x55C4)
+            g.rutina(0x5934)                        # aparece: la paleta sin oscuridad
+        except Exception as ex:                    # noqa: BLE001
+            print("b1:%04X %s" % (e["dir"], ex))
+            continue
+        g.foto(sprites=True).crop((0, 0, 256, 144)).save(os.path.join(SAL, "%03d.png" % i))
+    print("%d pantallas" % len(m))
+
+
+def mapa():
+    from PIL import Image
+    m = [e for e in F.mundo() if not e.get("fin")]
+    filas = (len(m) + 9) // 10
+    im = Image.new("RGB", (2560, filas * 144))
+    for i in range(len(m)):
+        ruta = os.path.join(SAL, "%03d.png" % i)
+        if os.path.exists(ruta):
+            im.paste(Image.open(ruta), ((i % 10) * 256, (i // 10) * 144))
+    im.save(os.path.join(RAIZ, "work", "mapa.png"))
+    im.resize((640, filas * 36)).save(os.path.join(RAIZ, "work", "mapa_peq.png"))
+
+
+if __name__ == "__main__":
+    {"pantallas": pantallas, "mapa": mapa}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()

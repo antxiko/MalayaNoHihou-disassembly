@@ -275,17 +275,17 @@ C 0x51F7 la espera entre letras
 L 0x520D espera_letra Espera B cuadros (cortando con una tecla si 0xCCE8)
 L 0x521F letra Una letra o una orden del texto
 C 0x5227 0x00: fin
-C 0x522D 0xFF: cambia a las letras grandes de dibujo (0xCCE2)
-C 0x5232 0xFC n: repite el texto n veces
+C 0x522D 0xFF: entra o sale de las piezas de dibujo (0xCCE2)
+C 0x5232 0xFC n: la letra de detras n veces
 C 0x5240 0xFE: la ventana de siempre
 C 0x5245 0xFD x y w h: una ventana
 C 0x524A 0xFB: guarda la ventana
 C 0x524F 0xFA: borra la ventana guardada
 C 0x5254 0xF8: con o sin espera
-C 0x5259 0xF7: hiragana / katakana
+C 0x5259 0xF7: katakana / hiragana (empieza en hiragana)
 C 0x525E 0xF6: guarda el cursor
 C 0x5263 0xF5: vuelve al cursor guardado
-C 0x5268 0xF3: letras de 16 x 16
+C 0x5268 0xF3: letras con sombra
 C 0x526D 0xF2 n: velocidad
 C 0x5272 0xF1: con o sin ruido de maquina
 C 0x5277 0xF0: se puede cortar con una tecla
@@ -294,12 +294,12 @@ C 0x5281 0xED: vuelve al cursor y borra
 C 0x5286 0x0D: linea nueva
 C 0x528B 0xF4: pausa de 40 cuadros
 C 0x5292 una letra: la pinta, suena y espera
-C 0x529B repitiendo: vuelve al principio
+C 0x529B repitiendo: vuelve a la letra marcada (0xCD6A)
 L 0x52B2 ruido_letra El efecto 1 por cada letra (si estan las dos banderas)
 L 0x52C4 cuadros_por_letra B = la espera de cada letra (0xCCE6), 0 sin espera
 L 0x52D0 corta_texto CF si se puede cortar y se pulsa algo
 L 0x52DC texto_linea 0x0D: vuelve a la X de la ventana, 16 puntos mas abajo
-L 0x52F2 texto_repite 0xFC n
+L 0x52F2 texto_repite 0xFC n: marca la letra de detras para pintarla n veces
 L 0x52FE texto_letras_dibujo 0xFF
 L 0x5304 texto_guarda_ventana 0xFB
 L 0x5315 texto_vuelve_y_borra 0xED
@@ -310,7 +310,7 @@ L 0x534D texto_kana 0xF7
 L 0x5352 texto_guarda_cursor 0xF6
 L 0x5367 texto_vuelve_cursor 0xF5
 L 0x536D vuelve_cursor Recupera el cursor y la ventana guardados con 0xF6
-L 0x5380 texto_grandes 0xF3
+L 0x5380 texto_sombra 0xF3
 L 0x5385 texto_velocidad 0xF2 n
 L 0x538D texto_ruido 0xF1
 L 0x5392 texto_cortable 0xF0
@@ -322,14 +322,14 @@ L 0x53C7 texto_ventana 0xFD x y w h
 L 0x53EC byte_por_8 A = (HL) * 8; HL avanza (sin uso)
 L 0x53F2 pinta_letra Pinta la letra de (HL) en DE y avanza 8 a la derecha
 C 0x53F9 las de dibujo: su numero + 0x80, con HMMC
-C 0x5416 grandes?
+C 0x5416 con sombra?
 C 0x541E las normales con LMMC (dos puntos por byte)
 C 0x5435 detras 0xDE/0xDF (tenten, maru): van encima de la misma
-L 0x543F letra_grande La letra al doble: la pinta pequena en (0xC8, 0xE0) y la copia agrandada
+L 0x543F letra_con_sombra La letra con sombra: en (0xC9, 0xE1) con el color 1, encima en (0xC8, 0xE0) con su color, y el bloque a su sitio
 L 0x548F x_mas_8 D + 8
 L 0x5494 ajusta_tenten 0x7E/0x7F (tenten, maru) suben un poco y vuelven 8 atras
 L 0x54A3 dir_letra HL = la letra A en b5:A000 (32 bytes cada una)
-L 0x54B5 numero_de_letra El codigo del texto -> la letra de la fuente: 0x20-0x5F -> 0-0x3F, 0xA0-0xDF -> 0x40-0x7F (+0x60 en hiragana)
+L 0x54B5 numero_de_letra El codigo del texto -> la letra de la fuente: 0x20-0x5F -> 0-0x3F, 0xA0-0xDF -> 0x40-0x7F (hiragana; +0x60 en katakana)
 L 0x54DE marco_de_ventana Pinta el marco de la ventana 0xCCC2/0xCCC4
 L 0x54F5 quita_ventana Si hay ventana pintada (0xCCC1), repone lo de debajo (b0:56CF)
 L 0x5506 limpia_ventana Rellena la ventana con 0x11 (sin uso)
@@ -1010,7 +1010,7 @@ C 0x549E y 8 a la izquierda: sobre la letra de antes
 C 0x54B5 menos de 0x20: codigo de control
 C 0x54C6 0x20-0x5F: las 64 primeras
 C 0x54CA 0xA0-0xDF: los kana
-C 0x54D2 hiragana: 0x60 mas alla
+C 0x54D2 katakana: 0x60 mas alla
 C 0x54DE la esquina de arriba a la izquierda del marco
 C 0x54E5 el ancho del marco: 2 * ancho + 1
 C 0x54EF hay ventana pintada
@@ -1197,7 +1197,7 @@ C 0x7377 una tanda por golpe
 C 0x737C ni sin nivel
 C 0x7394 cuantos salen
 C 0x7398 sus recorridos
-C 0x518C sin letras grandes, katakana, sin cortar, sin repetir
+C 0x518C sin letras de dibujo, hiragana, sin sombra, sin cortar, sin repetir
 C 0x51A9 la ventana
 C 0x51C7 el cursor en puntos
 C 0x7F5D la letra n
@@ -1688,3 +1688,8 @@ C 0x754B el resto vacios (0xA8)
 C 0x754D 8 a la derecha
 C 0x7556 sin golpe ni bomba
 C 0x755D los 6 disparos
+D 0x4000 0x4004 cabecera La cabecera del cartucho: "AB" y la direccion de INIT (0x4026)
+D 0x4408 0x440B colores_vidas Los colores (nibbles) que pone b0:43A9 al acabar la partida
+D 0x4CC1 0x4CC3 salto_4CC1 `ld a,0`: los dos bytes que salta el `jr` de b0:4CBF; no se ejecutan
+D 0x51E4 0x51E6 salto_51E4 Los dos bytes que salta el `jr` de b0:51E2; no se ejecutan
+D 0x7A0B 0x7A17 teclas_sin_uso Tres entradas de teclas (fila y mascara, `jr` a b0:7A17) que nadie llama

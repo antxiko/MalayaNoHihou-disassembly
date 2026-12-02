@@ -384,3 +384,103 @@ L 0xAAFC olvida_casi_todo Borra los registros de la memoria salvo los especiales
 C 0xAB07 especial?
 C 0xAB0E borrado
 L 0xAAE9 sube_lineas YMMM de B lineas a la Y 0xFC
+D 0x8A50 0x8A59 descriptor_8A50 Descriptor de objeto que carga b1:8A3E (para crea_objeto_0)
+D 0x8A73 0x8A7D descriptor_8A73 Descriptor de objeto que carga b1:8A6C (para crea_objeto)
+D 0x8A8A 0x8A94 descriptor_8A8A Descriptor de objeto que carga b1:8A83 (para crea_objeto)
+D 0x8AA1 0x8AAF descriptor_8AA1 Descriptor de objeto que carga b1:8A9A (para crea_objeto_0)
+D 0x8B26 0x8B4A recorrido_8B26 Recorrido que carga b1:8B14 (para guarda_recorrido)
+D 0x8B53 0x8B61 descriptor_8B53 Descriptor de objeto que carga b1:8B4C (para crea_objeto_0)
+D 0x8C62 0x8C73 descriptor_8C62 Descriptor de objeto que carga b1:8C5B (para crea_objeto)
+D 0x8C89 0x8C9A descriptor_8C89 Descriptor de objeto que carga b1:8C7F (para crea_objeto)
+D 0x8D2A 0x8D2E datos_8D2A Datos que carga b1:8CD7
+D 0x8D2E 0x8D40 recorrido_8D2E Recorrido que carga b1:8D0C (para guarda_recorrido)
+D 0x8D4C 0x8D5C descriptor_8D4C Descriptor de objeto que carga b1:8D42 (para crea_objeto_0)
+D 0x8E20 0x8E43 recorrido_8E20 Recorrido que carga b1:8DC7 (para guarda_recorrido)
+D 0x8E53 0x8E61 descriptor_8E53 Descriptor de objeto que carga b1:8E45 (para crea_objeto_0)
+D 0x8F47 0x8F55 descriptor_8F47 Descriptor de objeto que carga b1:8F3A (para crea_objeto_0)
+D 0x8F8F 0x8F98 descriptor_8F8F Descriptor de objeto que carga b1:8F82 (para crea_objeto_0)
+D 0x904D 0x9053 datos_904D Datos que carga b1:9036 (para recoge_si_es)
+D 0x9053 0x9059 datos_9053 Datos que carga b1:902E (para recoge_si_es)
+D 0x9059 0x906A descriptor_9059 Descriptor de objeto que carga b1:9023 (para crea_objeto_0)
+D 0x9122 0x9128 recorrido_9122 Recorrido que carga b1:90C6 (para guarda_recorrido)
+D 0x9128 0x913F datos_9128 Datos que carga b1:90BC
+D 0x9157 0x9168 descriptor_9157 Descriptor de objeto que carga b1:9141 (para crea_objeto)
+D 0x920A 0x9210 datos_920A Datos que carga b1:9203 (para recoge_si_es)
+D 0x9210 0x9221 descriptor_9210 Descriptor de objeto que carga b1:91EE (para crea_objeto)
+D 0x92B2 0x92BC tabla_92B2 Tabla de recorridos que carga b1:91F4 (para pon_recorrido)
+D 0x92BC 0x92DA recorrido_92BC Recorrido que carga b1:914D (para guarda_recorrido)
+D 0x92DA 0x9303 recorrido_92DA Recorrido que carga b1:A785 (para guarda_recorrido)
+D 0x9317 0x931D datos_9317 Datos que carga b1:9310 (para recoge_si_es)
+D 0x931D 0x932E descriptor_931D Descriptor de objeto que carga b1:9305 (para crea_objeto)
+D 0x93A6 0x93C0 recorrido_93A6 Recorrido que carga b1:9363 (para guarda_recorrido)
+D 0x93E7 0x93ED datos_93E7 Datos que carga b1:93D0 (para recoge_si_es)
+D 0x93ED 0x93FE descriptor_93ED Descriptor de objeto que carga b1:93C2 (para crea_objeto)
+D 0x943B 0x9441 datos_943B Datos que carga b1:9434 (para recoge_si_es)
+D 0x9441 0x9452 descriptor_9441 Descriptor de objeto que carga b1:9420 (para crea_objeto)
+D 0x94FE 0x9512 tabla_94FE Tabla de recorridos que carga b1:9426 (para pon_recorrido)
+D 0x952C 0x9532 datos_952C Datos que carga b1:9525 (para recoge_si_es)
+D 0x9532 0x9543 descriptor_9532 Descriptor de objeto que carga b1:9514 (para crea_objeto)
+D 0x959B 0x95A7 recorrido_959B Recorrido que carga b1:957E (para guarda_recorrido)
+D 0x95B9 0x95CA descriptor_95B9 Descriptor de objeto que carga b1:95A9 (para crea_objeto)
+D 0x9679 0x967F datos_9679 Datos que carga b1:966D (para recoge_si_es)
+D 0x967F 0x9690 datos_967F Datos que carga b1:9660
+D 0x9759 0x976A descriptor_9759 Descriptor de objeto que carga b1:974D (para crea_objeto)
+D 0x97B0 0x97B6 datos_97B0 Datos que carga b1:97A9 (para recoge_si_es)
+D 0x97B6 0x97C7 descriptor_97B6 Descriptor de objeto que carga b1:979E (para crea_objeto)
+D 0x987F 0x988D descriptor_987F Descriptor de objeto que carga b1:9878 (para crea_objeto_0)
+D 0x98CE 0x98D4 datos_98CE Datos que carga b1:98C1 (para recoge_si_es)
+D 0x98D4 0x98E5 descriptor_98D4 Descriptor de objeto que carga b1:98B9 (para crea_objeto)
+D 0x991E 0x9924 datos_991E Datos que carga b1:9911 (para recoge_si_es)
+D 0x9924 0x9935 descriptor_9924 Descriptor de objeto que carga b1:9906 (para crea_objeto)
+D 0x9992 0x9998 datos_9992 Datos que carga b1:9970 (para recoge_si_es)
+D 0x9998 0x99A9 descriptor_9998 Descriptor de objeto que carga b1:995F (para crea_objeto)
+D 0x9A4F 0x9A5E descriptor_9A4F Descriptor de objeto que carga b1:9A48 (para crea_objeto)
+D 0x9AA3 0x9AB4 descriptor_9AA3 Descriptor de objeto que carga b1:9A90 (para crea_objeto)
+D 0x9B0B 0x9B11 datos_9B0B Datos que carga b1:9B04 (para recoge_si_es)
+D 0x9B11 0x9B22 descriptor_9B11 Descriptor de objeto que carga b1:9AF6 (para crea_objeto)
+D 0x9B64 0x9B6A datos_9B64 Datos que carga b1:9B5D (para recoge_si_es)
+D 0x9B6A 0x9B7B descriptor_9B6A Descriptor de objeto que carga b1:9B4F (para crea_objeto)
+D 0x9BEE 0x9BFF descriptor_9BEE Descriptor de objeto que carga b1:9BDB (para crea_objeto)
+D 0x9C8D 0x9C93 datos_9C8D Datos que carga b1:9C5B (para recoge_si_es)
+D 0x9C93 0x9CA4 descriptor_9C93 Descriptor de objeto que carga b1:9C50 (para crea_objeto)
+D 0x9D01 0x9D2E datos_9D01 Datos que carga b1:9CFD
+D 0x9D2E 0x9D35 datos_9D2E Datos que carga b1:9C83
+D 0x9D35 0x9D62 datos_9D35 Datos que carga b1:9CF7
+D 0x9D62 0x9D69 datos_9D62 Datos que carga b1:9C89
+D 0x9D7A 0x9D8B descriptor_9D7A Descriptor de objeto que carga b1:9D6B (para crea_objeto)
+D 0x9DC2 0x9DCE descriptor_9DC2 Descriptor de objeto que carga b1:9DB5 (para crea_objeto_0)
+D 0x9E68 0x9E91 recorrido_9E68 Recorrido que carga b1:9DF2 (para guarda_recorrido)
+D 0x9F9E 0x9FA1 datos_9F9E Datos que carga b1:9F7F
+D 0x9FA1 0x9FA4 datos_9FA1 Datos que carga b1:9F86
+D 0x9FA4 0x9FA7 datos_9FA4 Datos que carga b1:9F8D
+D 0x9FA7 0x9FAA datos_9FA7 Datos que carga b1:9ECE
+D 0x9FAA 0x9FC0 recorrido_9FAA Recorrido que carga b1:9ED3 (para guarda_recorrido)
+D 0x9FC0 0x9FCE recorrido_9FC0 Recorrido que carga b1:910F (para guarda_recorrido)
+D 0x9FCE 0x9FEE recorrido_9FCE Recorrido que carga b1:9F4C (para guarda_recorrido)
+D 0x9FF7 0xA004 descriptor_9FF7 Descriptor de objeto que carga b1:9FF0 (para crea_objeto_0)
+D 0xA03B 0xA040 descriptor_A03B Descriptor de objeto que carga b1:A02D (para crea_objeto_0)
+D 0xA276 0xA27A datos_A276 Datos que carga b1:A26C
+D 0xA2F8 0xA2FC datos_A2F8 Datos que carga b1:A284
+D 0xA374 0xA385 datos_A374 Datos que carga b1:A355 (para L_A34A)
+D 0xA5D9 0xA600 datos_A5D9 Datos que carga b1:A5BE (para guarda_recorrido2)
+D 0xA600 0xA633 recorrido_A600 Recorrido que carga b1:A54D (para guarda_recorrido)
+D 0xA633 0xA635 recorrido_A633 Recorrido que carga b1:A42B (para guarda_recorrido)
+D 0xA635 0xA662 recorrido_A635 Recorrido que carga b1:A442 (para guarda_recorrido)
+D 0xA662 0xA670 recorrido_A662 Recorrido que carga b1:A487 (para guarda_recorrido)
+D 0xA670 0xA67D recorrido_A670 Recorrido que carga b1:A4C8 (para guarda_recorrido)
+D 0xA67D 0xA6A9 recorrido_A67D Recorrido que carga b1:A504 (para guarda_recorrido)
+D 0xA6CB 0xA6D0 datos_A6CB Datos que carga b1:A6AB (para L_A34A)
+D 0xA6D0 0xA6DC datos_A6D0 Datos que carga b1:A3AF (para 05877h)
+D 0xA71D 0xA72E datos_A71D Datos que carga b1:A703 (para L_A34A)
+D 0xA7DB 0xA7EB datos_A7DB Datos que carga b1:A766
+D 0xA804 0xA815 datos_A804 Datos que carga b1:A7ED (para L_A34A)
+D 0xA8CA 0xA8EB recorrido_A8CA Recorrido que carga b1:A84D (para guarda_recorrido)
+D 0xA8EB 0xA8FF recorrido_A8EB Recorrido que carga b1:A88A (para guarda_recorrido)
+D 0xA92B 0xA939 descriptor_A92B Descriptor de objeto que carga b1:A924 (para crea_objeto_0)
+D 0xA968 0xA9F4 datos_A968 Datos que carga b1:AA41
+D 0xA9FD 0xAA0B descriptor_A9FD Descriptor de objeto que carga b1:A9F6 (para crea_objeto_0)
+D 0xAA87 0xAAC7 recorrido_AA87 Recorrido que carga b1:AA2D (para guarda_recorrido)
+D 0x9A9D 0x9AA3 restos_9A9D 6 bytes que nadie lee: ni `ld` ni palabra en la ROM los apunta (barrido de bytes)
+D 0xAC2C 0xAC3F firma Una firma en katakana de media anchura: "*ﾖｼﾀﾞ ﾏﾘｺ*No.43363*" (Yoshida Mariko); nadie la lee
+D 0xAC3F 0xBEE3 mundo El mundo: 508 entradas (separador 0xF0-0xFE con el mapa, pantalla y sus objetos); tools/formatos.py lo recorre entero
+F 0xAC2C 19

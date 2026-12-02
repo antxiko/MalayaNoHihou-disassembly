@@ -18,8 +18,10 @@
 l7880h:	equ 0x07880
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4000..0x4004  (4 bytes)
-DATA_4000:
+; DATOS cabecera: La cabecera del cartucho: "AB" y la direccion de INIT
+;   (0x4026)
+;   0x4000..0x4004  (4 bytes)
+DATA_cabecera:
 	defb 041h,042h,026h,040h	; 4000
 
 ; ======================================================================
@@ -475,8 +477,10 @@ L_43FA:
 	jp titulo		;4405   ; titulo: Vuelve aqui al acabar una partida
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4408..0x440b  (3 bytes)
-DATA_4408:
+; DATOS colores_vidas: Los colores (nibbles) que pone b0:43A9 al acabar la
+;   partida
+;   0x4408..0x440b  (3 bytes)
+DATA_colores_vidas:
 	defb 014h,047h,077h	; 4408
 
 ; ======================================================================
@@ -1712,8 +1716,10 @@ menu_con_salida:		; Menu: C opciones en las casillas de IY (desde DE); con la te
 	jr $+13		;4cbf
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4cc1..0x4cc3  (2 bytes)
-DATA_4CC1:
+; DATOS salto_4CC1: `ld a,0`: los dos bytes que salta el `jr` de b0:4CBF; no
+;   se ejecutan
+;   0x4cc1..0x4cc3  (2 bytes)
+DATA_salto_4CC1:
 	defb 018h,004h	; 4cc1
 
 ; ======================================================================
@@ -2518,7 +2524,7 @@ L_5175:
 prepara_texto:		; Banco 5 (la fuente), banderas del texto a cero, color C en 0xCC90 y la posicion DE (en cuadros de 8)
 	ld a,005h		;5187
 	call pon_banco		;5189   ; banco 5 en 0x8000
-	xor a			;518c   ; sin letras grandes, katakana, sin cortar, sin repetir
+	xor a			;518c   ; sin letras de dibujo, hiragana, sin sombra, sin cortar, sin repetir
 	ld (0cce2h),a		;518d
 	ld (0cce4h),a		;5190
 	ld (0cce5h),a		;5193
@@ -2565,8 +2571,9 @@ escribe_texto_sin_casa:		; Escribe el texto de 0xD4CB sin volver al banco 1 al a
 	jr $+5		;51e2
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x51e4..0x51e6  (2 bytes)
-DATA_51E4:
+; DATOS salto_51E4: Los dos bytes que salta el `jr` de b0:51E2; no se ejecutan
+;   0x51e4..0x51e6  (2 bytes)
+DATA_salto_51E4:
 	defb 00eh,00fh	; 51e4
 
 ; ======================================================================
@@ -2620,9 +2627,9 @@ L_5226:
 	ld b,000h		;5228
 	jr z,L_529B		;522a
 	inc hl			;522c
-	cp 0ffh		;522d   ; 0xFF: cambia a las letras grandes de dibujo (0xCCE2)
+	cp 0ffh		;522d   ; 0xFF: entra o sale de las piezas de dibujo (0xCCE2)
 	jp z,texto_letras_dibujo		;522f   ; texto_letras_dibujo: 0xFF
-	cp 0fch		;5232   ; 0xFC n: repite el texto n veces
+	cp 0fch		;5232   ; 0xFC n: la letra de detras n veces
 	jp z,texto_repite		;5234   ; texto_repite: 0xFC n
 	dec hl			;5237
 	ld a,(0cce2h)		;5238
@@ -2640,14 +2647,14 @@ L_5226:
 	jp z,texto_borra_ventana		;5251   ; texto_borra_ventana: 0xFA
 	cp 0f8h		;5254   ; 0xF8: con o sin espera
 	jp z,texto_espera		;5256   ; texto_espera: 0xF8
-	cp 0f7h		;5259   ; 0xF7: hiragana / katakana
+	cp 0f7h		;5259   ; 0xF7: katakana / hiragana (empieza en hiragana)
 	jp z,texto_kana		;525b   ; texto_kana: 0xF7
 	cp 0f6h		;525e   ; 0xF6: guarda el cursor
 	jp z,texto_guarda_cursor		;5260   ; texto_guarda_cursor: 0xF6
 	cp 0f5h		;5263   ; 0xF5: vuelve al cursor guardado
 	jp z,texto_vuelve_cursor		;5265   ; texto_vuelve_cursor: 0xF5
-	cp 0f3h		;5268   ; 0xF3: letras de 16 x 16
-	jp z,texto_grandes		;526a   ; texto_grandes: 0xF3
+	cp 0f3h		;5268   ; 0xF3: letras con sombra
+	jp z,texto_sombra		;526a
 	cp 0f2h		;526d   ; 0xF2 n: velocidad
 	jp z,texto_velocidad		;526f   ; texto_velocidad: 0xF2 n
 	cp 0f1h		;5272   ; 0xF1: con o sin ruido de maquina
@@ -2669,7 +2676,7 @@ L_5292:
 	call ruido_letra		;5295   ; ruido_letra: El efecto 1 por cada letra
 	call cuadros_por_letra		;5298   ; cuadros_por_letra: B = la espera de cada letra
 L_529B:
-	ld a,(0cce9h)		;529b   ; repitiendo: vuelve al principio
+	ld a,(0cce9h)		;529b   ; repitiendo: vuelve a la letra marcada (0xCD6A)
 	or a			;529e
 	jr z,L_52A8		;529f
 	dec a			;52a1
@@ -2723,7 +2730,7 @@ texto_linea:		; 0x0D: vuelve a la X de la ventana, 16 puntos mas abajo
 	add a,010h		;52ec
 	ld e,a			;52ee
 	jp L_5226		;52ef
-texto_repite:		; 0xFC n
+texto_repite:		; 0xFC n: marca la letra de detras para pintarla n veces
 	ld a,(hl)			;52f2   ; cuantas veces se repite
 	inc hl			;52f3
 	dec a			;52f4
@@ -2794,7 +2801,7 @@ vuelve_cursor:		; Recupera el cursor y la ventana guardados con 0xF6
 	ld (0ccc2h),hl		;537b
 	pop hl			;537e
 	ret			;537f
-texto_grandes:		; 0xF3
+texto_sombra:		; 0xF3
 	ld bc,0cce5h		;5380
 	jr texto_cambia		;5383
 texto_velocidad:		; 0xF2 n
@@ -2887,9 +2894,9 @@ L_5413:
 	inc hl			;5414
 	ret			;5415
 L_5416:
-	ld a,(0cce5h)		;5416   ; grandes?
+	ld a,(0cce5h)		;5416   ; con sombra?
 	or a			;5419
-	jr nz,letra_grande		;541a
+	jr nz,letra_con_sombra		;541a
 	ld a,(hl)			;541c
 L_541D:
 	push hl			;541d
@@ -2912,7 +2919,7 @@ L_541D:
 	jr c,L_541D		;543c
 L_543E:
 	ret			;543e
-letra_grande:		; La letra al doble: la pinta pequena en (0xC8, 0xE0) y la copia agrandada
+letra_con_sombra:		; La letra con sombra: en (0xC9, 0xE1) con el color 1, encima en (0xC8, 0xE0) con su color, y el bloque a su sitio
 	ld a,(hl)			;543f   ; la letra
 	push de			;5440
 	push de			;5441
@@ -2984,7 +2991,7 @@ L_54A7:
 	add hl,bc			;54b2
 	or a			;54b3
 	ret			;54b4
-numero_de_letra:		; El codigo del texto -> la letra de la fuente: 0x20-0x5F -> 0-0x3F, 0xA0-0xDF -> 0x40-0x7F (+0x60 en hiragana)
+numero_de_letra:		; El codigo del texto -> la letra de la fuente: 0x20-0x5F -> 0-0x3F, 0xA0-0xDF -> 0x40-0x7F (hiragana; +0x60 en katakana)
 	cp 020h		;54b5   ; menos de 0x20: codigo de control
 	ret c			;54b7
 	cp 060h		;54b8
@@ -3006,7 +3013,7 @@ L_54CA:
 	jr nc,L_54DC		;54ce
 	push bc			;54d0
 	ld c,a			;54d1
-	ld a,(0cce4h)		;54d2   ; hiragana: 0x60 mas alla
+	ld a,(0cce4h)		;54d2   ; katakana: 0x60 mas alla
 	or a			;54d5
 	jr z,L_54DA		;54d6
 	ld a,060h		;54d8
@@ -8447,8 +8454,10 @@ tecla_select:		; Fila 7 bit 6 (SELECT)
 	jr $+14		;7a09
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7a0b..0x7a17  (12 bytes)
-DATA_7A0B:
+; DATOS teclas_sin_uso: Tres entradas de teclas (fila y mascara, `jr` a
+;   b0:7A17) que nadie llama
+;   0x7a0b..0x7a17  (12 bytes)
+DATA_teclas_sin_uso:
 	defb 03eh,008h,00eh,008h,018h,006h,03eh,008h,00eh,004h,018h,000h	; 7a0b  >.....>.....
 
 ; ======================================================================

@@ -52,6 +52,14 @@ class Malaya(Partida):
     def arranca(self):
         self.arranca_cartucho(0x4026)
 
+    def rutina(self, pc, **regs):
+        """Llama a una rutina del cartucho y vuelve al juego donde estaba (PC, SP e interrupciones), para seguir
+        corriendo cuadros despues."""
+        guarda = (self.pc, self.sp, self.iff)
+        self.iff = False
+        self.llama(pc, **regs)
+        self.pc, self.sp, self.iff = guarda
+
 
 def cobertura(n, salida=None):
     import time

@@ -1,0 +1,379 @@
+== 0x00  b7:A880
+
+
+== 0x01  b7:A881
+[ventana 2,3 19x4]のろわれたまちへ ようこそ...
+[pausa]へいわな むらに いつしか
+まものが すみついてしまったのじゃ
+[pausa]ぜひ ちょうろうに あってくれんかのう
+
+== 0x02  b7:A8D0
+[ventana 2,3 19x4]でんせつのひほうを さがしているのか?
+[pausa]おれには よくわからんが
+となりのまちの じいさんなら なにか
+しっているかもしれんぞ
+
+== 0x03  b7:A91B
+[ventana]どうくつの ぬけみちのなかには
+カギのかかった とびらがある
+[pausa]たびに でるなら カギを
+もっていきなさい
+
+== 0x04  b7:A959
+
+
+== 0x05  b7:A95A
+[ventana 2,3 20x4]わしは このむらの ちょうろうじゃ
+[pausa]たびびとよ[pausa] このまほうのけんで
+じゃあくな まものを ほろぼして
+このむらに へいわを とりもどしてほしい
+
+== 0x06  b7:A9B0
+[ventana]このさきの もりは
+じゃあくな いきもので いっぱいだ
+
+== 0x07  b7:A9D1
+[ventana]ちかしつに よっていきなさい
+[pausa]なにか やくだつものが
+あるかもしれん
+
+== 0x08  b7:A9F8
+[ventana 9,3 17x4]この いりぐちの ふういんは
+3つの せきぞうに まもられている
+[pausa]せきぞうを はかいしないと
+ふういんを とくことは できぬ!
+
+== 0x09  b7:AA42
+[ventana 6,3 18x3]ひほうは みつかったかい? [pausa]そうだ
+きみに ばくだんを わけてあげよう
+[pausa]もっていれば やくにたつはずだぜ
+
+== 0x0A  b7:AA86
+[ventana]このまえ、じめんをほっていたら
+こんなものが でてきたんだ
+[pausa]もしかしたら いろいろなばしょに
+うまっているかも しれないぞ
+
+== 0x0B  b7:AACC
+
+
+== 0x0C  b7:AACD
+[ventana 10,3 17x4]いわのとびらは このすいしょうを
+つかえば あけることができる
+[pausa]ひつようならば もってゆくがよい
+
+== 0x0D  b7:AB0A
+[ventana][guarda]でんせつのひほう? [pausa]それはたぶん
+マラヤのひほうの ことだろう
+[pausa]たかくそびえる やまのいただきに
+[cursor]のろわれた だいじいんが ある[pausa][vuelve+borra]そのなかの どこかに あるはずだ
+
+== 0x0E  b7:AB6D
+[ventana]やぁ! またあったね
+[pausa]きみも マラヤのひほうを
+さがして いるのかい?
+
+== 0x0F  b7:AB94
+[ventana]いきどまりの がけのなかには
+かくされた ぬけあなが あるはずだ
+[pausa]ばくだんを つかってみるといい
+
+== 0x10  b7:ABCE
+[ventana]おお! よくここが わかったな!
+[pausa]きねんに いいものを あげよう
+[pausa]もっていくがいい
+
+== 0x11  b7:ABFE
+[ventana]このまちをぬけると みずうみがある
+[pausa]そのしたには きょだいな
+どうくつが あるときいたことがある
+
+== 0x12  b7:AC37
+[ventana]みずうみを じゆうに あやつる
+まほうつかいの おばあさんが
+いると きいたことがあるわ
+[pausa]でも わたしは あったことがないの
+
+== 0x13  b7:AC7F
+[ventana]ほろびた まちへ ようこそ
+[pausa]このまちも むかしは へいわだった
+
+== 0x14  b7:ACA3
+[ventana]だいじいんへ たどりつくには
+いりぐちの ふういんを こわし、
+そして とびらのすいしょうを
+てにいれなけば ならない
+
+== 0x15  b7:ACE6
+[ventana]ほう マラヤのひほうを さがしに
+いきなさるのか [pausa]みつけたら
+わたしにも わけてくれんかのう
+
+== 0x16  b7:AD18
+[ventana]このまちには でたらめな
+まほうで しょうばいしている
+まほうつかいが いる
+[pausa]きをつけなさい
+
+== 0x17  b7:AD4D
+[ventana]わたしは まものを おそれて
+こうして ちていに みをかくして
+くらしています
+
+== 0x18  b7:AD76
+[ventana]みずうみを あやつる
+まほうつかいを さがしているんだが
+どうやら ここにも いないようだ
+
+== 0x19  b7:ADAB
+[ventana]ふういんのことは わからないけど
+とびらのすいしょうなら たしか、
+となりまちの おばあさんが
+もっているはずよ
+
+== 0x1A  b7:ADEA
+[ventana]こら! [pausa]へやのあかりを かってに
+けさんでくれ [pausa]そういえば
+ちかしつのあかりも つけたままじゃ
+[pausa]ついでに けしてきて くれんかのう
+
+== 0x1B  b7:AE34
+[ventana][guarda]だいじいんへの いりぐちは
+このとおり とざされていおる...
+[pausa]やまのちていに ふういんをとく
+[cursor]せきぞうが あるときいたことがある[pausa][vuelve+borra]せきぞうを こわすことが できれば[vuelve+borra]みちが ひらけるじゃろう
+
+== 0x1C  b7:AEA7
+[ventana]だいじいんへの いりぐちの
+ふういんをとく せきぞうが
+このあたりのちていの おくふかくに
+ねむっていると きいてきたのだが
+
+== 0x1D  b7:AEEE
+[ventana 2,3 18x4]ついに だいじいんへの いりぐちが
+ひらかれた!
+
+== 0x1E  b7:AF10
+[ventana][guarda]どうしても みずうみのちていに
+いきなさるのか ?
+[cursor]
+
+== 0x1F  b7:AF30
+[vuelve]わしの おもいちがいじゃったか..
+
+== 0x20  b7:AF45
+[vuelve]わかった [pausa]わたしのまほうで
+[cursor]ふういんを といてしんぜよう[pausa][pausa].[pausa].[pausa].[pausa]
+
+== 0x21  b7:AF6F
+[vuelve+borra]ちていへのふういんは とかれた[pausa][vuelve+borra]みずうみに いってみるがいい
+
+== 0x22  b7:AF92
+[ventana][guarda]ゆうしゃよ よくぞここまで きた!
+[pausa]そのゆうきをたたえて たいりょくを
+かいふくさせて あげよう
+[cursor]
+
+== 0x23  b7:AFCB
+[vuelve]さいごの たたかいじゃ[vuelve+borra]きをつけて いくがいい
+
+== 0x24  b7:AFE7
+[ventana][guarda]10ゴ-ルドくれたら いいことを
+おしえてあげるよ
+[pausa]はらいますか ?
+[cursor]
+
+== 0x25  b7:B012
+[vuelve]たいしたことじゃ ないから[vuelve+borra]むりにとは いわないよ
+
+== 0x26  b7:B02E
+[vuelve]これだけの ゴ-ルドじゃ[vuelve+borra]ちょっと おしえられないなぁ
+
+== 0x27  b7:B04F
+[vuelve]じつはね [pausa]となりの ばあさんは[vuelve+borra]くらいところが だいきらいなんだ
+
+== 0x28  b7:B077
+[ventana][guarda]わたしは みずうみを あやつる
+まほうつかい [pausa]20ゴールドだせば
+ちていへの いりぐちを
+[cursor]うかびあがらせて みせよう
+[pausa][vuelve+borra]はらいますか ?
+
+== 0x29  b7:B0C9
+
+
+== 0x2A  b7:B0CA
+[vuelve+borra]けち!!
+
+== 0x2B  b7:B0D0
+[vuelve+borra]す、すまん しっぱいじゃ...
+
+== 0x2C  b7:B0E3
+[vuelve+borra]せいこうじゃ!! [pausa]いますぐ
+[vuelve+borra]みずうみへ むかうのじゃ!!
+
+== 0x2D  b7:B107
+[vuelve+borra]それでは [pausa]えぃっ!
+
+
+== 0x2E  b7:B115
+[ventana 2,3 18x4][guarda]わたしは このまちの しょうにんです
+[pausa]ばくだん 10こを
+20ゴールドで うっていますが
+[cursor]おかいに なりますか ?
+
+== 0x2F  b7:B15E
+[vuelve+borra]おきゃくさん
+[pausa][vuelve+borra]ゴールドが たりませんよ
+
+== 0x30  b7:B178
+[vuelve+borra][pausa]まいど ありがとう こざいます
+
+== 0x31  b7:B18D
+[vuelve+borra]そんなに もてませんよ
+
+== 0x32  b7:B19A
+[ventana]てづくりのカギは いかがですか?
+[pausa]1こ 30ゴールドで うっています
+[pausa]かっていただけますか ?
+[cursor]
+
+== 0x33  b7:B1D7
+[vuelve]ゴールドが たりませんよ
+
+== 0x34  b7:B1E8
+[vuelve][pausa]まいど ありがとう こざいます
+
+== 0x35  b7:B1FD
+[ventana][guarda]わたしの まほうで たいりょくを
+かいふくさせて あげよう [pausa]しかし、
+40ゴールドが ひつようじゃ!
+[pausa][cursor]はらいますか ?
+
+== 0x36  b7:B244
+[vuelve+borra]ゴールドが たりません
+
+== 0x37  b7:B254
+[vuelve+borra]いやなら むりにとは いわん
+
+== 0x38  b7:B264
+[vuelve+borra]きずついたら いつでもきなさい
+
+== 0x39  b7:B277
+[ventana 22,3 6x2][ruido][espera] はい
+ いいえ
+
+== 0x3A  b7:B287
+[ventana 2,3 17x2]カギがないので あけられない
+
+== 0x3B  b7:B29E
+[ventana 2,3 17x2]とびらには カギが かかっている[pausa]
+カギを つかいますか ?
+
+== 0x3C  b7:B2C6
+[ruido+espera]-- パスワード --
+
+== 0x3D  b7:B2D5
+[ruido+espera]CLEAR !
+
+== 0x3E  b7:B2DE
+[ruido+espera]STAGE
+
+== 0x3F  b7:B2E5
+[ruido+espera]×
+
+== 0x40  b7:B2E8
+[ruido+espera]0123456789
+
+== 0x41  b7:B2F4
+[ruido+espera][dibujo]{01}{02}{04}{05}{0E}{06}{0A}{0B}{0D}{10}{11}{16}{17}{0E}
+
+== 0x42  b7:B305
+[ruido+espera][dibujo]{19}{1B}{14}{0E}
+
+== 0x43  b7:B30C
+[ruido+espera][dibujo]{1A}{1C}{15}{0E}
+
+== 0x44  b7:B313
+[ruido+espera]START
+CONTINUE
+PASSWORD
+
+== 0x45  b7:B32C
+[ruido+espera](C) 1988 PONY CANYON INC.
+
+== 0x46  b7:B347
+[cortable][sombra][ruido][pausa][velocidad 7]ゆうしゃは でんせつのひほうを もとめて
+ある ちいさなまちに おりたった
+[pausa]しかし、そこに まちうけていたものは...
+
+== 0x47  b7:B38B
+[cortable][sombra][ruido][pausa][velocidad 7]ゆうしゃは ふかでのきずを おい
+でんせつのひほうに たどりつくことなく
+いきたえて しまった...
+
+== 0x48  b7:B3C8
+[ventana]W
+
+== 0x49  b7:B3CB
+[ruido+espera] ◎123456789ABCDEFGHIJKLMNOPQRSTU
+
+== 0x4A  b7:B3ED
+[ruido+espera]￣▼
+
+== 0x4B  b7:B3F1
+[ventana 6,7 21x4] パスワードを にゅうりょくしてください
+
+== 0x4C  b7:B40E
+[ventana 6,7 21x4] パスワードを ていせいしてください
+
+== 0x4D  b7:B429
+パスワードが まちがっています
+
+== 0x4E  b7:B43D
+[ruido+espera][dibujo]{01}{02}[4x]{0E}[10x]{02}{03}[4x]{02}[4x]{0E}[6x]{02}{04}{05}[15x]{0E}{05}[14x]{0E}{06}{07}[9x]{02}{03}[4x]{0E}{02}{0F}[14x]{0E}{06}{05}[9x]{0E}{05}[5x]{0E}{05}[14x]{0E}{06}{05}[9x]{0E}{05}[5x]{0E}{05}[14x]{0E}{06}{0A}[9x]{0B}{0C}[5x]{0B}{0C}[14x]{0B}{0D}
+
+== 0x4F  b7:B491
+[ruido+espera]LIFE
+
+== 0x50  b7:B497
+[ruido+espera]GOLD
+
+== 0x51  b7:B49D
+[ruido+espera]ITEM
+
+== 0x52  b7:B4A3
+[ruido+espera]FIRE
+
+== 0x53  b7:B4A9
+[ruido+espera][dibujo]{31}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{34}
+
+== 0x54  b7:B4C8
+[ruido+espera][dibujo]{35}[26x]{30}{35}
+
+== 0x55  b7:B4D0
+[ruido+espera][dibujo]{36}[26x]{30}{36}
+
+== 0x56  b7:B4D8
+[ruido+espera][dibujo]{37}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{32}{33}{3A}
+
+== 0x57  b7:B4F7
+[ruido+espera][dibujo]{40}{41}{42}{43}
+
+== 0x58  b7:B4FE
+[ruido+espera][dibujo]{44}{45}{46}{47}
+
+== 0x59  b7:B505
+[ventana 5,3 20x3]きさま! なにものだ! [pausa]ここから さきは
+われら まおうさまの へや
+[pausa]なにがあっても とうすわけには いかぬ!
+
+== 0x5A  b7:B546
+[ventana]おや!? [pausa]じめんのしたに
+なにか あるようだ...
+
+== 0x5B  b7:B564
+[ventana 4,2 21x3][guarda]どうやら さきをこされたようだな...
+[pausa]しかし、あの まおうを たおしてしまうとは
+[cursor]おどろきの ひとことだよ[pausa][pausa][vuelve+borra]これから どうするつもりだい?[pausa][pausa][vuelve+borra]おれは また どこかにねむる[vuelve+borra]ひほうを もとめて たびにでるよ[pausa][pausa][vuelve+borra]また どこかで あえるのを[vuelve+borra]たのしみに してるぜ!
+
