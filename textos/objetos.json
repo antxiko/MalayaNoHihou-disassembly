@@ -208,12 +208,12 @@
   "blue slimes"
  ],
  "47": [
-  "flor roja junto a la cascada",
-  "red flower by the waterfall"
+  "marca invisible: abre el paso (0xCD65 = 2) cuando las banderas 0x32-0x34 estan a cero (b1:8C2A)",
+  "invisible marker: opens the way (0xCD65 = 2) once flags 0x32-0x34 are clear (b1:8C2A)"
  ],
  "48": [
-  "encapuchado en la cueva",
-  "hooded figure in the cave"
+  "marca invisible: abre el paso cuando las banderas 0x35 y 0x36 estan a cero (b1:8C43)",
+  "invisible marker: opens the way once flags 0x35 and 0x36 are clear (b1:8C43)"
  ],
  "49": [
   "espectros amarillos en el bosque",
@@ -252,8 +252,8 @@
   "yellow birds"
  ],
  "4B": [
-  "en una sala a oscuras",
-  "in a dark room"
+  "marca invisible: abre el paso cuando la bandera 0x1E esta a cero (b1:8C1D)",
+  "invisible marker: opens the way once flag 0x1E is clear (b1:8C1D)"
  ],
  "4C": [
   "el hechicero del sello: rompe el sello del subsuelo (mensajes 0x1E-0x21, b0:6022)",
@@ -268,8 +268,8 @@
   "the floor fire"
  ],
  "50": [
-  "fantasmas blancos",
-  "white ghosts"
+  "marca invisible: abre el paso cuando no queda ningun objeto del tipo de su dato (b1:8BE3)",
+  "invisible marker: opens the way when no object of its given type is left (b1:8BE3)"
  ],
  "51": [
   "bicho amarillo en el castillo",
@@ -284,8 +284,8 @@
   "red bat in the lake cave"
  ],
  "54": [
-  "encapuchado en la montaña",
-  "hooded figure on the mountain"
+  "marca invisible: abre el paso cuando la bandera 0x37 esta a cero (b1:8C10)",
+  "invisible marker: opens the way once flag 0x37 is clear (b1:8C10)"
  ],
  "55": [
   "hombres rojos de noche",

@@ -146,31 +146,56 @@ def pagina_mapa():
     escribe("THE-MAP.md", "EL-MAPA.md", "\n".join(en), "\n".join(es))
 
 
+# Que es cada tipo, para la pagina: mirado en su rutina y en su GIF jugado.
+CLASES = [
+    ("jefes", "Los jefes", "The bosses", "0A 0F 10 11 13 1C 38 39 3A 65 6C"),
+    ("enemigos", "Los enemigos", "The enemies", None),
+    ("vecinos", "Vecinos, tiendas y quien ayuda", "Neighbours, shops and helpers",
+     "19 1E 1F 21 22 23 24 25 26 27 3F 4C 63 64 67 6D 6E"),
+    ("puertas", "Las puertas", "The doors", "02 03 04 05 17"),
+    ("decorado", "Decorado y mecanismos", "Scenery and mechanisms",
+     "12 14 15 18 1A 1B 3D 3E 42 47 48 4B 4E 50 54 66 69 6A 6B"),
+]
+
+
+def clase_de(t):
+    for k, _, _, tipos in CLASES:
+        if tipos and "%02X" % t in tipos.split():
+            return k
+    return "enemigos"
+
+
 def pagina_enemigos():
     m = mundo()
     tabla = F.tramo(0, 0x5E18, 222)
-    es = ["# Los enemigos", "",
+    es = ["# Personajes y enemigos", "",
           "Cada objeto es una ficha de 0x34 bytes (12 en 0xD25B) y su tipo elige la rutina en la tabla de "
-          "b0:5E18. Cada pantalla trae su lista de objetos detr&aacute;s de su entrada del mundo (b0:5AF3). "
-          "Estos GIF son el juego corriendo en nuestro emulador: se salta a la primera pantalla donde sale cada "
-          "tipo como salta el selector secreto (b1:BF2F) y se deja jugar.", ""]
-    en = ["# The enemies", "",
-          "Each object is a 0x34-byte record (12 at 0xD25B) and its type picks the routine in the table at "
-          "b0:5E18. Each screen brings its object list after its world entry (b0:5AF3). These GIFs are the game "
-          "running in our emulator: it jumps to the first screen where each type appears, the way the secret "
-          "selector does (b1:BF2F), and lets it play.", ""]
-    for n in sorted(os.listdir(os.path.join(RAIZ, "work", "gif"))):
-        if not n.startswith("tipo_"):
-            continue
-        t = int(n[5:7], 16)
-        r = tabla[2 * t] | tabla[2 * t + 1] << 8
-        cuantas = sum(1 for e in m if any(o["tipo"] == t for o in e["objetos"]))
-        nom = NOMBRES.get("%02X" % t, ["", ""])
-        quien = "b%d:%04X" % (0 if r < 0x8000 else 1, r)
-        es += ["## Tipo 0x%02X%s" % (t, (": " + nom[0]) if nom[0] else ""), "",
-               "Rutina %s; sale en %d pantallas." % (quien, cuantas), "", img(n, "es"), ""]
-        en += ["## Type 0x%02X%s" % (t, (": " + nom[1]) if nom[1] else ""), "",
-               "Routine %s; appears in %d screens." % (quien, cuantas), "", img(n, "en"), ""]
+          "b0:5E18; cada pantalla trae su lista de objetos detr&aacute;s de su entrada del mundo (b0:5AF3). Aqu&iacute; "
+          "van separados por lo que son, mirado en su rutina. Los GIF son el juego corriendo en nuestro emulador: se "
+          "salta a la primera pantalla donde sale cada tipo como salta el selector secreto (b1:BF2F) y se deja jugar "
+          "(en el GIF sale toda la pantalla, con lo dem&aacute;s que haya en ella).", ""]
+    en = ["# Characters and enemies", "",
+          "Each object is a 0x34-byte record (12 at 0xD25B) and its type picks the routine in the table at b0:5E18; "
+          "each screen brings its object list after its world entry (b0:5AF3). Here they are grouped by what they "
+          "are, as read in their routine. The GIFs are the game running in our emulator: it jumps to the first "
+          "screen where each type appears, the way the secret selector does (b1:BF2F), and lets it play (the GIF "
+          "shows the whole screen, with whatever else is in it).", ""]
+    gifs = sorted(n for n in os.listdir(os.path.join(RAIZ, "work", "gif")) if n.startswith("tipo_"))
+    for k, tes, ten, _ in CLASES:
+        es += ["## " + tes, ""]
+        en += ["## " + ten, ""]
+        for n in gifs:
+            t = int(n[5:7], 16)
+            if clase_de(t) != k:
+                continue
+            r = tabla[2 * t] | tabla[2 * t + 1] << 8
+            cuantas = sum(1 for e in m if any(o["tipo"] == t for o in e["objetos"]))
+            nom = NOMBRES.get("%02X" % t, ["", ""])
+            quien = "b%d:%04X" % (0 if r < 0x8000 else 1, r)
+            es += ["### Tipo 0x%02X%s" % (t, (": " + nom[0]) if nom[0] else ""), "",
+                   "Rutina %s; sale en %d pantallas." % (quien, cuantas), "", img(n, "es"), ""]
+            en += ["### Type 0x%02X%s" % (t, (": " + nom[1]) if nom[1] else ""), "",
+                   "Routine %s; appears in %d screens." % (quien, cuantas), "", img(n, "en"), ""]
     escribe("THE-ENEMIES.md", "LOS-ENEMIGOS.md", "\n".join(en), "\n".join(es))
 
 

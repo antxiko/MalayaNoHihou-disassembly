@@ -30,7 +30,7 @@ TOSEC fecha el cartucho en 1989, pero el propio juego dice &laquo;(C) 1988 PONY 
 
 ## 29 pantallas que no se pueden montar
 
-29 de las 508 entradas del mundo llevan objetos de tipos mayores que 0x6E, fuera de la tabla de 111 rutinas (b0:5E18): la rutina de esos tipos ser&iacute;a cualquier cosa. En nuestro emulador, al entrar en varias de ellas el juego se cuelga; por eso los tipos 0x16 y 0x21, que solo salen en esas entradas, no tienen GIF en Los enemigos. En el mapa salen con su fondo.
+29 de las 508 entradas del mundo llevan objetos de tipos mayores que 0x6E, fuera de la tabla de 111 rutinas (b0:5E18): la rutina de esos tipos ser&iacute;a cualquier cosa. En nuestro emulador, al entrar en varias de ellas el juego se cuelga; por eso los tipos 0x16 y 0x21, que solo salen en esas entradas, no tienen GIF en Personajes y enemigos. En el mapa salen con su fondo.
 
 ## El katakana que no est&aacute;
 

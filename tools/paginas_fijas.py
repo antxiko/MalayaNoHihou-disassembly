@@ -160,7 +160,7 @@ def curiosidades(i, img):
             "29 de las 508 entradas del mundo llevan objetos de tipos mayores que 0x6E, fuera de la tabla de 111 "
             "rutinas (b0:5E18): la rutina de esos tipos ser&iacute;a cualquier cosa. En nuestro emulador, al entrar "
             "en varias de ellas el juego se cuelga; por eso los tipos 0x16 y 0x21, que solo salen en esas entradas, "
-            "no tienen GIF en Los enemigos. En el mapa salen con su fondo.", "",
+            "no tienen GIF en Personajes y enemigos. En el mapa salen con su fondo.", "",
             "## El katakana que no est&aacute;", "",
             "La orden 0xF7 del texto cambia a katakana sumando 0x60 a la letra (b0:54CA), pero ah&iacute; la "
             "fuente no tiene katakana: tiene piezas de dibujo (el marco del marcador, iconos, cifras grandes y la "
@@ -201,7 +201,7 @@ def curiosidades(i, img):
         "## 29 screens that cannot be built", "",
         "29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): the "
         "routine for those types would be anything. In our emulator the game hangs when entering several of them; "
-        "that is why types 0x16 and 0x21, which only appear in those entries, have no GIF on The enemies page. The "
+        "that is why types 0x16 and 0x21, which only appear in those entries, have no GIF on the Characters and enemies page. The "
         "map shows their background.", "",
         "## The missing katakana", "",
         "Text command 0xF7 switches to katakana by adding 0x60 to the letter (b0:54CA), but there the font has no "

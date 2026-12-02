@@ -30,7 +30,7 @@ TOSEC dates the cartridge 1989, but the game itself says &ldquo;(C) 1988 PONY CA
 
 ## 29 screens that cannot be built
 
-29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): the routine for those types would be anything. In our emulator the game hangs when entering several of them; that is why types 0x16 and 0x21, which only appear in those entries, have no GIF on The enemies page. The map shows their background.
+29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): the routine for those types would be anything. In our emulator the game hangs when entering several of them; that is why types 0x16 and 0x21, which only appear in those entries, have no GIF on the Characters and enemies page. The map shows their background.
 
 ## The missing katakana
 
