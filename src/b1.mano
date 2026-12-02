@@ -294,3 +294,93 @@ L 0xA922 objeto_3A La rutina de los objetos de tipo 0x3A (b0:5E18): con NZ los c
 C 0xA922 Z: ya creado; NZ: crearlo
 L 0xA9F4 objeto_6C La rutina de los objetos de tipo 0x6C (b0:5E18): con NZ los crea, con Z se mueven
 C 0xA9F4 Z: ya creado; NZ: crearlo
+C 0x813F una casilla de vida
+C 0x8143 llena (0x58) mientras quedan, vacia (0x68) despues
+C 0x8150 8 a la derecha
+C 0x8154 una vida menos por pintar
+C 0x82D9 una linea mas abajo
+C 0x82DB por encima de 0x80, cada 4 cuadros avanza; por debajo, cada 2
+C 0x84FF la menor llega al umbral?
+C 0x8502 el umbral sube D
+C 0x8798 un atributo: Y, X, patron
+C 0x879F el patron siguiente (+4)
+C 0x87A8 Y
+C 0x87AA X
+C 0x87AC patron
+C 0x8BFC activo y no vencido (bits 7-6 = 10)?
+C 0x8C05 del tipo C?
+C 0x9F7C lo que deja: 0x1D, 0x1E o 0x1F, cada uno con su descriptor
+C 0xA141 la siguiente pieza, 16 a la derecha
+C 0xA15D la bomba en marcha?
+C 0xA164 su caja contra la casilla de IY (16 x 16)
+C 0xA1BC un bit por pieza: 1 si sigue (bit 0 de su X a 0)
+C 0xA1C5 la siguiente pieza (4 bytes)
+C 0xA221 la fila de arriba
+C 0xA239 la casilla 0x37?
+C 0xA2CF 0x40 a la derecha
+C 0xA2D3 la siguiente (4 bytes)
+C 0xA913 la casilla 0x3A
+C 0xA919 8 a la derecha
+C 0xA94B 0x28 cuadros
+C 0xA957 8 a la derecha y 16 mas abajo
+B 0xAB21 ===== La memoria de las pantallas: 50 registros de 7 bytes en 0xD052 =====
+L 0xAB21 recuerda_pantalla Al salir: apunta la entrada del mapa, los objetos que quedan, las piezas y si hay algo especial
+C 0xAB21 el registro de esta pantalla (o uno libre / el mas viejo)
+C 0xAB2C los objetos vivos (b1:AB62)
+C 0xAB33 las piezas que quedan (b1:A1AF)
+C 0xAB3A especial (0xCD16 o 0xCD33): no se borra nunca (0xFF)
+L 0xAB4A objetos_recordados DE = los objetos que quedaban en esta pantalla (0xFFFF si no se recuerda)
+L 0xAB59 piezas_recordadas DE = las piezas que quedaban
+L 0xAB62 objetos_vivos DE = un bit por objeto (12) activo; los del tipo 0x0A que no dejan 0x23 no cuentan
+C 0xAB88 el bit 7 al resultado
+L 0xAB97 busca_registro HL = el registro de esta pantalla (0xCC8E) y A su edad; CF si esta
+C 0xABA0 la entrada del mapa coincide?
+C 0xABA9 la edad (byte 6)
+C 0xABB4 el siguiente registro (7 bytes)
+L 0xABBE registro_de_pantalla Si no esta, uno libre o el mas viejo y todos envejecen; si esta, envejecen los mas nuevos que el
+L 0xABD1 registro_libre HL = un registro libre o, si no hay, el de mas edad
+C 0xABDB libre (entrada 0)?
+C 0xABEA su edad
+C 0xABEC 0xFF: no se borra
+C 0xABF3 el mas viejo hasta ahora
+L 0xABFE envejece_todos Todos los registros un punto mas viejos
+L 0xAC00 envejece_menores Los registros con edad menor que C, un punto mas viejos
+C 0xAC12 vacio: no cuenta
+C 0xAC18 0xFF: no envejece
+B 0xBEE3 ===== El selector de pantallas (secreto) =====
+L 0xBEE3 selector_de_pantallas Desde el bucle: con la prueba de musicas abierta (0xCD46, b0:7E7F) y SELECT, un numero de 3 cifras; la accion lleva a esa pantalla de la lista de b1:AC3F
+C 0xBEEC el mensaje 0x48
+C 0xBEF1 espera a que se suelte SELECT
+C 0xBF0A SELECT otra vez: sale
+C 0xBF12 la accion: va
+C 0xBF18 arriba/abajo cambian la cifra, izquierda/derecha eligen cual
+L 0xBF26 va_a_pantalla La pantalla del numero elegido: si esta en la lista, la monta y vuelve al bucle
+L 0xBF3D numero_elegido HL = centenas * 100 + decenas * 10 + unidades (0xCD4E-0xCD50)
+L 0xBF5C suma_veces HL + DE * A
+L 0xBF63 cambia_cifra Una pulsacion: arriba resta, abajo suma (0-9); a los lados cambia de cifra (0-2)
+L 0xBFB8 cursor_cifra El cursor bajo la cifra elegida (parpadea cada 8 cuadros)
+L 0xBFD5 pinta_cifras Las 3 cifras en (4, 7) con la fuente de la fila 0xC0
+D 0xBFF5 0xC000 relleno_b1 Relleno del final del banco 1
+C 0x9F86 0x1E
+C 0x9F8D 0x1F
+C 0xA147 la siguiente pieza (4 bytes)
+C 0xBF8E abajo: suma (de 9 pasa a 0)
+C 0xBF97 vuelta a 0
+C 0xBFB0 derecha: la cifra de la derecha (0-2)
+C 0xBFB5 vuelta a la primera
+C 0xBFB8 la X de la cifra: (elegida + 4) * 8
+C 0xBFC1 en la Y 0x40, 8 x 2
+C 0xBFC6 visible 8 cuadros de cada 16
+C 0xBFCF el color de fondo: borrado
+C 0xBFD1 HMMV
+L 0xA2FC icono_senal El icono de la senal (0xCD21) en el marcador (0xE8, 0x98): copiado de (0xC0, 0x80) o borrado
+L 0xA307 icono_botas El icono de las botas (0xCD78) en (0xE8, 0xA8): copiado de (0xC0, 0x70) o borrado
+L 0xA310 icono Con A distinto de 0 copia el icono de 16 x 16; si no, borra su sitio
+C 0xA313 sin el: borra
+C 0xA31D con el: lo copia
+L 0xA324 cruza_al_otro_lado El protagonista al otro borde: X + 16 si estaba en 0, X - 16 si no
+L 0xAAF1 olvida_pantallas Los 50 registros de la memoria de pantallas a cero (0x15E bytes)
+L 0xAAFC olvida_casi_todo Borra los registros de la memoria salvo los especiales (edad 0xFF)
+C 0xAB07 especial?
+C 0xAB0E borrado
+L 0xAAE9 sube_lineas YMMM de B lineas a la Y 0xFC

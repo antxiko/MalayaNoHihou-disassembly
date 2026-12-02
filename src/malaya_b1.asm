@@ -198,11 +198,11 @@ pinta_vidas_marcador:		; Las vidas (0xCCBC): 9 casillas llenas o vacias
 	call 04e5ah		;8139   ; tamano_8: Ordenes de 8 x 8
 	ld de,008b0h		;813c
 L_813F:
-	push bc			;813f
+	push bc			;813f   ; una casilla de vida
 	push de			;8140
 	ld a,c			;8141
 	or a			;8142
-	ld h,058h		;8143
+	ld h,058h		;8143   ; llena (0x58) mientras quedan, vacia (0x68) despues
 	jr nz,L_8149		;8145
 	ld h,068h		;8147
 L_8149:
@@ -210,10 +210,10 @@ L_8149:
 	call 04f24h		;814b   ; copia_hmmm: HMMM
 	pop de			;814e
 	pop bc			;814f
-	ld a,d			;8150
+	ld a,d			;8150   ; 8 a la derecha
 	add a,008h		;8151
 	ld d,a			;8153
-	ld a,c			;8154
+	ld a,c			;8154   ; una vida menos por pintar
 	or a			;8155
 	jr z,L_8159		;8156
 	dec c			;8158
@@ -415,9 +415,9 @@ L_82D5:
 	ret			;82d5
 avioneta_avanza:		; La avioneta (0xCD7A): baja una linea cada 4 cuadros (cada 2 mas abajo de 0x80) y avanza
 	ld hl,(0cd7ah)		;82d6
-	dec h			;82d9
+	dec h			;82d9   ; una linea mas abajo
 	ld a,h			;82da
-	cp 080h		;82db
+	cp 080h		;82db   ; por encima de 0x80, cada 4 cuadros avanza; por debajo, cada 2
 	ld c,003h		;82dd
 	jr nc,L_82E3		;82df
 	ld c,001h		;82e1
@@ -518,7 +518,7 @@ L_8382:
 	ret			;8385
 caja_del_golpe:		; La caja del golpe en 0xD1D8 (con arma y golpeando; no en los bordes): +1/+2 a +0E/+0F y el sentido
 	ld ix,0d1d8h		;8386   ; 0xD1D8 caja del golpe
-	ld (ix+000h),000h		;838a   ; +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
+	ld (ix+000h),000h		;838a   ; +0x00 estado (7 activo, 6 en marcha, 2 atraviesa, 1 sprite)
 	ld a,(0ccf8h)		;838e   ; 0xCCF8 arma
 	or a			;8391
 	ret z			;8392
@@ -534,29 +534,29 @@ caja_del_golpe:		; La caja del golpe en 0xD1D8 (con arma y golpeando; no en los 
 	jr z,L_83AA		;83a6
 	ld c,006h		;83a8
 L_83AA:
-	ld (ix+000h),040h		;83aa   ; +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
-	ld (ix+003h),002h		;83ae   ; +0x03 X
+	ld (ix+000h),040h		;83aa   ; +0x00 estado (7 activo, 6 en marcha, 2 atraviesa, 1 sprite)
+	ld (ix+003h),002h		;83ae   ; +0x03 lo que hace (0 magia, 1 bomba, 2 punto)
 	ld a,(0cca1h)		;83b2   ; 0xCCA1 Y del protagonista
 	add a,l			;83b5
 	add a,c			;83b6
-	ld (ix+001h),a		;83b7   ; +0x01 tipo (b0:5E18)
+	ld (ix+001h),a		;83b7   ; +0x01 caja: Y
 	ld a,(0cca2h)		;83ba   ; 0xCCA2 X del protagonista
 	add a,h			;83bd
-	ld (ix+002h),a		;83be   ; +0x02 Y
+	ld (ix+002h),a		;83be   ; +0x02 caja: X
 	ld a,(0cca1h)		;83c1   ; 0xCCA1 Y del protagonista
 	add a,e			;83c4
 	add a,c			;83c5
-	ld (ix+00eh),a		;83c6   ; +0x0E cuenta del paso
+	ld (ix+00eh),a		;83c6   ; +0x0E caja: Y de abajo
 	ld a,(0cca2h)		;83c9   ; 0xCCA2 X del protagonista
 	add a,d			;83cc
-	ld (ix+00fh),a		;83cd
+	ld (ix+00fh),a		;83cd   ; +0x0F caja: X de la derecha
 	ld a,(0ccadh)		;83d0   ; 0xCCAD a donde mira (1 der, 2 izq)
 	cp 001h		;83d3
 	ld a,001h		;83d5
 	jr z,L_83DB		;83d7
 	ld a,0ffh		;83d9
 L_83DB:
-	ld (ix+006h),a		;83db   ; +0x06 atributos (baja)
+	ld (ix+006h),a		;83db   ; +0x06 sentido / fuerza
 	ret			;83de
 tamano_del_golpe:		; El alcance del golpe (L, E arriba-abajo y H, D izquierda-derecha): normal o con el arma fuerte (0xCCFF)
 	ld a,(0ccffh)		;83df   ; 0xCCFF arma fuerte
@@ -733,10 +733,10 @@ L_84F6:
 	ld e,a			;84fd
 	ret			;84fe
 supera_umbral:		; CF si B (la menor) es menor que E; si no, E sube D y sigue
-	ld a,b			;84ff
+	ld a,b			;84ff   ; la menor llega al umbral?
 	cp e			;8500
 	ret c			;8501
-	ld a,d			;8502
+	ld a,d			;8502   ; el umbral sube D
 	add a,e			;8503
 	ld e,a			;8504
 	or a			;8505
@@ -1116,14 +1116,14 @@ sprite_par:		; Dos atributos (Y, X, patron) seguidos con el patron + 4 y la X + 
 	add a,004h		;8795
 	ld c,a			;8797
 L_8798:
-	ld (hl),e			;8798
+	ld (hl),e			;8798   ; un atributo: Y, X, patron
 	inc hl			;8799
 	ld (hl),d			;879a
 	inc hl			;879b
 	ld (hl),c			;879c
 	inc hl			;879d
 	inc hl			;879e
-	ld a,c			;879f
+	ld a,c			;879f   ; el patron siguiente (+4)
 	add a,004h		;87a0
 	ld c,a			;87a2
 	ld a,d			;87a3
@@ -1131,11 +1131,11 @@ L_8798:
 	ld d,a			;87a6
 	ret			;87a7
 sprite_uno:		; Un atributo: Y, X, patron
-	ld (hl),e			;87a8
+	ld (hl),e			;87a8   ; Y
 	inc hl			;87a9
-	ld (hl),d			;87aa
+	ld (hl),d			;87aa   ; X
 	inc hl			;87ab
-	ld (hl),c			;87ac
+	ld (hl),c			;87ac   ; patron
 	inc hl			;87ad
 	inc hl			;87ae
 	ret			;87af
@@ -1482,7 +1482,7 @@ L_89F1:
 	ret			;89f5
 objeto_67:		; La rutina de los objetos de tipo 0x67 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,L_8A07		;89f6   ; Z: ya creado; NZ: crearlo
-	ld hl,06270h		;89f8
+	ld hl,06270h		;89f8   ; el descriptor
 	call crea_objeto		;89fb   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ld (ix+028h),000h		;89fe   ; +0x28 estado
 	ld (ix+010h),05bh		;8a02   ; +0x10 dato (mensaje, bandera o cuenta)
@@ -1515,7 +1515,7 @@ L_8A28:
 	jp 07a25h		;8a39   ; final: El final
 objeto_65:		; La rutina de los objetos de tipo 0x65 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+29		;8a3c   ; Z: ya creado; NZ: crearlo
-	ld hl,08a50h		;8a3e
+	ld hl,08a50h		;8a3e   ; el descriptor
 	call crea_objeto_0		;8a41   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	xor a			;8a44
 	ld (0cd40h),a		;8a45
@@ -1543,7 +1543,7 @@ L_8A59:
 	ret			;8a69
 objeto_6D:		; La rutina de los objetos de tipo 0x6D (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+19		;8a6a   ; Z: ya creado; NZ: crearlo
-	ld hl,08a73h		;8a6c
+	ld hl,08a73h		;8a6c   ; el descriptor
 	call crea_objeto		;8a6f   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ret			;8a72
 
@@ -1562,7 +1562,7 @@ L_8A7D:
 	ret			;8a80
 objeto_6E:		; La rutina de los objetos de tipo 0x6E (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+19		;8a81   ; Z: ya creado; NZ: crearlo
-	ld hl,08a8ah		;8a83
+	ld hl,08a8ah		;8a83   ; el descriptor
 	call crea_objeto		;8a86   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ret			;8a89
 
@@ -1581,7 +1581,7 @@ L_8A94:
 	ret			;8a97
 objeto_4E:		; La rutina de los objetos de tipo 0x4E (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+23		;8a98   ; Z: ya creado; NZ: crearlo
-	ld hl,08aa1h		;8a9a
+	ld hl,08aa1h		;8a9a   ; el descriptor
 	call crea_objeto_0		;8a9d   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ret			;8aa0
 
@@ -1669,7 +1669,7 @@ DATA_8B26:
 
 objeto_52:		; La rutina de los objetos de tipo 0x52 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+23		;8b4a   ; Z: ya creado; NZ: crearlo
-	ld hl,08b53h		;8b4c
+	ld hl,08b53h		;8b4c   ; el descriptor
 	call crea_objeto_0		;8b4f   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ret			;8b52
 
@@ -1766,11 +1766,11 @@ L_8BF0:
 	ld b,00ch		;8bf7
 	ld c,(ix+010h)		;8bf9   ; +0x10 dato (mensaje, bandera o cuenta)
 L_8BFC:
-	ld a,(iy+000h)		;8bfc
+	ld a,(iy+000h)		;8bfc   ; activo y no vencido (bits 7-6 = 10)?
 	and 0c0h		;8bff
 	cp 080h		;8c01
 	jr nz,L_8C0A		;8c03
-	ld a,(iy+001h)		;8c05
+	ld a,(iy+001h)		;8c05   ; del tipo C?
 	cp c			;8c08
 	ret z			;8c09
 L_8C0A:
@@ -1820,7 +1820,7 @@ L_8C54:
 	ret			;8c58
 objeto_2F:		; La rutina de los objetos de tipo 0x2F (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+26		;8c59   ; Z: ya creado; NZ: crearlo
-	ld hl,08c62h		;8c5b
+	ld hl,08c62h		;8c5b   ; el descriptor
 	call crea_objeto		;8c5e   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ret			;8c61
 
@@ -1842,7 +1842,7 @@ L_8C73:
 	ret			;8c7c
 objeto_45_46:		; La rutina de los objetos de tipo 0x45, 0x46 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+29		;8c7d   ; Z: ya creado; NZ: crearlo
-	ld hl,08c89h		;8c7f
+	ld hl,08c89h		;8c7f   ; el descriptor
 	call crea_objeto		;8c82   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_8D1E		;8c85
 	ret			;8c88
@@ -1945,7 +1945,7 @@ DATA_8D2A:
 
 objeto_44:		; La rutina de los objetos de tipo 0x44 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+28		;8d40   ; Z: ya creado; NZ: crearlo
-	ld hl,08d4ch		;8d42
+	ld hl,08d4ch		;8d42   ; el descriptor
 	call crea_objeto_0		;8d45   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	call L_8E14		;8d48
 	ret			;8d4b
@@ -2079,7 +2079,7 @@ DATA_8E20:
 
 objeto_43:		; La rutina de los objetos de tipo 0x43 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+30		;8e43   ; Z: ya creado; NZ: crearlo
-	ld hl,08e53h		;8e45
+	ld hl,08e53h		;8e45   ; el descriptor
 	call crea_objeto_0		;8e48   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	inc (ix+002h)		;8e4b   ; +0x02 Y
 	ld (ix+022h),002h		;8e4e   ; +0x22 paso entre dibujos
@@ -2217,7 +2217,7 @@ L_8F34:
 	ret			;8f37
 objeto_42_6B:		; La rutina de los objetos de tipo 0x42, 0x6B (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+29		;8f38   ; Z: ya creado; NZ: crearlo
-	ld hl,08f47h		;8f3a
+	ld hl,08f47h		;8f3a   ; el descriptor
 	call crea_objeto_0		;8f3d   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ld a,(ix+010h)		;8f40   ; +0x10 dato (mensaje, bandera o cuenta)
 	ld (ix+011h),a		;8f43   ; +0x11 lo que deja (b0:7636)
@@ -2257,7 +2257,7 @@ L_8F7D:
 objeto_41:		; La rutina de los objetos de tipo 0x41 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+24		;8f80   ; Z: ya creado; NZ: crearlo
 L_8F82:
-	ld hl,08f8fh		;8f82
+	ld hl,08f8fh		;8f82   ; el descriptor
 	call crea_objeto_0		;8f85   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ld a,(ix+012h)		;8f88   ; +0x12 tabla de recorridos / destino (bajo)
 	call pon_ritmo_movimiento		;8f8b   ; pon_ritmo_movimiento: A = cuadros por paso
@@ -2341,7 +2341,7 @@ L_901F:
 	ret			;9020
 objeto_28_4D_51:		; La rutina de los objetos de tipo 0x28, 0x4D, 0x51 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+73		;9021   ; Z: ya creado; NZ: crearlo
-	ld hl,09059h		;9023
+	ld hl,09059h		;9023   ; el descriptor
 	call crea_objeto_0		;9026   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	call L_90DE		;9029
 	ld a,04dh		;902c
@@ -2471,7 +2471,7 @@ DATA_9122:
 
 objeto_53:		; La rutina de los objetos de tipo 0x53 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+41		;913f   ; Z: ya creado; NZ: crearlo
-	ld hl,09157h		;9141
+	ld hl,09157h		;9141   ; el descriptor
 	call crea_objeto		;9144   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_91A6		;9147
 	call encara_y		;914a   ; encara_y: Sentido en Y hacia el protagonista
@@ -2551,7 +2551,7 @@ L_91D4:
 	jr L_91A6		;91ea
 objeto_29_4A:		; La rutina de los objetos de tipo 0x29, 0x4A (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+53		;91ec   ; Z: ya creado; NZ: crearlo
-	ld hl,09210h		;91ee
+	ld hl,09210h		;91ee   ; el descriptor
 	call crea_objeto		;91f1   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ld hl,092b2h		;91f4
 	call pon_recorrido		;91f7   ; pon_recorrido: HL = tabla de recorridos
@@ -2659,7 +2659,7 @@ DATA_92B2:
 
 objeto_2A_61:		; La rutina de los objetos de tipo 0x2A, 0x61 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+43		;9303   ; Z: ya creado; NZ: crearlo
-	ld hl,0931dh		;9305
+	ld hl,0931dh		;9305   ; el descriptor
 	call crea_objeto		;9308   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_9398		;930b
 	ld a,061h		;930e
@@ -2746,7 +2746,7 @@ DATA_93A6:
 
 objeto_2B_55:		; La rutina de los objetos de tipo 0x2B, 0x55 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+62		;93c0   ; Z: ya creado; NZ: crearlo
-	ld hl,093edh		;93c2
+	ld hl,093edh		;93c2   ; el descriptor
 	call crea_objeto		;93c5   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_858B		;93c8
 	call marca_en_el_borde		;93cb   ; marca_en_el_borde: Pone el bit 6 de +0 si el objeto esta en un borde
@@ -2789,7 +2789,7 @@ L_9417:
 	ret			;941d
 objeto_2C_49:		; La rutina de los objetos de tipo 0x2C, 0x49 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+52		;941e   ; Z: ya creado; NZ: crearlo
-	ld hl,09441h		;9420
+	ld hl,09441h		;9420   ; el descriptor
 	call crea_objeto		;9423   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ld hl,094feh		;9426
 	call pon_recorrido		;9429   ; pon_recorrido: HL = tabla de recorridos
@@ -2904,7 +2904,7 @@ DATA_94FE:
 
 objeto_2D_56:		; La rutina de los objetos de tipo 0x2D, 0x56 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+49		;9512   ; Z: ya creado; NZ: crearlo
-	ld hl,09532h		;9514
+	ld hl,09532h		;9514   ; el descriptor
 	call crea_objeto		;9517   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call encara_x		;951a   ; encara_x: Sentido en X hacia el protagonista
 	call L_858B		;951d
@@ -2977,7 +2977,7 @@ DATA_959B:
 
 objeto_2E:		; La rutina de los objetos de tipo 0x2E (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+35		;95a7   ; Z: ya creado; NZ: crearlo
-	ld hl,095b9h		;95a9
+	ld hl,095b9h		;95a9   ; el descriptor
 	call crea_objeto		;95ac   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_964C		;95af
 	call L_858B		;95b2
@@ -3182,7 +3182,7 @@ L_972C:
 	ret			;974a
 objeto_32:		; La rutina de los objetos de tipo 0x32 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+31		;974b   ; Z: ya creado; NZ: crearlo
-	ld hl,09759h		;974d
+	ld hl,09759h		;974d   ; el descriptor
 	call crea_objeto		;9750   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ld d,01ch		;9753
 	call L_9792		;9755
@@ -3224,7 +3224,7 @@ L_9792:
 	ret			;979b
 objeto_34_59:		; La rutina de los objetos de tipo 0x34, 0x59 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+43		;979c   ; Z: ya creado; NZ: crearlo
-	ld hl,097b6h		;979e
+	ld hl,097b6h		;979e   ; el descriptor
 	call crea_objeto		;97a1   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_9809		;97a4
 	ld a,059h		;97a7
@@ -3344,7 +3344,7 @@ L_9870:
 	ret			;9875
 objeto_31:		; La rutina de los objetos de tipo 0x31 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+23		;9876   ; Z: ya creado; NZ: crearlo
-	ld hl,0987fh		;9878
+	ld hl,0987fh		;9878   ; el descriptor
 	call crea_objeto_0		;987b   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ret			;987e
 
@@ -3383,7 +3383,7 @@ L_98B2:
 	ret			;98b6
 objeto_35_58:		; La rutina de los objetos de tipo 0x35, 0x58 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+46		;98b7   ; Z: ya creado; NZ: crearlo
-	ld hl,098d4h		;98b9
+	ld hl,098d4h		;98b9   ; el descriptor
 	call crea_objeto		;98bc   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ld a,058h		;98bf
 	ld hl,098ceh		;98c1
@@ -3420,7 +3420,7 @@ L_98FD:
 	ret			;9903
 objeto_36_5F:		; La rutina de los objetos de tipo 0x36, 0x5F (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+49		;9904   ; Z: ya creado; NZ: crearlo
-	ld hl,09924h		;9906
+	ld hl,09924h		;9906   ; el descriptor
 	call crea_objeto		;9909   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call encara_x		;990c   ; encara_x: Sentido en X hacia el protagonista
 	ld a,05fh		;990f
@@ -3461,7 +3461,7 @@ L_9956:
 	ret			;995c
 objeto_37_5B:		; La rutina de los objetos de tipo 0x37, 0x5B (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+76		;995d   ; Z: ya creado; NZ: crearlo
-	ld hl,09998h		;995f
+	ld hl,09998h		;995f   ; el descriptor
 	call crea_objeto		;9962   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call encara_x		;9965   ; encara_x: Sentido en X hacia el protagonista
 	call L_9A25		;9968
@@ -3572,7 +3572,7 @@ L_9A2F:
 	ret			;9a45
 objeto_5A:		; La rutina de los objetos de tipo 0x5A (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+24		;9a46   ; Z: ya creado; NZ: crearlo
-	ld hl,09a4fh		;9a48
+	ld hl,09a4fh		;9a48   ; el descriptor
 	call crea_objeto		;9a4b   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ret			;9a4e
 
@@ -3613,7 +3613,7 @@ L_9A8A:
 	ret			;9a8d
 objeto_38_5C:		; La rutina de los objetos de tipo 0x38, 0x5C (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+38		;9a8e   ; Z: ya creado; NZ: crearlo
-	ld hl,09aa3h		;9a90
+	ld hl,09aa3h		;9a90   ; el descriptor
 	call crea_objeto		;9a93   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_9AE6		;9a96
 	call encara_x		;9a99   ; encara_x: Sentido en X hacia el protagonista
@@ -3663,7 +3663,7 @@ L_9AE6:
 	ret			;9af3
 objeto_39_5D:		; La rutina de los objetos de tipo 0x39, 0x5D (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+46		;9af4   ; Z: ya creado; NZ: crearlo
-	ld hl,09b11h		;9af6
+	ld hl,09b11h		;9af6   ; el descriptor
 	call crea_objeto		;9af9   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_9AE6		;9afc
 	call encara_x		;9aff   ; encara_x: Sentido en X hacia el protagonista
@@ -3703,7 +3703,7 @@ L_9B46:
 	ret			;9b4c
 objeto_3B_5E:		; La rutina de los objetos de tipo 0x3B, 0x5E (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+46		;9b4d   ; Z: ya creado; NZ: crearlo
-	ld hl,09b6ah		;9b4f
+	ld hl,09b6ah		;9b4f   ; el descriptor
 	call crea_objeto		;9b52   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_9C6D		;9b55
 	call L_9BC9		;9b58
@@ -3769,7 +3769,7 @@ L_9BC9:
 	ret			;9bd8
 objeto_3C:		; La rutina de los objetos de tipo 0x3C (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+38		;9bd9   ; Z: ya creado; NZ: crearlo
-	ld hl,09beeh		;9bdb
+	ld hl,09beeh		;9bdb   ; el descriptor
 	call crea_objeto		;9bde   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_858B		;9be1
 	call marca_en_el_borde		;9be4   ; marca_en_el_borde: Pone el bit 6 de +0 si el objeto esta en un borde
@@ -3825,7 +3825,7 @@ L_9C47:
 	ret			;9c4d
 objeto_3D_60:		; La rutina de los objetos de tipo 0x3D, 0x60 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+86		;9c4e   ; Z: ya creado; NZ: crearlo
-	ld hl,09c93h		;9c50
+	ld hl,09c93h		;9c50   ; el descriptor
 	call crea_objeto		;9c53   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	call L_9C6D		;9c56
 	ld a,060h		;9c59
@@ -3927,7 +3927,7 @@ DATA_9D01:
 
 objeto_3E:		; La rutina de los objetos de tipo 0x3E (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+34		;9d69   ; Z: ya creado; NZ: crearlo
-	ld hl,09d7ah		;9d6b
+	ld hl,09d7ah		;9d6b   ; el descriptor
 	call crea_objeto		;9d6e   ; crea_objeto: Rellena la ficha desde el descriptor de HL
 	ld d,01bh		;9d71
 	call L_9792		;9d73
@@ -3964,7 +3964,7 @@ L_9DAC:
 	ret			;9db2
 objeto_40:		; La rutina de los objetos de tipo 0x40 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+27		;9db3   ; Z: ya creado; NZ: crearlo
-	ld hl,09dc2h		;9db5
+	ld hl,09dc2h		;9db5   ; el descriptor
 	call crea_objeto_0		;9db8   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ld a,(ix+010h)		;9dbb   ; +0x10 dato (mensaje, bandera o cuenta)
 	ld (ix+011h),a		;9dbe   ; +0x11 lo que deja (b0:7636)
@@ -4173,14 +4173,14 @@ L_9F6B:
 	call 0784fh		;9f76   ; suelta_hueco: Un uso menos del hueco A
 	jp borra_objeto		;9f79   ; borra_objeto: Libera la ficha
 L_9F7C:
-	ld a,(ix+011h)		;9f7c   ; +0x11 lo que deja (b0:7636)
+	ld a,(ix+011h)		;9f7c   ; lo que deja: 0x1D, 0x1E o 0x1F, cada uno con su descriptor
 	ld hl,09f9eh		;9f7f
 	cp 01dh		;9f82
 	jr z,L_9F95		;9f84
-	ld hl,09fa1h		;9f86
+	ld hl,09fa1h		;9f86   ; 0x1E
 	cp 01eh		;9f89
 	jr z,L_9F95		;9f8b
-	ld hl,09fa4h		;9f8d
+	ld hl,09fa4h		;9f8d   ; 0x1F
 	cp 01fh		;9f90
 	jr z,L_9F95		;9f92
 	ret			;9f94
@@ -4206,7 +4206,7 @@ DATA_9F9E:
 
 objeto_12:		; La rutina de los objetos de tipo 0x12 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+22		;9fee   ; Z: ya creado; NZ: crearlo
-	ld hl,09ff7h		;9ff0
+	ld hl,09ff7h		;9ff0   ; el descriptor
 	call crea_objeto_0		;9ff3   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ret			;9ff6
 
@@ -4241,7 +4241,7 @@ L_A01E:
 	ret			;a02a
 objeto_16:		; La rutina de los objetos de tipo 0x16 (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+21		;a02b   ; Z: ya creado; NZ: crearlo
-	ld hl,0a03bh		;a02d
+	ld hl,0a03bh		;a02d   ; el descriptor
 	call crea_objeto_0		;a030   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	call L_A0D4		;a033
 	ld (ix+00fh),010h		;a036
@@ -4390,12 +4390,12 @@ L_A117:
 	ld a,008h		;a13c
 	call 049c7h		;a13e   ; efecto: Efecto A en la cuarta pista si esta libre
 L_A141:
-	pop de			;a141
+	pop de			;a141   ; la siguiente pieza, 16 a la derecha
 	pop bc			;a142
 	ld a,d			;a143
 	add a,010h		;a144
 	ld d,a			;a146
-	inc iy		;a147
+	inc iy		;a147   ; la siguiente pieza (4 bytes)
 	inc iy		;a149
 	inc iy		;a14b
 	inc iy		;a14d
@@ -4410,10 +4410,10 @@ L_A152:
 	scf			;a15b   ; acarreo: si
 	ret			;a15c
 L_A15D:
-	ld a,(0d1e8h)		;a15d   ; 0xD1E8 bomba
+	ld a,(0d1e8h)		;a15d   ; la bomba en marcha?
 	bit 6,a		;a160
 	jr z,L_A187		;a162
-	ld hl,(0d1f6h)		;a164
+	ld hl,(0d1f6h)		;a164   ; su caja contra la casilla de IY (16 x 16)
 	ld a,(iy+001h)		;a167
 	cp h			;a16a
 	jr nc,L_A187		;a16b
@@ -4444,7 +4444,7 @@ L_A189:
 	pop hl			;a194
 	ret			;a195
 L_A196:
-	call L_AB59		;a196
+	call piezas_recordadas		;a196   ; piezas_recordadas: DE = las piezas que quedaban
 	ex de,hl			;a199
 	ld iy,0cfc2h		;a19a
 	ld de,00004h		;a19e
@@ -4464,12 +4464,12 @@ L_A1AF:
 	ld hl,00000h		;a1b7
 	ld b,010h		;a1ba
 L_A1BC:
-	ld a,(iy+000h)		;a1bc
+	ld a,(iy+000h)		;a1bc   ; un bit por pieza: 1 si sigue (bit 0 de su X a 0)
 	rrca			;a1bf
 	ccf			;a1c0
 	rl l		;a1c1
 	rl h		;a1c3
-	add iy,de		;a1c5
+	add iy,de		;a1c5   ; la siguiente pieza (4 bytes)
 	djnz L_A1BC		;a1c7
 	ex de,hl			;a1c9
 	pop hl			;a1ca
@@ -4515,7 +4515,7 @@ L_A20B:
 	pop hl			;a21f
 	pop de			;a220
 L_A221:
-	ld bc,0fff0h		;a221
+	ld bc,0fff0h		;a221   ; la fila de arriba
 	add hl,bc			;a224
 	ld a,e			;a225
 	sub 010h		;a226
@@ -4530,7 +4530,7 @@ L_A22C:
 	ld c,(ix+00eh)		;a235   ; +0x0E cuenta del paso
 	inc c			;a238
 L_A239:
-	ld a,(hl)			;a239
+	ld a,(hl)			;a239   ; la casilla 0x37?
 	cp 037h		;a23a
 	jr nz,L_A242		;a23c
 	or a			;a23e
@@ -4624,10 +4624,10 @@ L_A2BD:
 	call 04f24h		;a2cb   ; copia_hmmm: HMMM
 	pop hl			;a2ce
 L_A2CF:
-	ld a,d			;a2cf
+	ld a,d			;a2cf   ; 0x40 a la derecha
 	add a,040h		;a2d0
 	ld d,a			;a2d2
-	inc hl			;a2d3
+	inc hl			;a2d3   ; la siguiente (4 bytes)
 	inc hl			;a2d4
 	inc hl			;a2d5
 	inc hl			;a2d6
@@ -4663,28 +4663,28 @@ DATA_A2F8:
 ; ======================================================================
 
 
-L_A2FC:
+icono_senal:		; El icono de la senal (0xCD21) en el marcador (0xE8, 0x98): copiado de (0xC0, 0x80) o borrado
 	ld a,(0cd21h)		;a2fc
 	ld hl,080c0h		;a2ff
 	ld de,0e898h		;a302
-	jr L_A310		;a305
-L_A307:
+	jr icono		;a305
+icono_botas:		; El icono de las botas (0xCD78) en (0xE8, 0xA8): copiado de (0xC0, 0x70) o borrado
 	ld a,(0cd78h)		;a307   ; 0xCD78 botas
 	ld hl,070c0h		;a30a
 	ld de,0e8a8h		;a30d
-L_A310:
+icono:		; Con A distinto de 0 copia el icono de 16 x 16; si no, borra su sitio
 	or a			;a310
 	jr nz,L_A31D		;a311
-	ex de,hl			;a313
+	ex de,hl			;a313   ; sin el: borra
 	ld de,01010h		;a314
 	ld b,011h		;a317
 	call 04e99h		;a319   ; rellena_hmmv: HMMV
 	ret			;a31c
 L_A31D:
-	call 04e54h		;a31d   ; tamano_16: Ordenes de 16 x 16
+	call 04e54h		;a31d   ; con el: lo copia
 	call 04f24h		;a320   ; copia_hmmm: HMMM
 	ret			;a323
-L_A324:
+cruza_al_otro_lado:		; El protagonista al otro borde: X + 16 si estaba en 0, X - 16 si no
 	ld a,(0cca2h)		;a324   ; 0xCCA2 X del protagonista
 	or a			;a327
 	ld c,010h		;a328
@@ -4792,7 +4792,7 @@ L_A3EF:
 L_A3FD:
 	call L_AAC7		;a3fd
 L_A400:
-	call L_AAE9		;a400
+	call sube_lineas		;a400   ; sube_lineas: YMMM de B lineas a la Y 0xFC
 	ld a,(ix+005h)		;a403   ; +0x05 primer patron (dibujo base)
 	call pon_sprites		;a406   ; pon_sprites: Escribe el objeto en la tabla de atributos
 	ret			;a409
@@ -5323,16 +5323,16 @@ L_A8FF:
 	ld (iy+003h),a		;a90f
 	ret			;a912
 L_A913:
-	ld c,03ah		;a913
+	ld c,03ah		;a913   ; la casilla 0x3A
 	call L_9824		;a915
 	ret nc			;a918
-	ld a,(iy+003h)		;a919
+	ld a,(iy+003h)		;a919   ; 8 a la derecha
 	add a,008h		;a91c
 	ld (iy+003h),a		;a91e
 	ret			;a921
 objeto_3A:		; La rutina de los objetos de tipo 0x3A (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+23		;a922   ; Z: ya creado; NZ: crearlo
-	ld hl,0a92bh		;a924
+	ld hl,0a92bh		;a924   ; el descriptor
 	call crea_objeto_0		;a927   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ret			;a92a
 
@@ -5356,11 +5356,11 @@ L_A939:
 	call pon_sprites		;a947   ; pon_sprites: Escribe el objeto en la tabla de atributos
 	ret			;a94a
 L_A94B:
-	ld (ix+00fh),028h		;a94b
+	ld (ix+00fh),028h		;a94b   ; 0x28 cuadros
 	ld c,06ch		;a94f
 	call L_9853		;a951
 	call L_983C		;a954
-	ld a,(iy+003h)		;a957
+	ld a,(iy+003h)		;a957   ; 8 a la derecha y 16 mas abajo
 	add a,008h		;a95a
 	ld (iy+003h),a		;a95c
 	ld a,(iy+002h)		;a95f
@@ -5388,7 +5388,7 @@ DATA_A968:
 
 objeto_6C:		; La rutina de los objetos de tipo 0x6C (b0:5E18): con NZ los crea, con Z se mueven
 	jr z,$+23		;a9f4   ; Z: ya creado; NZ: crearlo
-	ld hl,0a9fdh		;a9f6
+	ld hl,0a9fdh		;a9f6   ; el descriptor
 	call crea_objeto_0		;a9f9   ; crea_objeto_0: Rellena la ficha desde el descriptor de HL
 	ret			;a9fc
 
@@ -5501,52 +5501,56 @@ L_AAD8:
 L_AAE7:
 	add hl,de			;aae7
 	ret			;aae8
-L_AAE9:
+sube_lineas:		; YMMM de B lineas a la Y 0xFC
 	ld de,000fch		;aae9
 	call 04ecah		;aaec   ; mueve_lineas_ymmm: YMMM
 	ei			;aaef
 	ret			;aaf0
-L_AAF1:
+olvida_pantallas:		; Los 50 registros de la memoria de pantallas a cero (0x15E bytes)
 	ld hl,0d052h		;aaf1
 	ld bc,0015eh		;aaf4
 	xor a			;aaf7
 	call 04467h		;aaf8   ; rellena_bc: BC bytes de A desde HL
 	ret			;aafb
-L_AAFC:
+olvida_casi_todo:		; Borra los registros de la memoria salvo los especiales (edad 0xFF)
 	push ix		;aafc
 	ld ix,0d052h		;aafe
 	ld b,032h		;ab02
 	ld de,00007h		;ab04
 L_AB07:
-	ld a,(ix+006h)		;ab07   ; +0x06 atributos (baja)
+	ld a,(ix+006h)		;ab07   ; especial?
 	cp 0ffh		;ab0a
 	jr z,L_AB1A		;ab0c
-	ld (ix+000h),000h		;ab0e   ; +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
-	ld (ix+001h),000h		;ab12   ; +0x01 tipo (b0:5E18)
-	ld (ix+006h),000h		;ab16   ; +0x06 atributos (baja)
+	ld (ix+000h),000h		;ab0e   ; borrado
+	ld (ix+001h),000h		;ab12
+	ld (ix+006h),000h		;ab16
 L_AB1A:
 	add ix,de		;ab1a
 	djnz L_AB07		;ab1c
 	pop ix		;ab1e
 	ret			;ab20
-L_AB21:
-	call L_ABBE		;ab21
+
+; ----------------------------------------------------------------------
+; ===== La memoria de las pantallas: 50 registros de 7 bytes en 0xD052 =====
+; ----------------------------------------------------------------------
+recuerda_pantalla:		; Al salir: apunta la entrada del mapa, los objetos que quedan, las piezas y si hay algo especial
+	call registro_de_pantalla		;ab21   ; el registro de esta pantalla (o uno libre / el mas viejo)
 	ld de,(0cc8eh)		;ab24   ; 0xCC8E entrada del mapa
 	ld (hl),e			;ab28
 	inc hl			;ab29
 	ld (hl),d			;ab2a
 	inc hl			;ab2b
-	call L_AB62		;ab2c
+	call objetos_vivos		;ab2c   ; los objetos vivos (b1:AB62)
 	ld (hl),e			;ab2f
 	inc hl			;ab30
 	ld (hl),d			;ab31
 	inc hl			;ab32
-	call L_A1AF		;ab33
+	call L_A1AF		;ab33   ; las piezas que quedan (b1:A1AF)
 	ld (hl),e			;ab36
 	inc hl			;ab37
 	ld (hl),d			;ab38
 	inc hl			;ab39
-	ld a,(0cd16h)		;ab3a
+	ld a,(0cd16h)		;ab3a   ; especial (0xCD16 o 0xCD33): no se borra nunca (0xFF)
 	or a			;ab3d
 	jr nz,L_AB46		;ab3e
 	ld a,(0cd33h)		;ab40
@@ -5557,8 +5561,8 @@ L_AB46:
 L_AB48:
 	ld (hl),a			;ab48
 	ret			;ab49
-L_AB4A:
-	call L_AB97		;ab4a
+objetos_recordados:		; DE = los objetos que quedaban en esta pantalla (0xFFFF si no se recuerda)
+	call busca_registro		;ab4a   ; busca_registro: HL = el registro de esta pantalla
 	jr nc,L_AB55		;ab4d
 L_AB4F:
 	inc hl			;ab4f
@@ -5570,13 +5574,13 @@ L_AB4F:
 L_AB55:
 	ld de,0ffffh		;ab55
 	ret			;ab58
-L_AB59:
-	call L_AB97		;ab59
+piezas_recordadas:		; DE = las piezas que quedaban
+	call busca_registro		;ab59   ; busca_registro: HL = el registro de esta pantalla
 	jr nc,L_AB55		;ab5c
 	inc hl			;ab5e
 	inc hl			;ab5f
 	jr L_AB4F		;ab60
-L_AB62:
+objetos_vivos:		; DE = un bit por objeto (12) activo; los del tipo 0x0A que no dejan 0x23 no cuentan
 	push ix		;ab62
 	push hl			;ab64
 	ld ix,0d25bh		;ab65   ; 0xD25B fichas de los objetos
@@ -5595,7 +5599,7 @@ L_AB71:
 	jr z,L_AB88		;ab84
 	res 7,c		;ab86
 L_AB88:
-	rlc c		;ab88
+	rlc c		;ab88   ; el bit 7 al resultado
 	rl l		;ab8a
 	rl h		;ab8c
 	add ix,de		;ab8e
@@ -5604,19 +5608,19 @@ L_AB88:
 	pop hl			;ab93
 	pop ix		;ab94
 	ret			;ab96
-L_AB97:
+busca_registro:		; HL = el registro de esta pantalla (0xCC8E) y A su edad; CF si esta
 	ld de,(0cc8eh)		;ab97   ; 0xCC8E entrada del mapa
 	ld hl,0d052h		;ab9b
 	ld b,032h		;ab9e
 L_ABA0:
-	ld a,e			;aba0
+	ld a,e			;aba0   ; la entrada del mapa coincide?
 	cp (hl)			;aba1
 	inc hl			;aba2
 	jr nz,L_ABB4		;aba3
 	ld a,d			;aba5
 	cp (hl)			;aba6
 	jr nz,L_ABB4		;aba7
-	push hl			;aba9
+	push hl			;aba9   ; la edad (byte 6)
 	inc hl			;abaa
 	inc hl			;abab
 	inc hl			;abac
@@ -5628,7 +5632,7 @@ L_ABA0:
 	scf			;abb2   ; acarreo: si
 	ret			;abb3
 L_ABB4:
-	inc hl			;abb4
+	inc hl			;abb4   ; el siguiente registro (7 bytes)
 	inc hl			;abb5
 	inc hl			;abb6
 	inc hl			;abb7
@@ -5637,24 +5641,24 @@ L_ABB4:
 	djnz L_ABA0		;abba
 	or a			;abbc
 	ret			;abbd
-L_ABBE:
-	call L_AB97		;abbe
+registro_de_pantalla:		; Si no esta, uno libre o el mas viejo y todos envejecen; si esta, envejecen los mas nuevos que el
+	call busca_registro		;abbe   ; busca_registro: HL = el registro de esta pantalla
 	jr c,L_ABCB		;abc1
-	call L_ABFE		;abc3
-	call L_ABD1		;abc6
+	call envejece_todos		;abc3   ; envejece_todos: Todos los registros un punto mas viejos
+	call registro_libre		;abc6   ; registro_libre: HL = un registro libre o, si no hay, el de mas edad
 	jr L_ABD0		;abc9
 L_ABCB:
 	cp 0ffh		;abcb
-	call nz,L_AC00		;abcd
+	call nz,envejece_menores		;abcd   ; envejece_menores: Los registros con edad menor que C, un punto mas viejos
 L_ABD0:
 	ret			;abd0
-L_ABD1:
+registro_libre:		; HL = un registro libre o, si no hay, el de mas edad
 	ld hl,0d052h		;abd1
 	ld b,032h		;abd4
 	ld c,000h		;abd6
 	ld de,0d059h		;abd8
 L_ABDB:
-	xor a			;abdb
+	xor a			;abdb   ; libre (entrada 0)?
 	cp (hl)			;abdc
 	inc hl			;abdd
 	jr nz,L_ABE5		;abde
@@ -5668,13 +5672,13 @@ L_ABE5:
 	inc hl			;abe7
 	inc hl			;abe8
 	inc hl			;abe9
-	ld a,(hl)			;abea
+	ld a,(hl)			;abea   ; su edad
 	inc hl			;abeb
-	cp 0ffh		;abec
+	cp 0ffh		;abec   ; 0xFF: no se borra
 	jr z,L_ABF6		;abee
 	cp c			;abf0
 	jr c,L_ABF6		;abf1
-	ld c,a			;abf3
+	ld c,a			;abf3   ; el mas viejo hasta ahora
 	ld d,h			;abf4
 	ld e,l			;abf5
 L_ABF6:
@@ -5683,28 +5687,28 @@ L_ABF6:
 	ld de,0fff9h		;abf9
 	add hl,de			;abfc
 	ret			;abfd
-L_ABFE:
+envejece_todos:		; Todos los registros un punto mas viejos
 	ld a,0feh		;abfe
-L_AC00:
+envejece_menores:		; Los registros con edad menor que C, un punto mas viejos
 	ld c,a			;ac00
 	push ix		;ac01
 	ld ix,0d052h		;ac03
 	ld de,00007h		;ac07
 	ld b,032h		;ac0a
 L_AC0C:
-	ld a,(ix+000h)		;ac0c   ; +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
+	ld a,(ix+000h)		;ac0c   ; el tipo
 	or a			;ac0f   ; libre?
 	jr nz,L_AC18		;ac10
-	ld a,(ix+001h)		;ac12   ; +0x01 tipo (b0:5E18)
+	ld a,(ix+001h)		;ac12   ; vacio: no cuenta
 	or a			;ac15
 	jr z,L_AC25		;ac16
 L_AC18:
-	ld a,(ix+006h)		;ac18   ; +0x06 atributos (baja)
+	ld a,(ix+006h)		;ac18   ; 0xFF: no envejece
 	cp 0ffh		;ac1b
 	jr z,L_AC25		;ac1d
 	cp c			;ac1f
 	jr nc,L_AC25		;ac20
-	inc (ix+006h)		;ac22   ; +0x06 atributos (baja)
+	inc (ix+006h)		;ac22
 L_AC25:
 	add ix,de		;ac25
 	djnz L_AC0C		;ac27
@@ -6020,41 +6024,45 @@ DATA_AC2C:
 ; ======================================================================
 
 
-L_BEE3:
+
+; ----------------------------------------------------------------------
+; ===== El selector de pantallas (secreto) =====
+; ----------------------------------------------------------------------
+selector_de_pantallas:		; Desde el bucle: con la prueba de musicas abierta (0xCD46, b0:7E7F) y SELECT, un numero de 3 cifras; la accion lleva a esa pantalla de la lista de b1:AC3F
 	ld a,(0cd46h)		;bee3
 	or a			;bee6
 	ret z			;bee7
 	call 07a05h		;bee8   ; tecla_select: Fila 7 bit 6
 	ret nc			;beeb
-	ld l,048h		;beec
+	ld l,048h		;beec   ; el mensaje 0x48
 	call 051cfh		;beee   ; mensaje: Escribe el mensaje L en DE
 L_BEF1:
-	call 07a05h		;bef1   ; tecla_select: Fila 7 bit 6
+	call 07a05h		;bef1   ; espera a que se suelte SELECT
 	jr c,L_BEF1		;bef4
 	xor a			;bef6
 	ld (0cd4bh),a		;bef7
 	ld (0cd4ch),a		;befa
-	call L_BFD5		;befd
+	call pinta_cifras		;befd   ; pinta_cifras: Las 3 cifras en
 L_BF00:
 	call 044b4h		;bf00   ; espera_cuadro: Espera a la siguiente interrupcion
 	ld hl,0cd4ch		;bf03
 	inc (hl)			;bf06
-	call L_BFB8		;bf07
-	call 07a05h		;bf0a   ; tecla_select: Fila 7 bit 6
+	call cursor_cifra		;bf07   ; cursor_cifra: El cursor bajo la cifra elegida
+	call 07a05h		;bf0a   ; SELECT otra vez: sale
 	jr c,L_BF20		;bf0d
 	call 07924h		;bf0f   ; lee_mandos: Los mandos de este cuadro
-	ld a,(0ccabh)		;bf12   ; 0xCCAB accion pulsada
+	ld a,(0ccabh)		;bf12   ; la accion: va
 	or a			;bf15
-	jr nz,L_BF26		;bf16
-	call L_BF63		;bf18
-	call L_BFD5		;bf1b
+	jr nz,va_a_pantalla		;bf16
+	call cambia_cifra		;bf18   ; arriba/abajo cambian la cifra, izquierda/derecha eligen cual
+	call pinta_cifras		;bf1b   ; pinta_cifras: Las 3 cifras en
 	jr L_BF00		;bf1e
 L_BF20:
 	call 07a05h		;bf20   ; tecla_select: Fila 7 bit 6
 	jr c,L_BF20		;bf23
 	ret			;bf25
-L_BF26:
-	call L_BF3D		;bf26
+va_a_pantalla:		; La pantalla del numero elegido: si esta en la lista, la monta y vuelve al bucle
+	call numero_elegido		;bf26   ; numero_elegido: HL = centenas * 100 + decenas * 10 + unidades
 	ld c,l			;bf29
 	call 06572h		;bf2a   ; busca_destino: En b1
 	jr c,L_BF3C		;bf2d
@@ -6064,19 +6072,19 @@ L_BF26:
 	jp 041bah		;bf39   ; bucle: Un cuadro de juego
 L_BF3C:
 	ret			;bf3c
-L_BF3D:
+numero_elegido:		; HL = centenas * 100 + decenas * 10 + unidades (0xCD4E-0xCD50)
 	ld hl,00000h		;bf3d
 	ld de,00064h		;bf40
 	ld a,(0cd4eh)		;bf43
-	call L_BF5C		;bf46
+	call suma_veces		;bf46   ; suma_veces: HL + DE * A
 	ld de,0000ah		;bf49
 	ld a,(0cd4fh)		;bf4c
-	call L_BF5C		;bf4f
+	call suma_veces		;bf4f   ; suma_veces: HL + DE * A
 	ld de,00001h		;bf52
 	ld a,(0cd50h)		;bf55
-	call L_BF5C		;bf58
+	call suma_veces		;bf58   ; suma_veces: HL + DE * A
 	ret			;bf5b
-L_BF5C:
+suma_veces:		; HL + DE * A
 	or a			;bf5c
 	ret z			;bf5d
 	ld b,a			;bf5e
@@ -6084,7 +6092,7 @@ L_BF5F:
 	add hl,de			;bf5f
 	djnz L_BF5F		;bf60
 	ret			;bf62
-L_BF63:
+cambia_cifra:		; Una pulsacion: arriba resta, abajo suma (0-9); a los lados cambia de cifra (0-2)
 	ld a,(0cca6h)		;bf63   ; 0xCCA6 direccion (0 der, 1 izq, 2 abajo, 3 arriba)
 	or a			;bf66
 	jr nz,L_BF6E		;bf67
@@ -6110,18 +6118,18 @@ L_BF6E:
 	ld (hl),009h		;bf8b
 	ret			;bf8d
 L_BF8E:
-	bit 2,a		;bf8e
+	bit 2,a		;bf8e   ; abajo: suma (de 9 pasa a 0)
 	jr z,L_BF9A		;bf90
 	inc (hl)			;bf92
 	ld a,(hl)			;bf93
 	cp 00ah		;bf94
 	ret c			;bf96
-	ld (hl),000h		;bf97
+	ld (hl),000h		;bf97   ; vuelta a 0
 	ret			;bf99
 L_BF9A:
 	xor a			;bf9a
 	ld (0cd4ch),a		;bf9b
-	call L_BFB8		;bf9e
+	call cursor_cifra		;bf9e   ; cursor_cifra: El cursor bajo la cifra elegida
 	ld hl,0cd4bh		;bfa1
 	ld a,(0cca6h)		;bfa4   ; 0xCCA6 direccion (0 der, 1 izq, 2 abajo, 3 arriba)
 	bit 1,a		;bfa7
@@ -6131,30 +6139,30 @@ L_BF9A:
 	ld (hl),002h		;bfad
 	ret			;bfaf
 L_BFB0:
-	inc (hl)			;bfb0
+	inc (hl)			;bfb0   ; derecha: la cifra de la derecha (0-2)
 	ld a,(hl)			;bfb1
 	cp 003h		;bfb2
 	ret c			;bfb4
-	ld (hl),000h		;bfb5
+	ld (hl),000h		;bfb5   ; vuelta a la primera
 	ret			;bfb7
-L_BFB8:
-	ld a,(0cd4bh)		;bfb8
+cursor_cifra:		; El cursor bajo la cifra elegida (parpadea cada 8 cuadros)
+	ld a,(0cd4bh)		;bfb8   ; la X de la cifra: (elegida + 4) * 8
 	add a,004h		;bfbb
 	rlca			;bfbd
 	rlca			;bfbe
 	rlca			;bfbf
 	ld h,a			;bfc0
-	ld l,040h		;bfc1
+	ld l,040h		;bfc1   ; en la Y 0x40, 8 x 2
 	ld de,00802h		;bfc3
-	ld a,(0cd4ch)		;bfc6
+	ld a,(0cd4ch)		;bfc6   ; visible 8 cuadros de cada 16
 	ld b,0ddh		;bfc9
 	bit 3,a		;bfcb
 	jr nz,L_BFD1		;bfcd
-	ld b,011h		;bfcf
+	ld b,011h		;bfcf   ; el color de fondo: borrado
 L_BFD1:
-	call 04e99h		;bfd1   ; rellena_hmmv: HMMV
+	call 04e99h		;bfd1   ; HMMV
 	ret			;bfd4
-L_BFD5:
+pinta_cifras:		; Las 3 cifras en (4, 7) con la fuente de la fila 0xC0
 	ld hl,0cd4eh		;bfd5
 	ld de,00407h		;bfd8
 	ld b,003h		;bfdb
@@ -6179,6 +6187,7 @@ L_BFDD:
 	ret			;bff4
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbff5..0xc000  (11 bytes)
-DATA_BFF5:
+; DATOS relleno_b1: Relleno del final del banco 1
+;   0xbff5..0xc000  (11 bytes)
+DATA_relleno_b1:
 	defb 022h,078h,00fh,02ah,078h,00bh,0ffh,000h,000h,000h,000h	; bff5  "x.*x......

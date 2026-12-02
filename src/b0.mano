@@ -56,7 +56,6 @@ C 0x502D B = puntos: dos por byte
 L 0x5046 nibble_alto Envia el nibble alto de (HL)
 L 0x5052 nibble_bajo Envia el nibble bajo de (HL) y pasa al siguiente
 L 0x505B prepara_cmc R#36-R#43: destino (D, E) y tamano, para HMMC/LMMC
-C 0x5061 R#17 = 36 con autoincremento
 L 0x5078 lanza_cmc R#44 = 0, R#46 = la orden de 0xCC8B y R#17 = 44 fijo: lo que siga va a R#44
 C 0x5083 R#17 = 0xAC: R#44 sin autoincremento
 L 0x508E escribe_vram Escribe B bytes de HL en la VRAM DE (los primeros 64 KB); DE avanza B
@@ -127,7 +126,6 @@ C 0x4699 el tercero: el de musica o el de efecto
 C 0x46A2 periodo
 C 0x46AB volumen
 C 0x46AE callado (0x3F): volumen 0
-C 0x46C5 R6: el ruido
 C 0x46CE R7: los bits de tono y ruido de cada canal
 C 0x46E4 bit 7: el puerto B del PSG de salida
 L 0x46ED psg_palabra Registros A y A+1 del PSG = L y H (puertos 0xA0/0xA1)
@@ -218,7 +216,6 @@ L 0x4BB7 voltea_16 16 bytes de HL con los bits al reves en DE
 L 0x4BC3 voltea_byte A = C con los 8 bits al reves
 L 0x4BDC direcciones_patron Banco 4; HL = su patron C (32 bytes; desde 0x80, 0x8000/0x9000/0xA000 segun 0xCD1F), DE = VRAM 0x7800 + A * 32, BC = B * 32
 C 0x4BEF del 0x80 en adelante hay tres juegos (0xCD1F)
-C 0x4C07 DE = 0x7800 + A * 32
 C 0x4C14 BC = B * 32
 L 0x4C20 reserva_sprites Reserva C sprites: HL = sus atributos en 0xCD80; A = el primero (cuenta en 0xCCC0)
 L 0x4C33 colores_sprites Los colores de B sprites desde el C de 0xDB4B (16 bytes cada uno) al sprite A de la VRAM
@@ -322,7 +319,6 @@ L 0x53A2 texto_cambia Cambia la bandera de BC y sigue
 L 0x53A8 cambia_bandera (BC) = no (BC)
 L 0x53AC texto_ventana_fija 0xFE: ventana en (2, 3) de 0x11 x 4
 L 0x53C7 texto_ventana 0xFD x y w h
-C 0x53E4 pinta el marco
 L 0x53EC byte_por_8 A = (HL) * 8; HL avanza (sin uso)
 L 0x53F2 pinta_letra Pinta la letra de (HL) en DE y avanza 8 a la derecha
 C 0x53F9 las de dibujo: su numero + 0x80, con HMMC
@@ -441,7 +437,6 @@ C 0x5B38 activo (bit 7) y nuevo (bit 0)
 C 0x5B40 tipo 1 e n: la zona e usa la paleta n (no es un objeto)
 C 0x5B54 tipos 0x6D, 0x6E y 0x1F-0x23: posicion y un dato (+10)
 C 0x5B6D tipo 0x0E: marca 0xCD0E (no es un objeto)
-C 0x5B79 tipos 2-5: posicion, +15, +12/+13 (dos nibbles) y en el 2 y el 5 un dato mas
 C 0x5BAE tipos 0x15 y 0x18: hasta 12 piezas de 3 bytes en 0xCFC2 (b1:A189)
 C 0x5BFA tipo 0x0B: guarda la vuelta (0xCD38 en 0xCD19, 0xCD18 = FF)
 C 0x5C0C tipo 6 n: musica n si no suena ya
@@ -728,7 +723,6 @@ C 0x7107 sus colores
 C 0x7113 el efecto 9
 L 0x7119 mueve_bomba Un cuadro de la bomba: el recorrido en Y, el sentido en X; al chocar (bit 6) o salir, explota
 C 0x714D el primer cuadro no choca
-C 0x7155 su caja (0xD1E9 / 0xD1F6)
 C 0x716F sus dos sprites (patrones 0x78 y 0x7C)
 L 0x7184 explota_bomba Se acaba la bomba (b0:735B)
 D 0x718C 0x71AB recorrido_bomba Los pasos en Y de la bomba (sube y cae; 0x80 repite)
@@ -849,7 +843,6 @@ C 0x7A38 el texto del final a 0xDB4B
 C 0x7A49 la paleta de la zona 0x14
 C 0x7A73 algo en la interrupcion (b0:7C72)
 C 0x7A90 cada 6 cuadros: el agua y el texto que sube, cambiando de pagina
-C 0x7ABC escena: dos lineas de texto
 C 0x7AFF 10 pasos de 5 cuadros
 C 0x7B22 8 pasos de 3 cuadros
 C 0x7B41 0xEF: se acaba
@@ -894,7 +887,6 @@ D 0x7E95 0x7E9B contrasena_musicas Los 6 primeros valores de la contrasena que a
 L 0x7E9B compara_contrasena Z si los B primeros valores de 0xCD53 son los de HL
 L 0x7EA7 escribe_contrasena Bucle de la pantalla: cursor que parpadea, mandos y las letras
 L 0x7EBF letra_contrasena Accion: la siguiente letra (efecto 0x14), CF tras la 13; salto: la de antes; los lados cambian la letra
-C 0x7EF9 mantener: la primera espera 20 cuadros, las demas 6
 C 0x7F1A derecha +1, izquierda -1 (de 0 a 31)
 L 0x7F36 cursor_a_0 Reinicia el parpadeo
 L 0x7F3A pinta_cursor El cursor bajo la letra 0xCD60: visible 8 cuadros de cada 16
@@ -963,3 +955,736 @@ L 0x4444 mensaje_3e_y_numero El mensaje 0x3E en DE y el numero de 0xCD38 al lado
 L 0x4462 rellena B bytes de A desde HL
 L 0x4467 rellena_bc BC bytes de A desde HL
 D 0x44A1 0x44A7 opciones_titulo Las casillas de las 3 opciones del titulo
+C 0x4237 H * 8
+C 0x423D L * 8
+C 0x44D8 guarda los 5 bytes de H.KEYI
+C 0x44E3 y pone `jp interrupcion`
+C 0x44F1 los 5 bytes guardados vuelven a H.KEYI
+C 0x45E7 el registro de slots primario
+C 0x45EA la pagina 3 al slot 3 para leer su registro de subslots
+C 0x45F0 el registro de subslots (se lee invertido)
+C 0x45F5 subslot 0 en la pagina 0
+C 0x45FC vuelve la pagina 3
+C 0x4604 la copia de la BIOS (SLTTBL del slot 3)
+C 0x4607 la pagina 0 al slot 3
+C 0x46F0 el registro A
+C 0x46F2 = L
+C 0x46F5 el registro A + 1 = H
+C 0x4848 vuelve al principio de la secuencia de ruido
+C 0x4854 en marcha
+C 0x48C4 el siguiente periodo de ruido
+C 0x48D6 va a R6 (0xCFA4)
+C 0x492E el periodo de la nota mas el desplazamiento
+C 0x495A los cuadros que dura este volumen
+C 0x4963 el volumen menos la atenuacion, sin bajar de 0
+C 0x49F1 el canal del efecto callado?
+C 0x49F8 y sin efecto pendiente?
+C 0x49FE libre: sin prioridad
+C 0x4BC3 el bit 0 de C pasa al 0 de A, 8 veces: A = C al reves
+C 0x4C70 la plantilla de 4 bytes, A veces
+C 0x4D60 0x60 o 0x68 (flecha o hueco) de la fila 0xC8
+C 0x4D6D la casilla de la opcion: (X, Y) de IY * 8 desde DE
+C 0x4DAA el divisor
+C 0x4DB3 el bit 0 de E: desde aqui se pintan los ceros
+C 0x5013 el resto de los bytes con la mascara
+C 0x5052 el nibble bajo con la mascara
+C 0x50A0 DE avanza los B bytes escritos
+C 0x50CE DE avanza los BC bytes escritos
+C 0x512A R#15 = 0
+C 0x52B2 con ruido de maquina?
+C 0x52B7 y con espera?
+C 0x52C6 sin espera: 0 cuadros
+C 0x52DC 2 lineas de 8 mas abajo
+C 0x52E4 la X de la ventana
+C 0x52F2 cuantas veces se repite
+C 0x5304 la ventana (0xCCC2/0xCCC4) en 0xCCC8/0xCCCA
+C 0x5352 el cursor, la linea y la ventana a 0xCCCC-0xCCD1
+C 0x536E los vuelve a poner
+C 0x53AC ventana de 0x11 x 4 en (2, 3)
+C 0x53C7 X, Y de la ventana
+C 0x53D7 ancho y alto
+C 0x53EC A = (HL) * 8
+C 0x5494 0x7E y 0x7F: tenten y maru
+C 0x549A 7 mas arriba
+C 0x549E y 8 a la izquierda: sobre la letra de antes
+C 0x54B5 menos de 0x20: codigo de control
+C 0x54C6 0x20-0x5F: las 64 primeras
+C 0x54CA 0xA0-0xDF: los kana
+C 0x54D2 hiragana: 0x60 mas alla
+C 0x54DE la esquina de arriba a la izquierda del marco
+C 0x54E5 el ancho del marco: 2 * ancho + 1
+C 0x54EF hay ventana pintada
+C 0x553D la Y del sprite dentro de la ventana?
+C 0x5546 y la X?
+C 0x554F escondido
+C 0x5553 el siguiente sprite
+C 0x5670 adelante hasta un separador (0xF0-0xFE; 0xFF no cuenta)
+C 0x567C atras hasta un separador
+C 0x56F9 la siguiente casilla, 16 a la derecha
+C 0x5700 la siguiente fila, 16 mas abajo, hasta 0x90
+C 0x57D3 la casilla
+C 0x57D8 cuantas
+C 0x57F0 alternando las dos casillas
+C 0x57FD dos veces la casilla
+C 0x5807 la casilla base y cuantas
+C 0x5826 los 2 bits altos de A
+C 0x582B + la casilla base
+C 0x58D7 un nibble por color, cada 3 bytes
+C 0x59D0 el componente menos la oscuridad, sin bajar de 0
+C 0x5BC4 una pieza: el byte de la posicion
+C 0x5BC9 0xF en el nibble bajo: intercambia los nibbles
+C 0x5BD5 X = nibble bajo * 16
+C 0x5BDF Y = nibble alto
+C 0x5BE5 la casilla (6 bits)
+C 0x5BEB bit 7: la ultima
+C 0x5D39 no hay movimiento nuevo de objetos
+C 0x5D3D la espera de 0xCD20 baja
+C 0x6360 salta mensajes hasta su 0 (B veces)
+C 0x6367 lo copia a 0xD4CB
+C 0x6535 dos sprites por fila
+C 0x653B 32 a la izquierda y 16 mas abajo
+C 0x657A salta hasta el 0
+C 0x657F el numero de la entrada
+C 0x6581 0xFF: fin de la lista
+C 0x664F A * 6
+C 0x6653 desde la X 0x32
+C 0x66B6 el byte A / 8
+C 0x66BF el bit A & 7
+C 0x66C9 lo pasa al bit 0
+C 0x66D4 la mascara del bit A & 7
+C 0x66E0 el byte A / 8
+C 0x66ED lo pone a 1 y lo quita: queda a 0
+C 0x6716 choque 0x42 en esta fila?
+C 0x671B la fila de abajo
+C 0x684F el alto / 16
+C 0x685A y una mas si la Y no esta alineada
+C 0x6862 el ancho / 16
+C 0x686D y una mas si la X no esta alineada
+C 0x6892 bit 6 en esta fila?
+C 0x68AE bit 6 en esta columna?
+C 0x6928 bit 4 en esta fila?
+C 0x695E pared (0x42) en esta fila?
+C 0x6968 1: a la derecha
+C 0x696C a la izquierda: una columna menos
+C 0x6976 a la derecha: una mas
+C 0x69CE 0x84 en esta columna?
+C 0x6A3C el borde derecho del protagonista contra el izquierdo de la caja
+C 0x6A41 el de abajo contra el de arriba
+C 0x6A46 el izquierdo contra el derecho
+C 0x6A4D el de arriba contra el de abajo
+C 0x6A99 agachado: de 0x0E a 0x20
+C 0x6AA9 la postura 2: de 6 a 0x18
+C 0x6AB0 las demas: de 6 a 0x20
+C 0x6CEE D + desplazamiento en X
+C 0x6CF3 E + desplazamiento en Y
+C 0x6E69 sentido contrario
+C 0x6E6E frena 2
+C 0x6E76 frenado: se da la vuelta
+C 0x707E abajo
+C 0x7081 en el borde de abajo cambia de pantalla
+C 0x7244 cuantas tandas: 0xCD29 + 1
+C 0x724E por los disparos de cada tanda
+C 0x728C el recorrido (0 si no hay)
+C 0x7297 el siguiente
+C 0x7403 la mano: 7 mas abajo
+C 0x740D mirando a la izquierda: sentido -1 y 0x18 antes
+C 0x7415 a la derecha: sentido 1 y 8 despues
+C 0x743A los disparos
+C 0x76E8 uno mas
+C 0x76EA sin pasar de C
+C 0x7808 0x2C-0x42: 0-0x0B
+C 0x7812 0x5A-0x5E: 0x0C-0x0E
+C 0x781D 0x60 en adelante: 0x0F...
+C 0x782B ocupado con el mismo dibujo?
+C 0x7835 el siguiente hueco
+C 0x7841 libre?
+C 0x784F el hueco 3 no se suelta nunca
+C 0x785B un uso menos
+C 0x785E sin usos: libre
+C 0x78A6 los volteados 0xC0 mas alla
+C 0x78C3 un patron de 32 bytes
+C 0x78C9 y salta 32 en el destino
+C 0x78EA B patrones seguidos
+C 0x7BB8 una franja de 8
+C 0x7BBA del color del paso + 1
+C 0x7C72 cada 5 cuadros
+C 0x7C79 el siguiente color de la lista
+C 0x7C81 0xFF: vuelve al principio
+C 0x7CC6 el valor n + n
+C 0x7CCF su letra en la tabla
+C 0x7D04 la letra n
+C 0x7D07 su valor
+C 0x7D52 un bit de cada byte de HL
+C 0x7D5D el byte montado a DE
+C 0x7DB3 la variable
+C 0x7DB9 el primer valor de la contrasena
+C 0x7DBF cuantos bits y su mascara
+C 0x7DCC DE = 0: fin de la lista
+C 0x7E9E compara uno a uno
+C 0x7EF9 la cuenta de la repeticion
+C 0x7EFF la segunda vez y las siguientes, mas rapido
+C 0x7F25 la letra + 1 o - 1
+C 0x7F27 de 0 a 31 dando la vuelta
+C 0x7F89 A * 8
+C 0x7F8E + (A & 0xFC): un hueco cada 4
+C 0x7F92 desde la X 0x46
+C 0x4BCC el cuarto bit
+C 0x4BD8 el ultimo
+C 0x58DA a su color (cada 3 bytes)
+C 0x7161 la esquina de arriba de la caja
+C 0x716C la de abajo
+C 0x7179 sus dos patrones
+C 0x7BDF el texto siguiente
+C 0x7BED detras 0xEF: el ultimo
+C 0x7BF6 se acabo
+C 0x77D9 el dibujo en el hueco
+C 0x77DA ocupado
+C 0x77DD un uso mas
+C 0x77E0 el hueco * 64
+C 0x77E9 + 0x7B00: su sitio en la VRAM
+C 0x77F1 el dibujo * 64
+C 0x77FA + 0xD74B: sus patrones en la RAM
+C 0x7801 C = el patron: 0x18 + hueco * 2
+C 0x543F la letra
+C 0x5444 borra 16 x 16 en (0xC0, 0xE0)
+C 0x544F guarda el color
+C 0x5455 la sombra con el color 1
+C 0x545E pinta la letra en (0xC9, 0xE1): un punto abajo a la derecha
+C 0x5464 el color de verdad
+C 0x546C y la letra en (0xC8, 0xE0) encima
+C 0x5472 lo que sigue
+C 0x5476 16 x 10
+C 0x547C 8 mas arriba
+C 0x5480 la copia del dibujo a su sitio sin el color 0
+C 0x5487 lo que sigue y la X + 8
+C 0x4D63 0xCCDE: pintada o borrada
+C 0x4D6B el sitio de la opcion 0xCCDC
+C 0x4D79 la esquina del menu
+C 0x4D7D + X * 8
+C 0x4D85 + Y * 8
+C 0x4D8D copia la flecha (o el hueco)
+C 0x4D90 la siguiente vez dentro de 30 cuadros
+C 0x4FAF HMMC con la orden escrita a mano
+C 0x4FB1 desde R#36
+C 0x4FB7 DX = D
+C 0x4FBB DY de 0xCC87
+C 0x4FC6 R#44: el primer byte
+C 0x4FC8 R#45 = 0
+C 0x4FCC R#46 = HMMC
+C 0x4FD2 R#17 = 44 sin autoincremento
+C 0x4FDC el resto a R#44
+C 0x4C33 DE = 0x7400 + A * 16: los colores del sprite A
+C 0x4C3F BC = B * 16 bytes
+C 0x4C49 HL = 0xDB4B + C * 16
+C 0x4C55 a la VRAM
+C 0x4F73 HMMM con SY de 0x100 en adelante (la pagina 2)
+C 0x4F78 desde R#32
+C 0x4F7C SX = H
+C 0x4F80 SY = 0x100 + L
+C 0x4F87 DX = D
+C 0x4F8B DY = E
+C 0x4F94 ARG = 0
+C 0x4F98 HMMM
+C 0x70B4 ya hay una bomba?
+C 0x70BA arriba solo
+C 0x70C2 con la accion
+C 0x70C7 quedan bombas?
+C 0x70CC no en la escalera (5, 6) ni tumbado (7)
+C 0x70DD que hace: 4
+C 0x7367 sin arma no hay magia
+C 0x7371 solo al golpear
+C 0x7377 una tanda por golpe
+C 0x737C ni sin nivel
+C 0x7394 cuantos salen
+C 0x7398 sus recorridos
+C 0x518C sin letras grandes, katakana, sin cortar, sin repetir
+C 0x51A9 la ventana
+C 0x51C7 el cursor en puntos
+C 0x7F5D la letra n
+C 0x7F66 su dibujo en (valor * 8, 0xD0)
+C 0x7F70 la raya: 2 lineas
+C 0x7F79 de (0, 0xD8)
+C 0x7F82 la siguiente, hasta 13
+C 0x5AA5 caben sus patrones (hasta 0x40)?
+C 0x5AB0 guarda 0xCD1F
+C 0x5AC2 el primer patron
+C 0x5AC6 y la marca del final de la lista
+C 0x5AD7 modo 2: los que diga 0xCD67
+C 0x667C dos patrones de arriba y dos de abajo, volteados y cambiados de sitio
+C 0x6695 la siguiente columna, 0x80 mas alla
+C 0x669C C columnas
+C 0x66A0 B filas
+C 0x7128 el paso en Y del recorrido
+C 0x712D la Y nueva
+C 0x7133 por debajo de 0x80: se acaba
+C 0x7137 la X con el sentido
+C 0x713C por la derecha: se acaba
+C 0x7143 el primer cuadro (bit 0) no mira el choque
+C 0x4C04 HL = el patron en el banco 4
+C 0x4C07 DE = 0x7800 + A * 32
+C 0x5DAF caben?
+C 0x5DB9 los sprites
+C 0x5DC0 sus atributos en la RAM
+C 0x5DCA los patrones del juego de dibujos
+C 0x5DCF su primer patron
+C 0x5DDD los colores
+C 0x7A25 la lista de colores del color 9 (b0:7CA5) cada 5 cuadros
+C 0x7A51 el dibujo de b7:9000
+C 0x7A54 el marco
+C 0x7A57 copia la pantalla a la pagina 1 (0x100)
+C 0x7A7D el texto empieza en 0xDB4B
+C 0x7AC7 copia el dibujo de 0xD0 x 8 al centro
+C 0x7AE3 dos lineas mas en (6, 0x19) y (6, 0x1B)
+C 0x6592 la puerta en X 0?
+C 0x6595 en X >= 0xF0?
+C 0x6599 en su misma Y
+C 0x65A1 su X + 8 dentro del ancho de la puerta
+C 0x65C5 aun soltando arriba de la ultima vez
+C 0x4BDC banco 4
+C 0x4BE3 HL = C * 32
+C 0x4BF4 juego de 0xCD1F: 0x8000, 0x9000 o 0xA000
+C 0x7155 la caja de la bomba
+C 0x715A desde 2
+C 0x7164 hasta 14
+C 0x46B7 los registros 8-10: volumen
+C 0x46BD el siguiente canal
+C 0x46C5 R6 = el periodo del ruido
+C 0x46D1 los bits de tono y ruido del canal A
+C 0x46D7 los del B
+C 0x46DB y los del C (o del efecto)
+C 0x46E7 R7
+C 0x45AB `ld a,1 / or a / ret z`: sigue siempre
+C 0x45B0 el slot primario de la pagina 1 (el del cartucho)
+C 0x45B7 su numero en C
+C 0x45BE expandido?
+C 0x45C7 su subslot
+C 0x45CD la pagina 2 (0x8000)
+C 0x5D4B el banco 1
+C 0x5D51 bit 7: activo
+C 0x5D55 guarda la cuenta
+C 0x5D5B la tabla de rutinas
+C 0x5D60 DE = su rutina
+C 0x4F3C la orden de 0xCC8B
+C 0x4F3D guarda los registros
+C 0x7BCF cada 16 cuadros
+C 0x7BD7 borra la franja
+C 0x7BDA ya se acabo?
+C 0x5521 los sprites dentro de la ventana
+C 0x5529 la esquina de abajo a la derecha
+C 0x552F y 16 por encima y a la izquierda de la de arriba
+C 0x5537 los 32 sprites
+C 0x5B79 tipos 2-5: puertas
+C 0x5B84 +15: el destino en la lista de b1:AC3F
+C 0x5B89 +12/+13: la X y la Y de llegada
+C 0x5B9A sin bandera
+C 0x5B9E la 5 y la 2 llevan su bandera
+C 0x58AC 6 colores fijos a 0xD020
+C 0x49D0 el efecto pendiente se pone
+C 0x49D3 el efecto en 0xCD11
+C 0x49DB su pista en 0xC880 + A * 2
+C 0x49E3 la cuarta pista
+C 0x49E8 su puntero
+C 0x6419 12 x 0x40
+C 0x6426 la hoja izquierda
+C 0x6435 la hoja derecha
+C 0x6444 y el centro con 0x58
+C 0x63E5 0x36 x 0x40
+C 0x63EB 0x20 por encima de su Y
+C 0x63F2 desde 0x30 a la izquierda, dos puntos
+C 0x63FE la otra hoja, volteada
+C 0x640A el centro, en el color 0x11
+C 0x6328 hablar pulsado?
+C 0x6332 y el protagonista no muerto
+C 0x6350 se gasta la pulsacion
+C 0x4A15 la pista A
+C 0x4A1E desde la plantilla
+C 0x4A26 y su canal
+C 0x7253 sin magia
+C 0x725B (magia - 1) * 4
+C 0x725F + nivel - 1
+C 0x7266 * 4 bytes
+C 0x5111 R#14: bits 14-15 de HL
+C 0x511D R#14 con el bit 7
+C 0x5121 los 14 bajos (bit 6 a 0: lectura)
+C 0x7588 la caja del objeto
+C 0x759E sin golpe aun
+C 0x75A2 la caja del golpe, la bomba y los disparos
+C 0x5965 fundiendo?
+C 0x596A aun oscuro
+C 0x5970 la cuenta / 4: la oscuridad
+C 0x5982 acabado
+C 0x497E la cancion
+C 0x4987 * 6
+C 0x498C + 0xC000
+C 0x4990 las 3 pistas de la musica
+C 0x499B la pista se reinicia
+C 0x499F su puntero
+C 0x4444 el mensaje 0x3E
+C 0x444C la X: (D + 5) * 8
+C 0x4456 la vuelta (0xCD38)
+C 0x445D D + 8
+C 0x7ABC el color 14 apagado
+C 0x7AD9 desde (0x20, 0x00) en la otra pagina
+C 0x764B 0-17
+C 0x7652 * 3
+C 0x7658 C = el dato
+C 0x765A HL = la rutina
+C 0x53D3 el cursor 2 lineas mas abajo
+C 0x53E4 el marco de la ventana
+C 0x505B la orden en curso acaba
+C 0x5061 R#17 = 36
+C 0x506C DX = D
+C 0x5070 DY = E
+C 0x4E7F guarda los registros
+C 0x4E84 el puerto 0x99
+C 0x53F5 letras de dibujo?
+C 0x5400 8 x 8
+C 0x5404 32 bytes
+C 0x540A 8 a la derecha
+C 0x4ECD R#34
+C 0x6A1E la caja del objeto: centro +/- media caja
+C 0x6A24 el centro en X
+C 0x6A2C H = izquierda, D = derecha
+C 0x6A30 el centro en Y
+C 0x6A38 L = arriba, E = abajo
+C 0x40F5 vuelta 1
+C 0x410E 0xCD28: con algo especial, 0xCD29 = 3
+C 0x4119 olvida las pantallas (b1:AAF1)
+C 0x4131 al continuar no se pinta el marcador de nuevo
+C 0x413B el bucle ya corre
+C 0x4140 la pila de siempre
+C 0x4158 olvida las pantallas menos las especiales (b1:AAFC)
+C 0x417C los iconos de la senal y las botas
+C 0x418D posicion de la intro
+C 0x4196 `ld a,1 / or a`: siempre NZ, espera 60 cuadros
+C 0x41A4 la posicion de salida: Y 0x20, X 0x50
+C 0x41AA mirando a la derecha
+C 0x41B2 sin el quinto sprite
+C 0x41BA cada cuadro: sin golpe ni cambios pendientes
+C 0x41BE sin golpe de pinchos
+C 0x41C1 sin fundido
+C 0x41C4 sin vecino hablando
+C 0x41FD si no esta muriendo
+C 0x4207 fundiendo?
+C 0x4211 cambiando de pantalla?
+C 0x6A7E izquierda de la caja: X + 6
+C 0x6A84 derecha: X + 10
+C 0x6A8A arriba: Y + L
+C 0x6A8F abajo: Y + E
+C 0x6A91 0xCD34/0xCD35: Y y X de arriba a la izquierda
+C 0x6A94 0xCD36/0xCD37: las de abajo a la derecha
+C 0x6A9C agachado: de 0x0E a 0x20
+C 0x6AA0 postura 1
+C 0x6AA3 postura 0x0B
+C 0x6AA6 postura 0x0C
+C 0x6AAD postura 2: de 6 a 0x18
+C 0x6AB8 Y alineada a 16
+C 0x6ABD 12 filas como mucho
+C 0x6AC8 16 mas abajo
+C 0x6ACF sin suelo: 0x50
+C 0x6AD8 la cuenta de los pinchos baja
+C 0x6AE1 bit 7 de la casilla: mata
+C 0x6AE7 tocado por los pinchos
+C 0x6AEA aun sin poder recibir otro?
+C 0x6AEF 60 cuadros hasta el siguiente
+C 0x6AF4 el golpe
+C 0x6AFD ya muriendo?
+C 0x6B00 muere (0xFE) y salta
+C 0x6B0F ya muriendo?
+C 0x6B12 estado: muerte
+C 0x6B17 postura 0x0D
+C 0x6B1C sin parpadeo, sin cuenta, sin golpe
+C 0x6B26 los pasos de la caida
+C 0x6B5B en el suelo ya?
+C 0x6B64 cuenta los 150 cuadros
+C 0x6B69 el siguiente paso de la caida
+C 0x6B6D 0x80: repite el de antes
+C 0x6B72 C = el paso
+C 0x6B7A la Y + el paso
+C 0x6B7E subiendo: sin mirar el suelo
+C 0x6B85 toca suelo: tumbado
+C 0x6B8A fuera por abajo (Y >= 0x90)
+C 0x6B8E por debajo de 0x71: ya no se ve
+C 0x6B98 a contar
+C 0x6B9D tumbado: 8 a la izquierda
+C 0x6BA1 y 16 mas abajo
+C 0x6BA8 postura 7: tumbado
+C 0x6BAD en el suelo
+C 0x6BB2 150 cuadros
+C 0x6BCB muriendo
+C 0x6BD0 empujado por algo (0xCD22): como en el suelo
+C 0x6BDA 0: en el suelo
+C 0x6BDE 1: en el aire
+C 0x6BE2 2: en la escalera
+C 0x6BF0 golpeando?
+C 0x6BF3 el golpe 3 usa la postura 4
+C 0x6BF8 golpe 1 -> postura 3, golpe 2 -> postura 4
+C 0x6C06 sin agacharse
+C 0x6C0D de pie (0) -> agachado (1)
+C 0x6C13 golpe (3) -> agachado golpeando (0x0B)
+C 0x6C19 golpe (4) -> 0x0C
+C 0x6C23 abajo pulsado?
+C 0x6C26 agachado
+C 0x6C2B la postura de agachado
+C 0x6C33 solo en el suelo
+C 0x6C39 sin lados
+C 0x6C3D y con algo
+C 0x6C40 arriba?
+C 0x6C48 hay escalera bajo los pies
+C 0x6C54 mantiene a donde mira
+C 0x6C57 parpadea si tiene cuadros sin golpes (y no se pidio verle, 0xCD17)
+C 0x6C60 cuadros impares: no se dibuja
+C 0x6C63 una linea entera
+C 0x6C6C la postura
+C 0x6C6D 0xFF: sin dibujo
+C 0x6C73 mirando a la derecha?
+C 0x6C77 a la izquierda, 0x20 lineas mas alla
+C 0x6C7B HL = 0x280 + postura: la linea de la VRAM con sus patrones
+C 0x6C81 a la linea 0xF0 (los patrones 0-3)
+C 0x6C90 sus atributos (sprites 2 y 3)
+C 0x6C98 tumbado aparte
+C 0x6C9A dos sprites (color y contorno) arriba
+C 0x6C9F y dos abajo, 16 mas abajo
+C 0x6CAA tumbado: los dos en horizontal
+C 0x6CAE mirando a la derecha: el primero y 16 a la derecha el segundo
+C 0x6CBB mirando a la izquierda: el patron 8 delante
+C 0x6CC4 y el 0 detras
+C 0x6CCD sin arma, nada
+C 0x6CD5 0xFF: esta postura no la ensena
+C 0x6CE5 su patron
+C 0x6CE8 un sprite
+C 0x6CF1 X + dX
+C 0x6CF6 Y + dY
+C 0x6CFD la postura * 3
+C 0x6D03 la tabla de mirar a la derecha
+C 0x6D09 1: derecha
+C 0x6D0D la de la izquierda
+C 0x6D12 dos sprites
+C 0x6D6E en el suelo
+C 0x6D75 empujado hacia arriba: salto
+C 0x6D82 golpeando: quieto
+C 0x6D8A a los lados?
+C 0x6D8C sin paso
+C 0x6D90 el paso de la tabla
+C 0x6D99 empujado: no cae
+C 0x6DA9 a los lados?
+C 0x6DAB quieto: postura 0
+C 0x6DAF cuenta los cuadros del paso
+C 0x6DB4 cada 10
+C 0x6DB8 el paso siguiente
+C 0x6DC3 posturas 8-10
+C 0x6DCC uno mas
+C 0x6DCF el desplazamiento
+C 0x6DD4 0xFF: vuelve a empezar
+C 0x6DDA guarda el puntero
+C 0x6DDE en el aire
+C 0x6DE7 tocado por pinchos: mas lento
+C 0x6DEF normal
+C 0x6E04 a donde mira
+C 0x6E06 a ninguno: no se mueve
+C 0x6E0A 1: derecha
+C 0x6E0C izquierda: en el borde (X < 2) cambia de pantalla
+C 0x6E13 X - paso
+C 0x6E18 derecha: en el borde (X >= 0xEE) cambia de pantalla
+C 0x6E1E X + paso
+C 0x6E22 cambio de pantalla
+C 0x6E2D pared: se queda en la X de antes
+C 0x6E39 a donde mira
+C 0x6E3D a los lados?
+C 0x6E41 el mismo sentido: impulso maximo
+C 0x6E4B quieto: sin impulso
+C 0x6E53 a donde mira
+C 0x6E5A a los lados?
+C 0x6E5E el mismo sentido: el impulso sube
+C 0x6E63 hasta 0x0D
+C 0x6E6A frenando, sin 0xCD68
+C 0x6E6F aun con impulso?
+C 0x6E78 da la vuelta
+C 0x6E80 sin tocar: el impulso baja
+C 0x6E8E de un muelle: 0x0C
+C 0x6E96 con botas: 9
+C 0x6E97 sin botas: 5
+C 0x6EA0 subiendo
+C 0x6EA4 en el aire
+C 0x6EAA los pasos de la caida
+C 0x6EB0 cayendo
+C 0x6EB8 sin subida
+C 0x6EE9 postura 2: en el aire
+C 0x6EF4 subiendo o cayendo?
+C 0x6EFD se acabo la subida
+C 0x6F02 Y - el paso
+C 0x6F0A se puede salir por arriba?
+C 0x6F0D no: se queda en 0
+C 0x6F15 sin techo: sigue
+C 0x6F1A empieza a caer
+C 0x6F2B el paso de bajada
+C 0x6F2C 0xFF: repite el de antes
+C 0x6F39 Y + el paso
+C 0x6F3E se queda en 0x70 (abajo del todo)
+C 0x6F44 la Y nueva
+C 0x6F4A caer por abajo hace dano?
+C 0x6F50 el golpe 0xE2
+C 0x6F61 sin suelo: sigue cayendo
+C 0x6F66 en el suelo: alineado a 16
+C 0x6F6B estado: suelo
+C 0x6F7A agachado al caer?
+C 0x6F84 sin efecto del arma
+C 0x6F8D impulso maximo?
+C 0x6F92 el desplazamiento de este impulso
+C 0x6FA1 con subida extra?
+C 0x6FA4 la tabla de la subida
+C 0x6FAD de un muelle: sigue
+C 0x6FB3 mantiene el salto: sigue
+C 0x6FB6 suelta: se acaba la subida extra
+C 0x6FBF un paso de 4 hacia arriba
+C 0x6FC7 el siguiente paso
+C 0x6FC8 0xFF: se acabo
+C 0x6FCC D = el paso
+C 0x6FD6 la X en una columna justa?
+C 0x6FDD arriba o abajo?
+C 0x6FE1 arriba: la escalera a su altura
+C 0x6FED no
+C 0x6FEF estado 2: escalera
+C 0x6FF4 sin impulso
+C 0x6FFB guarda a donde miraba
+C 0x7004 a los lados?
+C 0x700B sale saltando
+C 0x7010 arriba o abajo?
+C 0x7012 quieto: sin paso
+C 0x7016 un paso
+C 0x7021 sin escalera: se baja
+C 0x7026 cada 8 pasos cambia la mano
+C 0x7031 postura 5: en la escalera
+C 0x703E vuelve a mirar como antes
+C 0x7048 hacia el lado pulsado
+C 0x704D con el impulso maximo
+C 0x7058 arriba o abajo pulsados: sigue en la escalera
+C 0x705F a un lado: hay pared?
+C 0x706B arriba o abajo?
+C 0x706F abajo
+C 0x7073 arriba: en el borde (Y < 2) cambia de pantalla
+C 0x707A Y - paso
+C 0x7085 Y + paso
+C 0x7089 cambio de pantalla
+C 0x7095 arriba o abajo?
+C 0x7099 abajo
+C 0x70A0 techo
+C 0x70A7 suelo
+C 0x70B7 en marcha?
+C 0x70BD sin lados ni abajo, con arriba
+C 0x70C5 accion
+C 0x70CF escalera
+C 0x70D2 escalera
+C 0x70D5 tumbado
+C 0x70DF 0xD1EB = 4
+C 0x70E5 Y + 12
+C 0x70EF 2: izquierda
+C 0x70F1 sentido -1
+C 0x70F5 sentido 1
+C 0x70F7 su sentido
+C 0x70FA su recorrido
+C 0x7103 una bomba menos
+C 0x710A los colores del sprite de la bomba (0x75E0)
+C 0x711C en marcha?
+C 0x711F el siguiente paso en Y
+C 0x7123 0x80: repite el de antes
+C 0x712A guarda el puntero
+C 0x7130 Y + paso
+C 0x713A X + sentido
+C 0x7140 la posicion nueva
+C 0x7146 el bit 0: el primer cuadro
+C 0x7149 el primer cuadro sin choque
+C 0x7153 choca: explota
+C 0x7172 una linea mas arriba
+C 0x7173 los dos sprites en la misma posicion
+C 0x717B patron 0x78
+C 0x717E y 0x7C
+C 0x7184 sin bomba
+C 0x71AE nivel 9: el maximo
+C 0x71B2 un nivel mas
+C 0x71B8 nivel 0: el minimo
+C 0x71BB un nivel menos
+C 0x71C6 hasta el 4: pequeno; desde el 5: grande
+C 0x71CE el tamano de los disparos
+C 0x71D1 los patrones pequenos
+C 0x71D8 los grandes
+C 0x71DB al patron 0x54 (0x7A80): 4 patrones
+C 0x71F0 la misma magia?
+C 0x71F3 otra: la nueva
+C 0x71F7 desde el nivel 0
+C 0x71FE nivel 4: el maximo
+C 0x7201 un nivel mas
+C 0x7206 sin magia
+C 0x720B nivel 0
+C 0x7210 arma 0
+C 0x7215 0xCD28 = 0
+C 0x721A 0xCD29 = 2
+C 0x721F disparos pequenos
+C 0x7231 cuantos salen a la vez
+C 0x7237 caben 6 como mucho
+C 0x723D cuantos caben
+C 0x7247 B = tandas + 1
+C 0x724D A = B * C
+C 0x7259 sin magia: la tabla vacia
+C 0x725D * 4
+C 0x7262 sin nivel: la tabla vacia
+C 0x726B la tabla de las magias
+C 0x7270 los 4 recorridos a 0xCD2B
+C 0x727C el numero del recorrido (0 = no hay)
+C 0x7284 su direccion en la tabla de b0:72D0
+C 0x728B uno mas
+C 0x729A A = cuantos hay
+C 0x7351 los de los disparos (0x7460): 48 bytes
+C 0x735B los de la bomba (0x75D0): 48 bytes
+C 0x7381 salen a la vez
+C 0x7386 caben
+C 0x7391 mas libres de los que salen?
+C 0x73AA del sprite: el bit 1
+C 0x73AC activo y en marcha
+C 0x73C0 hacia la izquierda: el patron 0x58
+C 0x73E3 el siguiente
+C 0x73E7 ya ha salido la tanda de este golpe
+C 0x73ED una magia menos
+C 0x73F5 la magia 3...
+C 0x73FB ... en el nivel 3
+C 0x7406 Y + 7
+C 0x740A a donde mira el golpe
+C 0x7420 cuenta los libres
+C 0x7422 activo?
+C 0x7426 libre
+C 0x7427 el siguiente
+C 0x742F el primero libre
+C 0x7440 caben
+C 0x744A cuantos
+C 0x7454 alterna el sprite
+C 0x7459 activo?
+C 0x745F el siguiente (16 bytes)
+C 0x7477 X + 5 * sentido
+C 0x7481 se sale por la derecha?
+C 0x74A0 caja: Y + L
+C 0x74A7 X + H
+C 0x74AE abajo: Y + E
+C 0x74B5 derecha: X + D
+C 0x74BA pequenos?
+C 0x74C1 pequeno: 6..0x0B en Y
+C 0x74CC hacia la izquierda: 4..9 en X
+C 0x74D1 grande: 2..0x0E en Y y 3..0x0E en X
+C 0x74DC hacia la izquierda: 1..0x0C en X
+C 0x74E8 0x80: repite el de antes
+C 0x74EE 0x81 nn: salta
+C 0x750A con el bit 1 usa el otro sprite (0x5C bytes mas alla)
+C 0x7513 Y - 1
+C 0x7519 X
+C 0x751E patron: +4 cada 4 cuadros
+C 0x7525 8 x 16
+C 0x752B trozo lleno (0x90, 0xC0)
+C 0x752E en (0xA9, 0x58)
+C 0x7534 del 5 en adelante, el otro color
+C 0x753C nivel 0: vacio
+C 0x7541 C = trozos llenos
+C 0x7542 5 trozos
+C 0x7548 se acaban los llenos
+C 0x754B el resto vacios (0xA8)
+C 0x754D 8 a la derecha
+C 0x7556 sin golpe ni bomba
+C 0x755D los 6 disparos

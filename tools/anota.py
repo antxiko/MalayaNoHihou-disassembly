@@ -86,6 +86,10 @@ MODISMOS = [
     [(r"add a,a", "* 16"), (r"add a,a", None), (r"add a,a", None), (r"add a,a", None)],
     [(r"add a,a", "* 8"), (r"add a,a", None), (r"add a,a", None)],
     [(r"add a,a", "* 4"), (r"add a,a", None)],
+    [(r"add hl,hl", "* 128"), (r"add hl,hl", None), (r"add hl,hl", None), (r"add hl,hl", None), (r"add hl,hl", None),
+     (r"add hl,hl", None), (r"add hl,hl", None)],
+    [(r"add hl,hl", "* 64"), (r"add hl,hl", None), (r"add hl,hl", None), (r"add hl,hl", None), (r"add hl,hl", None),
+     (r"add hl,hl", None)],
     [(r"add hl,hl", "* 32"), (r"add hl,hl", None), (r"add hl,hl", None), (r"add hl,hl", None), (r"add hl,hl", None)],
     [(r"add hl,hl", "* 16"), (r"add hl,hl", None), (r"add hl,hl", None), (r"add hl,hl", None)],
     [(r"add hl,hl", "* 8"), (r"add hl,hl", None), (r"add hl,hl", None)],
@@ -103,10 +107,40 @@ MODISMOS = [
     [(r"ld a,\(ix\+000h\)", "el tipo"), (r"or a", "libre?")],
 ]
 
-CANAL = {
-}
-
+# Donde IX/IY no son la ficha de un objeto: (banco, desde, hasta, campos de IX, campos de IY). None = sin comentar.
+PISTA = {0x00: "tempo", 0x01: "cuenta de la nota (baja)", 0x02: "cuenta de la nota (alta)", 0x03: "pista (baja)",
+         0x04: "pista (alta)", 0x05: "envolvente de volumen (baja)", 0x06: "envolvente de volumen (alta)",
+         0x07: "envolvente de tono (baja)", 0x08: "envolvente de tono (alta)", 0x09: "duracion por defecto (baja)",
+         0x0A: "duracion por defecto (alta)", 0x0B: "en subrutina (bit 7)", 0x0C: "vuelta (baja)",
+         0x0D: "vuelta (alta)", 0x0E: "cuenta de repeticion"}
+CANAL = {0x00: "mezclador (0x38 tono, 0x3F callado)", 0x01: "periodo (bajo)", 0x02: "periodo (alto)",
+         0x03: "volumen: puntero (bajo)", 0x04: "volumen: puntero (alto)", 0x05: "tono: puntero (bajo)",
+         0x06: "tono: puntero (alto)", 0x07: "volumen", 0x08: "cuenta del volumen", 0x09: "periodo de la nota (bajo)",
+         0x0A: "periodo de la nota (alto)", 0x0B: "cuenta del tono", 0x0C: "ruido en marcha (bit 7)",
+         0x0D: "ruido: puntero (bajo)", 0x0E: "ruido: puntero (alto)", 0x0F: "ruido: principio (bajo)",
+         0x10: "ruido: principio (alto)", 0x11: "atenuacion"}
+DISPARO = {0x00: "estado (7 activo, 6 en marcha, 2 atraviesa, 1 sprite)", 0x01: "caja: Y", 0x02: "caja: X",
+           0x03: "lo que hace (0 magia, 1 bomba, 2 punto)", 0x04: "Y", 0x05: "X", 0x06: "sentido / fuerza",
+           0x07: "atributo (bajo)", 0x08: "atributo (alto)", 0x09: "patron", 0x0A: "cuadros", 0x0C: "recorrido (bajo)",
+           0x0D: "recorrido (alto)", 0x0E: "caja: Y de abajo", 0x0F: "caja: X de la derecha"}
+RANGOS = [
+    (0, 0x4634, 0x4B2A, PISTA, CANAL),
+    (0, 0x6CCA, 0x6D1A, None, None),
+    (0, 0x7367, 0x75DF, DISPARO, DISPARO),
+    (0, 0x75DF, 0x7636, FICHA, DISPARO),
+    (0, 0x7D3F, 0x7E25, None, None),
+    (1, 0x8386, 0x840B, DISPARO, None),
+    (1, 0xAC00, 0xAC2C, None, None),
+    (1, 0xAAFC, 0xAB21, None, None),
+]
 SIN_FICHA = set()
+
+
+def campos(b, ad):
+    for bb, a, z, dix, diy in RANGOS:
+        if bb == b and a <= ad < z:
+            return dix, diy
+    return FICHA, None
 
 RE_IX = re.compile(r"\((i[xy])\+0?([0-9a-f]+)h\)")
 RE_LDA = re.compile(r"^ld a,0?([0-9a-f]{1,2})h$")
@@ -131,6 +165,52 @@ def nombres():
                 desc = p[3] if len(p) > 3 else ""
                 out[(b, int(p[1], 0))] = (p[2], re.split(r"[:;(]", desc)[0].strip()[:70])
     return out
+
+
+# Los parametros de las llamadas conocidas: rutina -> [(registro, como se dice)]. El `ld` del registro, en las 4
+# instrucciones de delante de la llamada, lleva el valor dicho asi.
+PARAMS = {
+    "efecto": [("a", "efecto 0x%02X")], "efecto_ya": [("a", "efecto 0x%02X")],
+    "efecto_si_otro": [("a", "efecto 0x%02X")], "pon_cancion": [("a", "cancion 0x%02X")],
+    "mensaje": [("l", "mensaje 0x%02X"), ("de", "en la casilla (0x%02X, 0x%02X)")],
+    "mensaje_color": [("l", "mensaje 0x%02X"), ("de", "en la casilla (0x%02X, 0x%02X)"), ("c", "color %d")],
+    "dice": [("l", "mensaje 0x%02X")], "dice_y_espera": [("l", "mensaje 0x%02X")],
+    "habla_y_pregunta": [("l", "mensaje 0x%02X")],
+    "espera_cuadros": [("b", "%d cuadros")], "espera_o_tecla": [("b", "%d cuadros")],
+    "espera_reloj": [("c", "hasta %d cuadros")],
+    "crea_objeto": [("hl", "el descriptor")], "crea_objeto_0": [("hl", "el descriptor")],
+    "copia_a_d258": [("hl", "los colores")],
+    "pon_registro": [("a", "registro %d"), ("d", "valor 0x%02X")],
+    "rellena": [("a", "con 0x%02X"), ("b", "%d bytes")], "rellena_vram": [("a", "con 0x%02X"), ("b", "%d bytes")],
+    "carga_patrones": [("a", "al patron 0x%02X"), ("c", "desde el 0x%02X"), ("b", "%d patrones")],
+    "carga_patrones_espejo": [("a", "al patron 0x%02X"), ("c", "desde el 0x%02X"), ("b", "%d patrones")],
+    "colores_sprites": [("a", "al sprite %d"), ("c", "desde los colores %d"), ("b", "%d sprites")],
+    "rellena_hmmv": [("b", "con el byte 0x%02X")], "pinta_numero_2": [("e", "en la Y 0x%02X")],
+    "menu": [("c", "%d opciones")], "menu_con_salida": [("c", "%d opciones")],
+}
+RE_LDP = re.compile(r"^ld (a|b|c|d|e|l|hl|de),0?([0-9a-f]{1,4})h$")
+
+
+def parametros(b, hechos, out):
+    lin = [x for x in ver.lineas(b) if x[0] is not None]
+    for i, (ad, ins, _c) in enumerate(lin):
+        m = re.match(r"^call (?:(?:n?z|n?c),)?(\w+)$", ins)
+        if not m:
+            continue
+        nom = m.group(1)
+        nom = nom[3:] if nom.startswith("b1 ") else nom
+        for reg, fmt in PARAMS.get(nom, ()):
+            for k in range(i - 1, max(-1, i - 5), -1):
+                a2, ins2, _ = lin[k]
+                if re.match(r"^(call|jp|jr|ret|djnz)", ins2):
+                    break
+                mm = RE_LDP.match(ins2)
+                if mm and mm.group(1) == reg:
+                    v = int(mm.group(2), 16)
+                    if a2 not in hechos and a2 not in out:
+                        n = fmt.count("%")
+                        out[a2] = fmt % (v >> 8, v & 0xFF) if n == 2 else (fmt % v if n else fmt)
+                    break
 
 
 def modismos(b, hechos, out):
@@ -200,14 +280,12 @@ def propuestas(b, nom, ventana):
                     txt = nm[0] + (": " + nm[1] if nm[1] else "")
                     if b == 0 and bd and bd != 0:
                         txt = "b%d " % bd + txt
-        if txt is None and b in SIN_FICHA:
+        if txt is None:
             m = RE_IX.search(ins)
-            if m and m.group(1) == "iy" and int(m.group(2), 16) in CANAL:
-                txt = "canal +0x%02X %s" % (int(m.group(2), 16), CANAL[int(m.group(2), 16)])
-        if txt is None and b not in SIN_FICHA:
-            m = RE_IX.search(ins)
-            if m and m.group(1) == "ix" and int(m.group(2), 16) in FICHA:
-                txt = "+0x%02X %s" % (int(m.group(2), 16), FICHA[int(m.group(2), 16)])
+            dix, diy = campos(b, ad)
+            dd = dix if m and m.group(1) == "ix" else diy
+            if m and dd and int(m.group(2), 16) in dd:
+                txt = "+0x%02X %s" % (int(m.group(2), 16), dd[int(m.group(2), 16)])
         if txt is None:
             for m in RE_DIR.finditer(ins):
                 v = int(m.group(1), 16)
@@ -218,6 +296,7 @@ def propuestas(b, nom, ventana):
             out[ad] = txt
         prev = (ad, ins)
     modismos(b, hechos, out)
+    parametros(b, hechos, out)
     return ruta, lineas, out
 
 

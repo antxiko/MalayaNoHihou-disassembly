@@ -294,6 +294,96 @@ L 0xA922 objeto_3A La rutina de los objetos de tipo 0x3A (b0:5E18): con NZ los c
 C 0xA922 Z: ya creado; NZ: crearlo
 L 0xA9F4 objeto_6C La rutina de los objetos de tipo 0x6C (b0:5E18): con NZ los crea, con Z se mueven
 C 0xA9F4 Z: ya creado; NZ: crearlo
+C 0x813F una casilla de vida
+C 0x8143 llena (0x58) mientras quedan, vacia (0x68) despues
+C 0x8150 8 a la derecha
+C 0x8154 una vida menos por pintar
+C 0x82D9 una linea mas abajo
+C 0x82DB por encima de 0x80, cada 4 cuadros avanza; por debajo, cada 2
+C 0x84FF la menor llega al umbral?
+C 0x8502 el umbral sube D
+C 0x8798 un atributo: Y, X, patron
+C 0x879F el patron siguiente (+4)
+C 0x87A8 Y
+C 0x87AA X
+C 0x87AC patron
+C 0x8BFC activo y no vencido (bits 7-6 = 10)?
+C 0x8C05 del tipo C?
+C 0x9F7C lo que deja: 0x1D, 0x1E o 0x1F, cada uno con su descriptor
+C 0xA141 la siguiente pieza, 16 a la derecha
+C 0xA15D la bomba en marcha?
+C 0xA164 su caja contra la casilla de IY (16 x 16)
+C 0xA1BC un bit por pieza: 1 si sigue (bit 0 de su X a 0)
+C 0xA1C5 la siguiente pieza (4 bytes)
+C 0xA221 la fila de arriba
+C 0xA239 la casilla 0x37?
+C 0xA2CF 0x40 a la derecha
+C 0xA2D3 la siguiente (4 bytes)
+C 0xA913 la casilla 0x3A
+C 0xA919 8 a la derecha
+C 0xA94B 0x28 cuadros
+C 0xA957 8 a la derecha y 16 mas abajo
+B 0xAB21 ===== La memoria de las pantallas: 50 registros de 7 bytes en 0xD052 =====
+L 0xAB21 recuerda_pantalla Al salir: apunta la entrada del mapa, los objetos que quedan, las piezas y si hay algo especial
+C 0xAB21 el registro de esta pantalla (o uno libre / el mas viejo)
+C 0xAB2C los objetos vivos (b1:AB62)
+C 0xAB33 las piezas que quedan (b1:A1AF)
+C 0xAB3A especial (0xCD16 o 0xCD33): no se borra nunca (0xFF)
+L 0xAB4A objetos_recordados DE = los objetos que quedaban en esta pantalla (0xFFFF si no se recuerda)
+L 0xAB59 piezas_recordadas DE = las piezas que quedaban
+L 0xAB62 objetos_vivos DE = un bit por objeto (12) activo; los del tipo 0x0A que no dejan 0x23 no cuentan
+C 0xAB88 el bit 7 al resultado
+L 0xAB97 busca_registro HL = el registro de esta pantalla (0xCC8E) y A su edad; CF si esta
+C 0xABA0 la entrada del mapa coincide?
+C 0xABA9 la edad (byte 6)
+C 0xABB4 el siguiente registro (7 bytes)
+L 0xABBE registro_de_pantalla Si no esta, uno libre o el mas viejo y todos envejecen; si esta, envejecen los mas nuevos que el
+L 0xABD1 registro_libre HL = un registro libre o, si no hay, el de mas edad
+C 0xABDB libre (entrada 0)?
+C 0xABEA su edad
+C 0xABEC 0xFF: no se borra
+C 0xABF3 el mas viejo hasta ahora
+L 0xABFE envejece_todos Todos los registros un punto mas viejos
+L 0xAC00 envejece_menores Los registros con edad menor que C, un punto mas viejos
+C 0xAC12 vacio: no cuenta
+C 0xAC18 0xFF: no envejece
+B 0xBEE3 ===== El selector de pantallas (secreto) =====
+L 0xBEE3 selector_de_pantallas Desde el bucle: con la prueba de musicas abierta (0xCD46, b0:7E7F) y SELECT, un numero de 3 cifras; la accion lleva a esa pantalla de la lista de b1:AC3F
+C 0xBEEC el mensaje 0x48
+C 0xBEF1 espera a que se suelte SELECT
+C 0xBF0A SELECT otra vez: sale
+C 0xBF12 la accion: va
+C 0xBF18 arriba/abajo cambian la cifra, izquierda/derecha eligen cual
+L 0xBF26 va_a_pantalla La pantalla del numero elegido: si esta en la lista, la monta y vuelve al bucle
+L 0xBF3D numero_elegido HL = centenas * 100 + decenas * 10 + unidades (0xCD4E-0xCD50)
+L 0xBF5C suma_veces HL + DE * A
+L 0xBF63 cambia_cifra Una pulsacion: arriba resta, abajo suma (0-9); a los lados cambia de cifra (0-2)
+L 0xBFB8 cursor_cifra El cursor bajo la cifra elegida (parpadea cada 8 cuadros)
+L 0xBFD5 pinta_cifras Las 3 cifras en (4, 7) con la fuente de la fila 0xC0
+D 0xBFF5 0xC000 relleno_b1 Relleno del final del banco 1
+C 0x9F86 0x1E
+C 0x9F8D 0x1F
+C 0xA147 la siguiente pieza (4 bytes)
+C 0xBF8E abajo: suma (de 9 pasa a 0)
+C 0xBF97 vuelta a 0
+C 0xBFB0 derecha: la cifra de la derecha (0-2)
+C 0xBFB5 vuelta a la primera
+C 0xBFB8 la X de la cifra: (elegida + 4) * 8
+C 0xBFC1 en la Y 0x40, 8 x 2
+C 0xBFC6 visible 8 cuadros de cada 16
+C 0xBFCF el color de fondo: borrado
+C 0xBFD1 HMMV
+L 0xA2FC icono_senal El icono de la senal (0xCD21) en el marcador (0xE8, 0x98): copiado de (0xC0, 0x80) o borrado
+L 0xA307 icono_botas El icono de las botas (0xCD78) en (0xE8, 0xA8): copiado de (0xC0, 0x70) o borrado
+L 0xA310 icono Con A distinto de 0 copia el icono de 16 x 16; si no, borra su sitio
+C 0xA313 sin el: borra
+C 0xA31D con el: lo copia
+L 0xA324 cruza_al_otro_lado El protagonista al otro borde: X + 16 si estaba en 0, X - 16 si no
+L 0xAAF1 olvida_pantallas Los 50 registros de la memoria de pantallas a cero (0x15E bytes)
+L 0xAAFC olvida_casi_todo Borra los registros de la memoria salvo los especiales (edad 0xFF)
+C 0xAB07 especial?
+C 0xAB0E borrado
+L 0xAAE9 sube_lineas YMMM de B lineas a la Y 0xFC
 # --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
 C 0x8000 tamano_8: Ordenes de 8 x 8
 C 0x800a 0xCCBD cuadros sin golpes
@@ -426,22 +516,23 @@ C 0x836e 0xCCAD a donde mira (1 der, 2 izq)
 C 0x8374 0xCCA1 Y del protagonista
 C 0x8377 0xCCB8 postura
 C 0x8386 0xD1D8 caja del golpe
-C 0x838a +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
+C 0x838a +0x00 estado (7 activo, 6 en marcha, 2 atraviesa, 1 sprite)
 C 0x838e 0xCCF8 arma
 C 0x8393 0xCCF9 golpe (1 prepara, 2 golpea)
 C 0x8399 golpe_en_el_borde: CF si golpea hacia fuera de la pantalla
 C 0x839d tamano_del_golpe: El alcance del golpe
-C 0x83aa +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
-C 0x83ae +0x03 X
+C 0x83aa +0x00 estado (7 activo, 6 en marcha, 2 atraviesa, 1 sprite)
+C 0x83ae +0x03 lo que hace (0 magia, 1 bomba, 2 punto)
 C 0x83b2 0xCCA1 Y del protagonista
-C 0x83b7 +0x01 tipo (b0:5E18)
+C 0x83b7 +0x01 caja: Y
 C 0x83ba 0xCCA2 X del protagonista
-C 0x83be +0x02 Y
+C 0x83be +0x02 caja: X
 C 0x83c1 0xCCA1 Y del protagonista
-C 0x83c6 +0x0E cuenta del paso
+C 0x83c6 +0x0E caja: Y de abajo
 C 0x83c9 0xCCA2 X del protagonista
+C 0x83cd +0x0F caja: X de la derecha
 C 0x83d0 0xCCAD a donde mira (1 der, 2 izq)
-C 0x83db +0x06 atributos (baja)
+C 0x83db +0x06 sentido / fuerza
 C 0x83df 0xCCFF arma fuerte
 C 0x83ed 0xCCAD a donde mira (1 der, 2 izq)
 C 0x8400 0xCCAD a donde mira (1 der, 2 izq)
@@ -682,6 +773,7 @@ C 0x89e0 +0x28 estado
 C 0x89ea 0xCD45 direccion automatica
 C 0x89ed +0x28 estado
 C 0x89f2 0xCD45 direccion automatica
+C 0x89f8 el descriptor
 C 0x89fb crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x89fe +0x28 estado
 C 0x8a02 +0x10 dato (mensaje, bandera o cuenta)
@@ -694,14 +786,18 @@ C 0x8a2b +0x03 X
 C 0x8a31 su_mensaje: El mensaje del objeto
 C 0x8a36 espera_cuadros: Espera B cuadros
 C 0x8a39 final: El final
+C 0x8a3e el descriptor
 C 0x8a41 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x8a4b +0x1A golpes (7 empujado, 6 no muere, 5 marcado)
 C 0x8a5c +0x02 Y
 C 0x8a5f +0x03 X
+C 0x8a6c el descriptor
 C 0x8a6f crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x8a7d vecino: Cara al protagonista, dibujo, sprites y su mensaje
+C 0x8a83 el descriptor
 C 0x8a86 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x8a94 vecino: Cara al protagonista, dibujo, sprites y su mensaje
+C 0x8a9a el descriptor
 C 0x8a9d crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x8ab2 choques_del_objeto: Choque con el protagonista o sus disparos
 C 0x8ab7 anima: Cuenta los cuadros del dibujo
@@ -724,6 +820,7 @@ C 0x8b11 +0x28 estado
 C 0x8b17 guarda_recorrido: Guarda HL en +0C/+0D
 C 0x8b1b recorrido_en_y: Paso del recorrido
 C 0x8b21 +0x28 estado
+C 0x8b4c el descriptor
 C 0x8b4f crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x8b6e +0x28 estado
 C 0x8b74 +0x03 X
@@ -754,10 +851,12 @@ C 0x8c37 bandera: A = el bit A de las 64 banderas de 0xCFA6
 C 0x8c3d bandera: A = el bit A de las 64 banderas de 0xCFA6
 C 0x8c4a bandera: A = el bit A de las 64 banderas de 0xCFA6
 C 0x8c50 bandera: A = el bit A de las 64 banderas de 0xCFA6
+C 0x8c5b el descriptor
 C 0x8c5e crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x8c73 choques_del_objeto: Choque con el protagonista o sus disparos
 C 0x8c76 dibujo_de_2: Dibujo del objeto con un ciclo de 2
 C 0x8c79 pon_sprites: Escribe el objeto en la tabla de atributos
+C 0x8c7f el descriptor
 C 0x8c82 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x8c9d +0x28 estado
 C 0x8ca2 dibujo_de_2: Dibujo del objeto con un ciclo de 2
@@ -789,6 +888,7 @@ C 0x8d1a choca_medio: Choque
 C 0x8d1e +0x28 estado
 C 0x8d22 azar: Un numero al azar
 C 0x8d26 +0x10 dato (mensaje, bandera o cuenta)
+C 0x8d42 el descriptor
 C 0x8d45 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x8d5c +0x28 estado
 C 0x8d63 choques_del_objeto: Choque con el protagonista o sus disparos
@@ -826,6 +926,7 @@ C 0x8e10 +0x10 dato (mensaje, bandera o cuenta)
 C 0x8e14 +0x28 estado
 C 0x8e18 azar: Un numero al azar
 C 0x8e1c +0x10 dato (mensaje, bandera o cuenta)
+C 0x8e45 el descriptor
 C 0x8e48 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x8e4b +0x02 Y
 C 0x8e4e +0x22 paso entre dibujos
@@ -858,6 +959,7 @@ C 0x8f20 dibujo_de_ciclo: Dibujo con el ciclo de b0
 C 0x8f27 +0x10 dato (mensaje, bandera o cuenta)
 C 0x8f31 +0x05 primer patron (dibujo base)
 C 0x8f34 * 4
+C 0x8f3a el descriptor
 C 0x8f3d crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x8f40 +0x10 dato (mensaje, bandera o cuenta)
 C 0x8f43 +0x11 lo que deja (b0:7636)
@@ -868,6 +970,7 @@ C 0x8f6f +0x27 va y viene
 C 0x8f74 da_la_vuelta_y: Sentido en Y
 C 0x8f77 +0x13 tabla de recorridos / destino (alto)
 C 0x8f7a +0x27 va y viene
+C 0x8f82 el descriptor
 C 0x8f85 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x8f88 +0x12 tabla de recorridos / destino (bajo)
 C 0x8f8b pon_ritmo_movimiento: A = cuadros por paso
@@ -897,6 +1000,7 @@ C 0x9004 +0x03 X
 C 0x900a 0xCCA2 X del protagonista
 C 0x9010 0xCCB0 estado (0 suelo, 1 aire, 2 escalera, FF muerte)
 C 0x901d acarreo: si
+C 0x9023 el descriptor
 C 0x9026 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x9031 recoge_si_es: Si el tipo es A
 C 0x9039 recoge_si_es: Si el tipo es A
@@ -940,6 +1044,7 @@ C 0x9112 guarda_recorrido: Guarda HL en +0C/+0D
 C 0x9116 recorrido_en_y: Paso del recorrido
 C 0x9119 choca_pie: Choque
 C 0x911d alinea_y_16: Y a multiplo de 16
+C 0x9141 el descriptor
 C 0x9144 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x914a encara_y: Sentido en Y hacia el protagonista
 C 0x9150 guarda_recorrido: Guarda HL en +0C/+0D
@@ -972,6 +1077,7 @@ C 0x91da da_la_vuelta_x: Sentido en X
 C 0x91dd avanza_y: Suma a la Y el sentido
 C 0x91e0 choca_esquina: Choque
 C 0x91e3 da_la_vuelta_y: Sentido en Y
+C 0x91ee el descriptor
 C 0x91f1 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x91f7 pon_recorrido: HL = tabla de recorridos
 C 0x91fa recorrido_y_al_azar: Entre 1 y 32 pasos del recorrido en Y de golpe
@@ -1009,6 +1115,7 @@ C 0x92a2 carga_recorrido: +0C/+0D = la palabra +15 de la tabla de recorridos
 C 0x92a6 techo: Choque
 C 0x92aa +0x15 recorrido elegido / vida pintada
 C 0x92ae carga_recorrido: +0C/+0D = la palabra +15 de la tabla de recorridos
+C 0x9305 el descriptor
 C 0x9308 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9313 recoge_si_es: Si el tipo es A
 C 0x9332 choques_del_objeto: Choque con el protagonista o sus disparos
@@ -1040,6 +1147,7 @@ C 0x9395 alinea_y_16: Y a multiplo de 16
 C 0x9398 azar: Un numero al azar
 C 0x939f +0x29 espera
 C 0x93a2 encara_x: Sentido en X hacia el protagonista
+C 0x93c2 el descriptor
 C 0x93c5 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x93cb marca_en_el_borde: Pone el bit 6 de +0 si el objeto esta en un borde
 C 0x93d3 recoge_si_es: Si el tipo es A
@@ -1053,6 +1161,7 @@ C 0x9411 marca_bit6: Pone el bit 6 de +0
 C 0x9414 toca_al_protagonista: Si el objeto toca al protagonista
 C 0x9417 dibujo_de_2: Dibujo del objeto con un ciclo de 2
 C 0x941a pon_sprites: Escribe el objeto en la tabla de atributos
+C 0x9420 el descriptor
 C 0x9423 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9429 pon_recorrido: HL = tabla de recorridos
 C 0x942c recorrido_y_al_azar: Entre 1 y 32 pasos del recorrido en Y de golpe
@@ -1095,6 +1204,7 @@ C 0x94eb encara_x: Sentido en X hacia el protagonista
 C 0x94ee +0x10 dato (mensaje, bandera o cuenta)
 C 0x94f2 azar: Un numero al azar
 C 0x94fa +0x27 va y viene
+C 0x9514 el descriptor
 C 0x9517 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x951a encara_x: Sentido en X hacia el protagonista
 C 0x9520 marca_en_el_borde: Pone el bit 6 de +0 si el objeto esta en un borde
@@ -1120,6 +1230,7 @@ C 0x958c pisa_suelo_2: Suelo
 C 0x9590 +0x28 estado
 C 0x9594 alinea_y_16: Y a multiplo de 16
 C 0x9597 encara_x: Sentido en X hacia el protagonista
+C 0x95a9 el descriptor
 C 0x95ac crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x95b5 marca_en_el_borde: Pone el bit 6 de +0 si el objeto esta en un borde
 C 0x95ce choques_del_objeto: Choque con el protagonista o sus disparos
@@ -1195,6 +1306,7 @@ C 0x9736 +0x05 primer patron (dibujo base)
 C 0x9739 prepara_sprites: C = dibujo * 4
 C 0x973c sprite_uno_mas: Un atributo y el patron siguiente
 C 0x9747 sprite_uno: Un atributo
+C 0x974d el descriptor
 C 0x9750 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x976e choques_del_objeto: Choque con el protagonista o sus disparos
 C 0x9773 cuenta_paso_x: Cuenta los cuadros del paso
@@ -1209,6 +1321,7 @@ C 0x978b dibujo_de_2: Dibujo del objeto con un ciclo de 2
 C 0x978e pon_sprites: Escribe el objeto en la tabla de atributos
 C 0x9792 azar: Un numero al azar
 C 0x9798 +0x11 lo que deja (b0:7636)
+C 0x979e el descriptor
 C 0x97a1 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x97ac recoge_si_es: Si el tipo es A
 C 0x97cb choques_del_objeto: Choque con el protagonista o sus disparos
@@ -1234,6 +1347,7 @@ C 0x9840 +0x02 Y
 C 0x9846 +0x03 X
 C 0x9853 0xD25B fichas de los objetos
 C 0x986e acarreo: si
+C 0x9878 el descriptor
 C 0x987b crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x9891 anima_con_sentido: Como anima, sumando el sentido
 C 0x9894 dibujo_de_4: Dibujo con un ciclo de 4
@@ -1245,6 +1359,7 @@ C 0x98a8 fuera_de_la_zona: CF si el objeto se sale
 C 0x98ad toca_al_protagonista: Si el objeto toca al protagonista
 C 0x98b0 acarreo: si
 C 0x98b3 +0x28 estado
+C 0x98b9 el descriptor
 C 0x98bc crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x98c4 recoge_si_es: Si el tipo es A
 C 0x98ca pon_ritmo_movimiento: A = cuadros por paso
@@ -1255,6 +1370,7 @@ C 0x98f7 marca_bit6: Pone el bit 6 de +0
 C 0x98fa toca_al_protagonista: Si el objeto toca al protagonista
 C 0x98fd dibujo_de_2: Dibujo del objeto con un ciclo de 2
 C 0x9900 pon_sprites: Escribe el objeto en la tabla de atributos
+C 0x9906 el descriptor
 C 0x9909 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x990c encara_x: Sentido en X hacia el protagonista
 C 0x9914 recoge_si_es: Si el tipo es A
@@ -1269,6 +1385,7 @@ C 0x9950 anima: Cuenta los cuadros del dibujo
 C 0x9953 toca_al_protagonista: Si el objeto toca al protagonista
 C 0x9956 dibujo_de_2: Dibujo del objeto con un ciclo de 2
 C 0x9959 pon_sprites: Escribe el objeto en la tabla de atributos
+C 0x995f el descriptor
 C 0x9962 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9965 encara_x: Sentido en X hacia el protagonista
 C 0x9973 recoge_si_es: Si el tipo es A
@@ -1308,6 +1425,7 @@ C 0x9a25 +0x28 estado
 C 0x9a2b pon_ritmo_animacion: A = cuadros por dibujo
 C 0x9a3e +0x08 sentido en X (1 / -1)
 C 0x9a44 acarreo: si
+C 0x9a48 el descriptor
 C 0x9a4b crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9a5e +0x28 estado
 C 0x9a66 dibujo_de_2: Dibujo del objeto con un ciclo de 2
@@ -1317,6 +1435,7 @@ C 0x9a74 fuera_de_la_zona: CF si el objeto se sale
 C 0x9a79 choca_delante: Choque
 C 0x9a7e toca_al_protagonista: Si el objeto toca al protagonista
 C 0x9a85 +0x28 estado
+C 0x9a90 el descriptor
 C 0x9a93 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9a99 encara_x: Sentido en X hacia el protagonista
 C 0x9ab8 choques_del_objeto: Choque con el protagonista o sus disparos
@@ -1334,6 +1453,7 @@ C 0x9adf +0x10 dato (mensaje, bandera o cuenta)
 C 0x9ae3 da_la_vuelta_x: Sentido en X
 C 0x9ae6 azar: Un numero al azar
 C 0x9af0 +0x10 dato (mensaje, bandera o cuenta)
+C 0x9af6 el descriptor
 C 0x9af9 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9aff encara_x: Sentido en X hacia el protagonista
 C 0x9b07 recoge_si_es: Si el tipo es A
@@ -1348,6 +1468,7 @@ C 0x9b40 anima: Cuenta los cuadros del dibujo
 C 0x9b43 toca_al_protagonista: Si el objeto toca al protagonista
 C 0x9b46 dibujo_de_2: Dibujo del objeto con un ciclo de 2
 C 0x9b49 pon_sprites: Escribe el objeto en la tabla de atributos
+C 0x9b4f el descriptor
 C 0x9b52 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9b60 recoge_si_es: Si el tipo es A
 C 0x9b7f choques_del_objeto: Choque con el protagonista o sus disparos
@@ -1368,6 +1489,7 @@ C 0x9bc5 +0x10 dato (mensaje, bandera o cuenta)
 C 0x9bc9 +0x28 estado
 C 0x9bcd azar: Un numero al azar
 C 0x9bd5 +0x10 dato (mensaje, bandera o cuenta)
+C 0x9bdb el descriptor
 C 0x9bde crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9be4 marca_en_el_borde: Pone el bit 6 de +0 si el objeto esta en un borde
 C 0x9be7 azar: Un numero al azar
@@ -1391,6 +1513,7 @@ C 0x9c41 da_la_vuelta_y: Sentido en Y
 C 0x9c44 avanza_y: Suma a la Y el sentido
 C 0x9c47 choca_delante: Choque
 C 0x9c4a da_la_vuelta_x: Sentido en X
+C 0x9c50 el descriptor
 C 0x9c53 crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9c5e recoge_si_es: Si el tipo es A
 C 0x9c62 azar: Un numero al azar
@@ -1418,6 +1541,7 @@ C 0x9ce5 +0x08 sentido en X (1 / -1)
 C 0x9ce8 encara_x: Sentido en X hacia el protagonista
 C 0x9cf0 +0x2F segundo recorrido (bajo)
 C 0x9cf3 +0x30 segundo recorrido (alto)
+C 0x9d6b el descriptor
 C 0x9d6e crea_objeto: Rellena la ficha desde el descriptor de HL
 C 0x9d76 encara_x: Sentido en X hacia el protagonista
 C 0x9d8f choques_del_objeto: Choque con el protagonista o sus disparos
@@ -1431,6 +1555,7 @@ C 0x9da6 anima: Cuenta los cuadros del dibujo
 C 0x9da9 toca_al_protagonista: Si el objeto toca al protagonista
 C 0x9dac dibujo_de_2: Dibujo del objeto con un ciclo de 2
 C 0x9daf pon_sprites: Escribe el objeto en la tabla de atributos
+C 0x9db5 el descriptor
 C 0x9db8 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0x9dbb +0x10 dato (mensaje, bandera o cuenta)
 C 0x9dbe +0x11 lo que deja (b0:7636)
@@ -1508,8 +1633,8 @@ C 0x9f70 recoge: Hace lo de la cosa recogida
 C 0x9f73 +0x10 dato (mensaje, bandera o cuenta)
 C 0x9f76 suelta_hueco: Un uso menos del hueco A
 C 0x9f79 borra_objeto: Libera la ficha
-C 0x9f7c +0x11 lo que deja (b0:7636)
 C 0x9f95 nibbles_a_colores: 6 nibbles de HL a 0xD020
+C 0x9ff0 el descriptor
 C 0x9ff3 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0xa004 +0x28 estado
 C 0xa009 datos_de_choque: C = banderas
@@ -1520,6 +1645,7 @@ C 0xa017 prepara_sprites: C = dibujo * 4
 C 0xa01a sprite_uno: Un atributo
 C 0xa01e 0xCD04 oscuridad
 C 0xa027 +0x28 estado
+C 0xa02d el descriptor
 C 0xa030 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0xa04d +0x28 estado
 C 0xa057 +0x28 estado
@@ -1548,9 +1674,9 @@ C 0xa12e copia_hmmm: HMMM
 C 0xa131 choque_de_pieza: HL = el byte de choque
 C 0xa13e efecto: Efecto A en la cuarta pista si esta libre
 C 0xa15b acarreo: si
-C 0xa15d 0xD1E8 bomba
 C 0xa185 acarreo: si
 C 0xa191 rellena: B bytes de A desde HL
+C 0xa196 piezas_recordadas: DE = las piezas que quedaban
 C 0xa1d5 borra_objeto: Libera la ficha
 C 0xa1d8 +0x0E cuenta del paso
 C 0xa1dc +0x28 estado
@@ -1591,7 +1717,6 @@ C 0xa2ee +0x12 tabla de recorridos / destino (bajo)
 C 0xa2f1 +0x13 tabla de recorridos / destino (alto)
 C 0xa307 0xCD78 botas
 C 0xa319 rellena_hmmv: HMMV
-C 0xa31d tamano_16: Ordenes de 16 x 16
 C 0xa320 copia_hmmm: HMMM
 C 0xa324 0xCCA2 X del protagonista
 C 0xa32f 0xCCA2 X del protagonista
@@ -1620,6 +1745,7 @@ C 0xa3d6 toca_al_protagonista: Si el objeto toca al protagonista
 C 0xa3d9 +0x28 estado
 C 0xa3e3 +0x10 dato (mensaje, bandera o cuenta)
 C 0xa3f5 +0x1A golpes (7 empujado, 6 no muere, 5 marcado)
+C 0xa400 sube_lineas: YMMM de B lineas a la Y 0xFC
 C 0xa403 +0x05 primer patron (dibujo base)
 C 0xa406 pon_sprites: Escribe el objeto en la tabla de atributos
 C 0xa40f +0x28 estado
@@ -1789,11 +1915,13 @@ C 0xa8bc +0x28 estado
 C 0xa8c0 +0x10 dato (mensaje, bandera o cuenta)
 C 0xa8c6 pon_ritmo_animacion: A = cuadros por dibujo
 C 0xa905 +0x08 sentido en X (1 / -1)
+C 0xa924 el descriptor
 C 0xa927 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0xa939 +0x28 estado
 C 0xa941 anima: Cuenta los cuadros del dibujo
 C 0xa944 dibujo_de_ciclo: Dibujo con el ciclo de b0
 C 0xa947 pon_sprites: Escribe el objeto en la tabla de atributos
+C 0xa9f6 el descriptor
 C 0xa9f9 crea_objeto_0: Rellena la ficha desde el descriptor de HL
 C 0xaa0b +0x28 estado
 C 0xaa13 anima: Cuenta los cuadros del dibujo
@@ -1825,40 +1953,43 @@ C 0xaad8 HL = A
 C 0xaade +0x08 sentido en X (1 / -1)
 C 0xaaec mueve_lineas_ymmm: YMMM
 C 0xaaf8 rellena_bc: BC bytes de A desde HL
-C 0xab07 +0x06 atributos (baja)
-C 0xab0e +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
-C 0xab12 +0x01 tipo (b0:5E18)
-C 0xab16 +0x06 atributos (baja)
 C 0xab24 0xCC8E entrada del mapa
+C 0xab4a busca_registro: HL = el registro de esta pantalla
 C 0xab51 DE = la palabra de (HL)
+C 0xab59 busca_registro: HL = el registro de esta pantalla
 C 0xab65 0xD25B fichas de los objetos
 C 0xab71 +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
 C 0xab78 +0x01 tipo (b0:5E18)
 C 0xab7f +0x11 lo que deja (b0:7636)
 C 0xab97 0xCC8E entrada del mapa
 C 0xabb2 acarreo: si
-C 0xac0c +0x00 banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)
+C 0xabbe busca_registro: HL = el registro de esta pantalla
+C 0xabc3 envejece_todos: Todos los registros un punto mas viejos
+C 0xabc6 registro_libre: HL = un registro libre o, si no hay, el de mas edad
+C 0xabcd envejece_menores: Los registros con edad menor que C, un punto mas viejos
+C 0xac0c el tipo
 C 0xac0f libre?
-C 0xac12 +0x01 tipo (b0:5E18)
-C 0xac18 +0x06 atributos (baja)
-C 0xac22 +0x06 atributos (baja)
 C 0xbee8 tecla_select: Fila 7 bit 6
 C 0xbeee mensaje: Escribe el mensaje L en DE
-C 0xbef1 tecla_select: Fila 7 bit 6
+C 0xbefd pinta_cifras: Las 3 cifras en
 C 0xbf00 espera_cuadro: Espera a la siguiente interrupcion
-C 0xbf0a tecla_select: Fila 7 bit 6
+C 0xbf07 cursor_cifra: El cursor bajo la cifra elegida
 C 0xbf0f lee_mandos: Los mandos de este cuadro
-C 0xbf12 0xCCAB accion pulsada
+C 0xbf1b pinta_cifras: Las 3 cifras en
 C 0xbf20 tecla_select: Fila 7 bit 6
+C 0xbf26 numero_elegido: HL = centenas * 100 + decenas * 10 + unidades
 C 0xbf2a busca_destino: En b1
 C 0xbf2f 0xCC8E entrada del mapa
 C 0xbf32 0xCC82 pila del bucle
 C 0xbf36 entra_en_pantalla: Monta la pantalla de 0xCC8E
 C 0xbf39 bucle: Un cuadro de juego
+C 0xbf46 suma_veces: HL + DE * A
+C 0xbf4f suma_veces: HL + DE * A
+C 0xbf58 suma_veces: HL + DE * A
 C 0xbf63 0xCCA6 direccion (0 der, 1 izq, 2 abajo, 3 arriba)
 C 0xbf7b DE = A
 C 0xbf82 0xCCA6 direccion (0 der, 1 izq, 2 abajo, 3 arriba)
+C 0xbf9e cursor_cifra: El cursor bajo la cifra elegida
 C 0xbfa4 0xCCA6 direccion (0 der, 1 izq, 2 abajo, 3 arriba)
-C 0xbfd1 rellena_hmmv: HMMV
 C 0xbfe7 por_8_de: D y E * 8
 C 0xbfea copia_hmmm: HMMM
