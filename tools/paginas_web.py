@@ -204,7 +204,8 @@ def pagina_mapa():
           "con llave, y la roja, la puerta grande que lleva a la fase siguiente. Las miniaturas bajo una caja son "
           "sus casas y tiendas (se sale por la puerta de vuelta, tipo 0x17). El c&iacute;rculo verde es donde se "
           "empieza la fase y donde se vuelve al morir. Los nombres salen de lo que dicen los vecinos de cada zona "
-          "y, si no dicen nada, de lo que se ve.", ""]
+          "y, si no dicen nada, de lo que se ve. Las im&aacute;genes de la p&aacute;gina van reducidas; pinchando "
+          "en cualquiera se abre a resoluci&oacute;n real (una pantalla, 256 x 144).", ""]
     en = ["# The map", "",
           "Malaya's world is not a grid of screens: it is a list (b1:AC3F) the game walks counting every 0xF0-0xFE "
           "byte (b0:5670). Leaving right or left is one position more or less; up or down, ten (b0:5627). So it "
@@ -222,16 +223,19 @@ def pagina_mapa():
           "great door to the next stage. The thumbnails under a box are its houses and shops (left through the "
           "way-back door, type 0x17). The green circle is where the stage starts and where you return after "
           "dying. Names come from what each area's neighbours say and, when they say nothing, from what can be "
-          "seen.", ""]
+          "seen. The pictures on this page are scaled down; click any of them to open it at full resolution (one "
+          "screen, 256 x 144).", ""]
     for n in range(1, 6):
         zs = [z for z in sorted(por_zona) if fase[por_zona[z][0]] == n and z not in inter]
         pant = sum(1 for k in fase if fase[k] == n)
         es += ["## Fase %d" % n, "", "%d pantallas. %s" % (pant, FASES_TXT[n][0]), "",
-               "[%s](%simagenes/mapa/fase_%d_es.png)" % (img("mapa/fase_%d_es.png" % n, "es", "fase %d" % n),
-                                                         "../", n), ""]
+               "[%s](../imagenes/mapa/fase_%d_es.png)" % (img("mapa/fase_%d_es_peq.png" % n, "es", "fase %d" % n),
+                                                          n),
+               "", "*Pincha el esquema para verlo a tama&ntilde;o real.*", ""]
         en += ["## Stage %d" % n, "", "%d screens. %s" % (pant, FASES_TXT[n][1]), "",
-               "[%s](imagenes/mapa/fase_%d_en.png)" % (img("mapa/fase_%d_en.png" % n, "en", "stage %d" % n), n),
-               ""]
+               "[%s](imagenes/mapa/fase_%d_en.png)" % (img("mapa/fase_%d_en_peq.png" % n, "en", "stage %d" % n),
+                                                       n),
+               "", "*Click the diagram to see it at full size.*", ""]
         for z in zs:
             ks = por_zona[z]
             for idi, out in ((0, es), (1, en)):
@@ -265,7 +269,9 @@ def pagina_mapa():
                     lin.append(("Casas y tiendas: pantallas " if idi == 0 else "Houses and shops: screens ") +
                                ", ".join(str(c) for c in casas) + ".")
                 out += [" ".join(lin[2:]) and lin[0], "", " ".join(lin[2:]), "",
-                        img("mapa/zona_%02d.png" % z, "es" if idi == 0 else "en", nom), ""]
+                        "[%s](%simagenes/mapa/zona_%02d.png)" % (
+                            img("mapa/zona_%02d_peq.png" % z, "es" if idi == 0 else "en", nom),
+                            "../" if idi == 0 else "", z), ""]
     escribe("THE-MAP.md", "EL-MAPA.md", "\n".join(en), "\n".join(es))
 
 

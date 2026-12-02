@@ -21,7 +21,9 @@ LAS VUELTAS: las 6 posiciones de b0:42F1 (la 1 es la salida de la partida nueva,
 
 Uso:  mapa.py             resumen
       mapa.py zonas       cada zona con sus posiciones y puertas
-      mapa.py imagenes    work/mapa/zona_NN.png (mosaico de cada zona a su forma) y fase_N.png (el esquema)
+      mapa.py imagenes    work/mapa/zona_NN.png (mosaico de cada zona a su forma) y fase_N_xx.png (el esquema),
+                          a resolucion real (1:1, una pantalla = 256 x 144); y _peq.png, la reducida que se
+                          ensena en la pagina (1/2 las zonas, 1/4 los esquemas)
 """
 import os
 import sys
@@ -372,25 +374,25 @@ def mosaico(ks, lado, pasos=()):
         x, y = (sx - x0) * lado, (sy - y0) * alto
         ruta = os.path.join(POS, "%03d.png" % k)
         if os.path.exists(ruta):
-            im.paste(Image.open(ruta).convert("RGB").resize((lado, alto), Image.LANCZOS), (x, y))
+            t = Image.open(ruta).convert("RGB")
+            im.paste(t if t.size == (lado, alto) else t.resize((lado, alto), Image.NEAREST), (x, y))
         centro[k] = (x + lado // 2, y + alto // 2)
     return im, centro
 
 
-def _flecha(d, a, b, color, dos=False, ancho=3):
+def _flecha(d, a, b, color, dos=False, ancho=8):
     import math
     d.line([a, b], fill=color, width=ancho)
     for p, q in ((b, a), (a, b)) if dos else ((b, a),):
         ang = math.atan2(p[1] - q[1], p[0] - q[0])
         for da in (2.6, -2.6):
-            d.line([p, (p[0] + 14 * math.cos(ang + da), p[1] + 14 * math.sin(ang + da))], fill=color, width=ancho)
+            d.line([p, (p[0] + 40 * math.cos(ang + da), p[1] + 40 * math.sin(ang + da))], fill=color, width=ancho)
 
 
 def imagenes(idioma=0):
     from PIL import Image, ImageDraw, ImageFont
     os.makedirs(SAL, exist_ok=True)
-    letra = ImageFont.truetype("arialbd.ttf", 18)
-    chica = ImageFont.truetype("arialbd.ttf", 13)
+    letra = ImageFont.truetype("arialbd.ttf", 48)
     pos, todos, puertas = grafo()
     pasos = pasos_buenos(pos, todos)
     zona = zonas(pos, pasos)
@@ -401,8 +403,9 @@ def imagenes(idioma=0):
         if k in fase:
             por_zona.setdefault(z, []).append(k)
     for z, ks in por_zona.items():                                 # cada zona, grande
-        im, _c = mosaico(ks, 128, pasos)
+        im, _c = mosaico(ks, 256, pasos)
         im.save(os.path.join(SAL, "zona_%02d.png" % z))
+        im.resize((im.width // 2, im.height // 2), Image.BOX).save(os.path.join(SAL, "zona_%02d_peq.png" % z))
     for n in range(1, 6):                                          # el esquema de cada fase
         zs = sorted(z for z, ks in por_zona.items() if fase[ks[0]] == n)
         grandes = [z for z in zs if z not in inter]
@@ -424,50 +427,50 @@ def imagenes(idioma=0):
                     cola.append(b)
         for z in grandes:
             nivel.setdefault(z, max(nivel.values()) + 1)
-        cajas = {z: mosaico(por_zona[z], 64, pasos) for z in grandes}
+        cajas = {z: mosaico(por_zona[z], 256, pasos) for z in grandes}
         casas = {}
         for pu in puertas:
             if pu["hacia"] is not None and pu["desde"] in zona and zona[pu["hacia"]] in inter \
                     and zona[pu["desde"]] in grandes:
                 casas.setdefault(zona[pu["desde"]], []).append((pu["desde"], pu["hacia"]))
-        sep, rot = 70, 26
+        sep, rot = 200, 64
         cols = {}
         for z in grandes:
             cols.setdefault(nivel[z], []).append(z)
-        x, sitio = 30, {}
+        x, sitio = 60, {}
         alto_total = 0
-        techo, ancho_max = 40, 0
+        techo, ancho_max = 100, 0
         for c in sorted(cols):
-            if x > 2200:
+            if x > 9000:
                 ancho_max = max(ancho_max, x)
-                x, techo = 30, alto_total + 20
+                x, techo = 60, alto_total + 40
             y = techo
             ancho = 0
             for z in cols[c]:
                 im, _ = cajas[z]
                 sitio[z] = (x, y + rot)
-                extra = 48 if z in casas else 0
+                extra = 144 + 40 if z in casas else 0
                 y += rot + im.height + extra + sep
-                ancho = max(ancho, im.width, 52 * len(casas.get(z, [])))
+                ancho = max(ancho, im.width, 272 * len(casas.get(z, [])))
             alto_total = max(alto_total, y)
-            x += ancho + sep + 40
-        lienzo = Image.new("RGB", (max(x, ancho_max) + 140, alto_total + 20), (12, 12, 18))
+            x += ancho + sep + 120
+        lienzo = Image.new("RGB", (max(x, ancho_max) + 400, alto_total + 40), (12, 12, 18))
         d = ImageDraw.Draw(lienzo)
         centros = {}
         for z in grandes:
             im, cen = cajas[z]
             sx, sy = sitio[z]
             lienzo.paste(im, (sx, sy))
-            d.rectangle([sx - 2, sy - 2, sx + im.width + 1, sy + im.height + 1], outline=(120, 160, 255), width=2)
+            d.rectangle([sx - 4, sy - 4, sx + im.width + 3, sy + im.height + 3], outline=(120, 160, 255), width=4)
             d.text((sx, sy - rot + 2), nombre_de_zona(por_zona[z], idioma) or "", font=letra, fill=(150, 190, 255))
             for k, (cx, cy) in cen.items():
                 centros[k] = (sx + cx, sy + cy)
             for i, (desde, k) in enumerate(casas.get(z, [])):
-                t = Image.open(os.path.join(POS, "%03d.png" % k)).convert("RGB").resize((48, 27), Image.LANCZOS)
-                tx, ty = sx + i * 52, sy + im.height + 14
+                t = Image.open(os.path.join(POS, "%03d.png" % k)).convert("RGB")
+                tx, ty = sx + i * 272, sy + im.height + 40
                 lienzo.paste(t, (tx, ty))
-                d.line([centros[desde], (tx + 24, ty)], fill=(110, 110, 110), width=1)
-                centros[k] = (tx + 24, ty + 13)
+                d.line([centros[desde], (tx + 128, ty)], fill=(110, 110, 110), width=3)
+                centros[k] = (tx + 128, ty + 72)
         hechas = set()
         for pu in puertas:
             a, b = pu["desde"], pu["hacia"]
@@ -475,9 +478,9 @@ def imagenes(idioma=0):
                 continue
             if pu["tipo"] == 5:
                 p = centros[a]
-                q = (lienzo.width - 120, p[1])
+                q = (lienzo.width - 330, p[1])
                 _flecha(d, p, q, COLOR["grande"])
-                d.text((q[0] + 6, q[1] - 10), "→ %d" % (n + 1) if n < 5 else "", font=letra, fill=COLOR["grande"])
+                d.text((q[0] + 16, q[1] - 28), "→ %d" % (n + 1) if n < 5 else "", font=letra, fill=COLOR["grande"])
                 continue
             if b not in centros or (b, a) in hechas:
                 continue
@@ -485,12 +488,14 @@ def imagenes(idioma=0):
             hechas.add((a, b))
             _flecha(d, centros[a], centros[b], COLOR[pu["clase"]], dos=vuelta)
         p = centros[[q["k"] for q in pos if q["dir"] == vueltas()[n]][0]]
-        d.ellipse([p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9], outline=(80, 255, 120), width=4)
+        d.ellipse([p[0] - 30, p[1] - 30, p[0] + 30, p[1] + 30], outline=(80, 255, 120), width=10)
         if n == 5:
             p = centros[603]
-            d.ellipse([p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9], outline=(255, 80, 80), width=4)
-        d.text((10, 8), "STAGE %d" % n, font=letra, fill=(255, 255, 255))
-        lienzo.save(os.path.join(SAL, "fase_%d_%s.png" % (n, "es en".split()[idioma])))
+            d.ellipse([p[0] - 30, p[1] - 30, p[0] + 30, p[1] + 30], outline=(255, 80, 80), width=10)
+        d.text((20, 10), "STAGE %d" % n, font=letra, fill=(255, 255, 255))
+        nom = "fase_%d_%s" % (n, "es en".split()[idioma])
+        lienzo.save(os.path.join(SAL, nom + ".png"))                     # la real, 1:1
+        lienzo.resize((lienzo.width // 4, lienzo.height // 4), Image.BOX).save(os.path.join(SAL, nom + "_peq.png"))
     print("imagenes en", SAL)
 
 
