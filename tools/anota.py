@@ -30,10 +30,48 @@ INI = "# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---"
 
 # La ficha de un objeto (0x34 bytes en 0xD25B + n * 0x34; 12 objetos). Cada campo con donde se ve.
 FICHA = {
+    0x00: "banderas (7 activo, 6 fuera/vencido, 4 marca del recorrido, 0 nuevo)", 0x01: "tipo (b0:5E18)",
+    0x02: "Y", 0x03: "X", 0x04: "primer sprite", 0x05: "primer patron (dibujo base)",
+    0x06: "atributos (baja)", 0x07: "atributos (alta)", 0x08: "sentido en X (1 / -1)",
+    0x09: "sentido en Y (1 / -1)", 0x0A: "ancho de la puerta", 0x0C: "recorrido (bajo)", 0x0D: "recorrido (alto)",
+    0x0E: "cuenta del paso", 0x10: "dato (mensaje, bandera o cuenta)", 0x11: "lo que deja (b0:7636)",
+    0x12: "tabla de recorridos / destino (bajo)", 0x13: "tabla de recorridos / destino (alto)", 0x14: "vida",
+    0x15: "recorrido elegido / vida pintada", 0x16: "colores en la VRAM (bajo)", 0x17: "colores en la VRAM (alto)",
+    0x18: "colores en la RAM (bajo)", 0x19: "colores en la RAM (alto)",
+    0x1A: "golpes (7 empujado, 6 no muere, 5 marcado)", 0x1B: "cuadros de parpadeo (tocado)", 0x1C: "ancho",
+    0x1D: "alto", 0x1E: "contador de dibujos", 0x1F: "cuenta del dibujo", 0x20: "cuadros por dibujo",
+    0x21: "desplazamiento del dibujo mirando a la derecha", 0x22: "paso entre dibujos",
+    0x23: "media caja en X", 0x24: "media caja en Y", 0x25: "banderas de choque (7 barra de vida, 6 dana parpadeando)",
+    0x26: "cuadros por paso", 0x27: "va y viene", 0x28: "estado", 0x29: "espera", 0x2A: "Y de salida",
+    0x2B: "X de salida", 0x2C: "cuenta del ritmo", 0x2D: "recarga del ritmo", 0x2E: "mascara del ritmo",
+    0x2F: "segundo recorrido (bajo)", 0x30: "segundo recorrido (alto)", 0x31: "mascara de velocidad Y",
+    0x32: "mascara de velocidad X", 0x33: "empuje",
 }
 
 # RAM: cada una con la rutina donde se ve que es.
 VARIABLES = {
+    0xCC82: "pila del bucle", 0xCC84: "tamano de la orden del VDP", 0xCC86: "pagina que se ve",
+    0xCC87: "Y de origen de la orden", 0xCC89: "Y de destino de la orden", 0xCC8B: "orden del VDP",
+    0xCC8C: "ARG de la orden", 0xCC8D: "S#0 del cuadro", 0xCC8E: "entrada del mapa", 0xCC90: "color del texto",
+    0xCC9C: "ha llegado el cuadro", 0xCC9D: "reloj de cuadros", 0xCC9E: "juego de casillas en el banco",
+    0xCC9F: "zona", 0xCCA1: "Y del protagonista", 0xCCA2: "X del protagonista", 0xCCA3: "Y que quiere tomar",
+    0xCCA4: "X que quiere tomar", 0xCCA5: "agachado", 0xCCA6: "direccion (0 der, 1 izq, 2 abajo, 3 arriba)",
+    0xCCA7: "salto el cuadro de antes", 0xCCA8: "accion el cuadro de antes", 0xCCA9: "salto pulsado",
+    0xCCAA: "salto mantenido", 0xCCAB: "accion pulsada", 0xCCAC: "accion mantenida",
+    0xCCAD: "a donde mira (1 der, 2 izq)", 0xCCAF: "impulso", 0xCCB0: "estado (0 suelo, 1 aire, 2 escalera, FF muerte)",
+    0xCCB2: "paso del salto", 0xCCB4: "subida que queda", 0xCCB5: "muelle", 0xCCB8: "postura",
+    0xCCB9: "paso de andar", 0xCCBB: "golpe o cura pendiente", 0xCCBC: "vidas", 0xCCBD: "cuadros sin golpes",
+    0xCCC0: "sprites usados", 0xCCBF: "patrones usados", 0xCCD2: "vida maxima", 0xCCD3: "vida", 0xCCD4: "oro",
+    0xCCD6: "oro pendiente", 0xCCEE: "cambio de pantalla", 0xCCF6: "modo de dibujos", 0xCCF8: "arma",
+    0xCCF9: "golpe (1 prepara, 2 golpea)", 0xCCFF: "arma fuerte", 0xCD04: "oscuridad", 0xCD05: "juego de casillas",
+    0xCD06: "zona nueva", 0xCD10: "cancion", 0xCD11: "efecto", 0xCD13: "fuerza del golpe recibido",
+    0xCD1B: "entrada del mapa de la vuelta", 0xCD1D: "vuelta", 0xCD1F: "juego de patrones altos",
+    0xCD23: "magia", 0xCD24: "nivel de magia", 0xCD25: "nivel del arma", 0xCD38: "vuelta actual",
+    0xCD39: "semilla del azar", 0xCD44: "mandos automaticos", 0xCD45: "direccion automatica",
+    0xCD53: "contrasena", 0xCD74: "magia (cuenta)", 0xCD75: "llaves", 0xCD76: "bombas", 0xCD77: "frascos",
+    0xCD78: "botas", 0xCFA6: "banderas de las puertas", 0xD1D8: "caja del golpe", 0xD1E8: "bomba",
+    0xD25B: "fichas de los objetos", 0xCE00: "casillas de la pantalla", 0xCE90: "choque de las casillas",
+    0xCD80: "atributos de los sprites",
 }
 
 MODISMOS = [

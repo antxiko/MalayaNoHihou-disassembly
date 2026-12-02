@@ -111,7 +111,7 @@ L 0x890F encara_x Sentido en X hacia el protagonista
 L 0x8916 sentido_x_al_protagonista A = -1 si el protagonista (0xCCA2) esta a la izquierda, +1 si no
 L 0x8924 encara_y Sentido en Y hacia el protagonista
 L 0x892B sentido_y_al_protagonista A = -1 si el protagonista (0xCCA1 + 6) esta arriba, +1 si no
-L 0x8939 encara_como_el_protagonista Sentido en X igual que el del protagonista (0xCCAD = 1: izquierda)
+L 0x8939 encara_contra_el_protagonista Sentido en X contrario a donde mira el protagonista (0xCCAD = 1: derecha)
 L 0x8948 toca_al_protagonista_2 Como toca_al_protagonista con el choque de b0:6A3C
 L 0x894E toca_al_protagonista Si el objeto toca al protagonista (b0:6A1E) le marca el golpe (0xCCBB = FF)
 C 0x8952 +25 bit 6: hace dano aunque parpadee
@@ -125,3 +125,172 @@ C 0x899A +25 bit 7: b0:65E1
 C 0x89A3 sonido 3 (b0:49C7)
 L 0x89AA borra_objeto Libera la ficha (bit 7 de +0 a cero)
 L 0x89AF marca_bit6 Pone el bit 6 de +0
+B 0x8000 ===== La vida, el oro y el marcador =====
+L 0x8000 aplica_golpe El golpe o la cura pendiente (0xCCBB) a la vida (0xCCD3) y su barra; despues 50 cuadros sin golpes
+C 0x8003 aun parpadea: no le pasa nada
+C 0x8018 golpe (negativo) o cura
+C 0x8020 los trozos de barra que pierde (borrandolos de derecha a izquierda)
+C 0x8040 50 cuadros sin golpes
+C 0x8049 sin vida: un frasco la rellena (salvo al caer por abajo)
+C 0x8063 un frasco menos y cura entera
+C 0x807B golpeado: el arma baja un nivel y el efecto 6
+L 0x808B cura La cura: trozos de barra de izquierda a derecha hasta el maximo
+L 0x80BC barra_de_vida La barra entera: los trozos llenos hasta la vida y vacios hasta el maximo
+C 0x80BC borra la barra
+L 0x80EE suma_oro_poco_a_poco Cada cuadro pasa una moneda de lo pendiente (0xCCD6) al oro (0xCCD4, hasta 8191)
+L 0x810C oro_pendiente Suma HL al oro pendiente
+L 0x8115 pinta_oro El oro en (0x28, 0xA8)
+L 0x811F hay_oro CF si el oro es menos que DE
+L 0x8126 paga Resta DE al oro y lo pinta
+L 0x8133 pinta_vidas_marcador Las vidas (0xCCBC): 9 casillas llenas o vacias
+L 0x815C botones_sueltos Los botones sin pulsar y sin vuelta guardada
+L 0x8167 partida_nueva Todo a cero: cosas, oro, vida 5 de 5, sin botas, banderas de las puertas a 1 (la primera a 0x7F)
+L 0x81A5 vidas_iniciales 2 vidas y la magia inicial
+L 0x81AE protagonista_inicial Quieto, en el suelo, mirando a la derecha, sin oro pendiente
+L 0x81DC sin_cambio_de_pantalla 0xCCEE y 0xCC9E a 0
+L 0x81E4 intro La intro (solo en la vuelta 1): la avioneta sobre las montanas, que baja con su efecto
+C 0x81F9 la pantalla de la intro (b1:AC3F)
+C 0x8206 los patrones y colores de la avioneta
+C 0x822E el efecto 0x0C
+C 0x8242 una tecla la corta
+D 0x82AF 0x82B2 colores_intro Los colores de la intro (nibbles)
+C 0x827D la cancion 1 y el mensaje 0x46 (la historia)
+C 0x828B 240 + 200 cuadros o una tecla
+L 0x82A0 baja_volumen Baja el volumen de los tres canales un paso cada 30 cuadros hasta 8
+D 0x82AF 0x82B2 colores_intro Los colores de la intro (nibbles)
+L 0x82B2 atenua_canales Un paso mas de atenuacion en los tres canales (hasta 15); A = la mayor
+L 0x82CA atenua_uno Un paso en (HL), y C = el mayor
+L 0x82D6 avioneta_avanza La avioneta (0xCD7A): baja una linea cada 4 cuadros (cada 2 mas abajo de 0x80) y avanza
+L 0x82EB avioneta_sprites Sus tres sprites (0xCDA0): la helice (0xC0/0xC4 alternando) y el cuerpo (0xB0)
+B 0x8307 ===== El golpe del arma: 0xCCF9 (1 preparando, 2 golpeando) y su caja en 0xD1D8 =====
+L 0x8307 golpea En el suelo, con la accion y sin arriba solo: prepara el golpe (8 cuadros)
+C 0x830E ya golpeando
+C 0x8319 arriba solo es la bomba
+L 0x832C sin_golpe Acaba el golpe y quita los empujones de los objetos
+L 0x8337 golpe_en_marcha Preparando: al acabar (o soltando) golpea 28 cuadros con el efecto 2; golpeando, mientras se mantenga (30 en el aire)
+L 0x836E punto_del_golpe El sentido y la posicion del golpe (0xCCFB, 0xCCFC); agachado (0x0B), 5 mas abajo
+L 0x8386 caja_del_golpe La caja del golpe en 0xD1D8 (con arma y golpeando; no en los bordes): +1/+2 a +0E/+0F y el sentido
+C 0x83A0 agachado: 6 mas abajo
+L 0x83DF tamano_del_golpe El alcance del golpe (L, E arriba-abajo y H, D izquierda-derecha): normal o con el arma fuerte (0xCCFF)
+L 0x840B golpe_en_el_borde CF si golpea hacia fuera de la pantalla
+L 0x8424 arma_brilla Con el arma fuerte, el color del sprite 0 alterna 0x0E y 0x0F cada cuadro
+L 0x843F arma_fuerte El arma fuerte (0xCCFF = FF) y sus patrones
+L 0x8443 arma_normal El arma normal y sus patrones
+L 0x8452 marca_en_el_borde Pone el bit 6 de +0 si el objeto esta en un borde (X 0 o >= 0xEE)
+L 0x8460 de_frente CF si el objeto esta delante del protagonista segun donde mira
+L 0x8482 recoge_si_es Si el tipo es A: lee 3 bytes de HL (+25, +14, +11) y Z
+C 0x8486 los 3 bytes de antes
+L 0x89BC objeto_66 La rutina de los objetos de tipo 0x66 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x89BC Z: ya creado; NZ: crearlo
+L 0x89F6 objeto_67 La rutina de los objetos de tipo 0x67 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x89F6 Z: ya creado; NZ: crearlo
+L 0x8A3C objeto_65 La rutina de los objetos de tipo 0x65 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8A3C Z: ya creado; NZ: crearlo
+L 0x8A6A objeto_6D La rutina de los objetos de tipo 0x6D (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8A6A Z: ya creado; NZ: crearlo
+L 0x8A81 objeto_6E La rutina de los objetos de tipo 0x6E (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8A81 Z: ya creado; NZ: crearlo
+L 0x8A98 objeto_4E La rutina de los objetos de tipo 0x4E (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8A98 Z: ya creado; NZ: crearlo
+L 0x8B4A objeto_52 La rutina de los objetos de tipo 0x52 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8B4A Z: ya creado; NZ: crearlo
+L 0x8BE3 objeto_50 La rutina de los objetos de tipo 0x50 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8BE3 Z: ya creado; NZ: crearlo
+L 0x8C10 objeto_54 La rutina de los objetos de tipo 0x54 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8C10 Z: ya creado; NZ: crearlo
+L 0x8C1D objeto_4B La rutina de los objetos de tipo 0x4B (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8C1D Z: ya creado; NZ: crearlo
+L 0x8C2A objeto_47 La rutina de los objetos de tipo 0x47 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8C2A Z: ya creado; NZ: crearlo
+L 0x8C43 objeto_48 La rutina de los objetos de tipo 0x48 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8C43 Z: ya creado; NZ: crearlo
+L 0x8C59 objeto_2F La rutina de los objetos de tipo 0x2F (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8C59 Z: ya creado; NZ: crearlo
+L 0x8C7D objeto_45_46 La rutina de los objetos de tipo 0x45, 0x46 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8C7D Z: ya creado; NZ: crearlo
+L 0x8D40 objeto_44 La rutina de los objetos de tipo 0x44 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8D40 Z: ya creado; NZ: crearlo
+L 0x8E43 objeto_43 La rutina de los objetos de tipo 0x43 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8E43 Z: ya creado; NZ: crearlo
+L 0x8F38 objeto_42_6B La rutina de los objetos de tipo 0x42, 0x6B (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8F38 Z: ya creado; NZ: crearlo
+L 0x8F64 objeto_33 La rutina de los objetos de tipo 0x33 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8F64 Z: ya creado; NZ: crearlo
+L 0x8F80 objeto_41 La rutina de los objetos de tipo 0x41 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x8F80 Z: ya creado; NZ: crearlo
+L 0x9021 objeto_28_4D_51 La rutina de los objetos de tipo 0x28, 0x4D, 0x51 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9021 Z: ya creado; NZ: crearlo
+L 0x913F objeto_53 La rutina de los objetos de tipo 0x53 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x913F Z: ya creado; NZ: crearlo
+L 0x91EC objeto_29_4A La rutina de los objetos de tipo 0x29, 0x4A (b0:5E18): con NZ los crea, con Z se mueven
+C 0x91EC Z: ya creado; NZ: crearlo
+L 0x9303 objeto_2A_61 La rutina de los objetos de tipo 0x2A, 0x61 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9303 Z: ya creado; NZ: crearlo
+L 0x93C0 objeto_2B_55 La rutina de los objetos de tipo 0x2B, 0x55 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x93C0 Z: ya creado; NZ: crearlo
+L 0x941E objeto_2C_49 La rutina de los objetos de tipo 0x2C, 0x49 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x941E Z: ya creado; NZ: crearlo
+L 0x9512 objeto_2D_56 La rutina de los objetos de tipo 0x2D, 0x56 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9512 Z: ya creado; NZ: crearlo
+L 0x95A7 objeto_2E La rutina de los objetos de tipo 0x2E (b0:5E18): con NZ los crea, con Z se mueven
+C 0x95A7 Z: ya creado; NZ: crearlo
+L 0x965E objeto_30_57 La rutina de los objetos de tipo 0x30, 0x57 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x965E Z: ya creado; NZ: crearlo
+L 0x974B objeto_32 La rutina de los objetos de tipo 0x32 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x974B Z: ya creado; NZ: crearlo
+L 0x979C objeto_34_59 La rutina de los objetos de tipo 0x34, 0x59 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x979C Z: ya creado; NZ: crearlo
+L 0x9876 objeto_31 La rutina de los objetos de tipo 0x31 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9876 Z: ya creado; NZ: crearlo
+L 0x98B7 objeto_35_58 La rutina de los objetos de tipo 0x35, 0x58 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x98B7 Z: ya creado; NZ: crearlo
+L 0x9904 objeto_36_5F La rutina de los objetos de tipo 0x36, 0x5F (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9904 Z: ya creado; NZ: crearlo
+L 0x995D objeto_37_5B La rutina de los objetos de tipo 0x37, 0x5B (b0:5E18): con NZ los crea, con Z se mueven
+C 0x995D Z: ya creado; NZ: crearlo
+L 0x9A46 objeto_5A La rutina de los objetos de tipo 0x5A (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9A46 Z: ya creado; NZ: crearlo
+L 0x9A8E objeto_38_5C La rutina de los objetos de tipo 0x38, 0x5C (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9A8E Z: ya creado; NZ: crearlo
+L 0x9AF4 objeto_39_5D La rutina de los objetos de tipo 0x39, 0x5D (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9AF4 Z: ya creado; NZ: crearlo
+L 0x9B4D objeto_3B_5E La rutina de los objetos de tipo 0x3B, 0x5E (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9B4D Z: ya creado; NZ: crearlo
+L 0x9BD9 objeto_3C La rutina de los objetos de tipo 0x3C (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9BD9 Z: ya creado; NZ: crearlo
+L 0x9C4E objeto_3D_60 La rutina de los objetos de tipo 0x3D, 0x60 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9C4E Z: ya creado; NZ: crearlo
+L 0x9D69 objeto_3E La rutina de los objetos de tipo 0x3E (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9D69 Z: ya creado; NZ: crearlo
+L 0x9DB3 objeto_40 La rutina de los objetos de tipo 0x40 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9DB3 Z: ya creado; NZ: crearlo
+L 0x9DD8 objeto_08 La rutina de los objetos de tipo 0x08 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9DD8 Z: ya creado; NZ: crearlo
+L 0x9ECA objeto_0A La rutina de los objetos de tipo 0x0A (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9ECA Z: ya creado; NZ: crearlo
+L 0x9FEE objeto_12 La rutina de los objetos de tipo 0x12 (b0:5E18): con NZ los crea, con Z se mueven
+C 0x9FEE Z: ya creado; NZ: crearlo
+L 0xA02B objeto_16 La rutina de los objetos de tipo 0x16 (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA02B Z: ya creado; NZ: crearlo
+L 0xA0EC objeto_15_18 La rutina de los objetos de tipo 0x15, 0x18 (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA0EC Z: ya creado; NZ: crearlo
+L 0xA1CC objeto_1A La rutina de los objetos de tipo 0x1A (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA1CC Z: ya creado; NZ: crearlo
+L 0xA263 objeto_1B La rutina de los objetos de tipo 0x1B (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA263 Z: ya creado; NZ: crearlo
+L 0xA27A objeto_14 La rutina de los objetos de tipo 0x14 (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA27A Z: ya creado; NZ: crearlo
+L 0xA333 objeto_1C La rutina de los objetos de tipo 0x1C (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA333 Z: ya creado; NZ: crearlo
+L 0xA353 objeto_0F La rutina de los objetos de tipo 0x0F (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA353 Z: ya creado; NZ: crearlo
+L 0xA6A9 objeto_10 La rutina de los objetos de tipo 0x10 (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA6A9 Z: ya creado; NZ: crearlo
+L 0xA701 objeto_11 La rutina de los objetos de tipo 0x11 (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA701 Z: ya creado; NZ: crearlo
+L 0xA7EB objeto_13 La rutina de los objetos de tipo 0x13 (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA7EB Z: ya creado; NZ: crearlo
+L 0xA922 objeto_3A La rutina de los objetos de tipo 0x3A (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA922 Z: ya creado; NZ: crearlo
+L 0xA9F4 objeto_6C La rutina de los objetos de tipo 0x6C (b0:5E18): con NZ los crea, con Z se mueven
+C 0xA9F4 Z: ya creado; NZ: crearlo

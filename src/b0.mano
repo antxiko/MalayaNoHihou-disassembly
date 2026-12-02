@@ -553,3 +553,413 @@ C 0x6318 espera el disparo o la otra tecla
 L 0x6328 se_le_habla CF si se ha pulsado hablar (0xCCAB) cerca del objeto y de frente
 C 0x632D tocandolo (b1:8460)?
 C 0x6338 0xCCA4 entre X - 0x18 y X + 0x10
+L 0x6373 objeto_puerta_grande Puerta grande (tipo 5): ancho 16; si su bandera (+10) esta a 0, se pinta abierta (b0:6419)
+D 0x6389 0x638C colores_puerta Los 3 bytes de colores de la puerta (a 0xD258)
+L 0x638C puerta_grande Puerta grande: si el protagonista entra, cruza; si esta cerrada y llega la senal (0xCD21), la abre con su musica
+C 0x6393 cerrada?
+C 0x639B abierta por fuera (0xCD21)?
+C 0x63A4 bandera de la puerta a 0
+C 0x63B5 se abre
+C 0x63B9 abierta: cruza al destino
+C 0x63C5 la pila del bucle (0xCC82) y a la pantalla nueva
+L 0x63CC abre_puerta_grande El efecto 0x0E y 22 pasos de 3 cuadros abriendo las dos hojas
+L 0x63E5 paso_puerta_grande Un paso: corre las dos hojas (HMMM y HMMM espejo) y borra el hueco
+L 0x6419 pinta_puerta_abierta Pinta las hojas a los lados y borra el centro
+L 0x6453 objeto_puerta Puertas (tipos 2-4 y 0x17): ancho 0x20 en el tipo 3, 0x10 en los demas
+D 0x6476 0x647D desc_puerta Descriptor y colores de las puertas
+L 0x647D puerta Puerta: entra por ella si el protagonista se mete; la de llave (tipo 2) pide una
+C 0x648F cerrada: pinta el candado
+C 0x64A7 cerrada: la llave
+C 0x64AD el tipo 0x17 vuelve a donde se entro; los demas guardan la vuelta
+L 0x64C0 cruza_puerta A la entrada del mapa de destino, con el efecto 0x0B, y vuelve al bucle
+L 0x64EC destino_de_puerta HL = la entrada del mapa (b1:AC3F con +15) y DE = la posicion (+12/+13 * 16); el tipo 0x17 la vuelta guardada
+L 0x6512 suelta_arriba Mientras se mantenga arriba, no se vuelve a entrar (0xCD1E)
+L 0x6520 pinta_candado Los sprites del candado: 3 filas de dos sprites
+L 0x6546 usa_llave Sin llaves (0xCD75): mensaje 0x3A; si hay, pregunta (0x3B) y abre: bandera a 0, una llave menos y el efecto 7
+L 0x6572 busca_destino En b1:AC3F, la entrada C (cada una acaba en 0); 0xFF: no esta (CF, la de ahora)
+L 0x658F entra_por_la_puerta CF si el protagonista esta delante, en su Y, quieto y pulsando arriba (o en el borde de la pantalla)
+C 0x65B7 sin moverse a los lados
+C 0x65BE arriba (0xCCA6 bit 3)
+C 0x65CF puerta en X 0: el protagonista en el borde izquierdo
+C 0x65D8 puerta en X >= 0xF0: en el borde derecho
+L 0x65E1 barra_de_vida La barra de vida del jefe (+14) si ha cambiado (+15): borra lo que ha perdido
+C 0x6606 sin vida: borra la barra entera
+L 0x661C pinta_barra_de_vida Los rotulos (mensajes 0x57, 0x58), el marco y un trozo por punto de vida
+L 0x664F x_de_barra D = 0x32 + A * 6 (el trozo A de la barra), E = 0x80
+L 0x6659 rotulo_jefe Los mensajes 0x57 y 0x58 en (0x14, 0x1A) y (0x14, 0x1B)
+L 0x666A patrones_espejo_alta Copia patrones del banco 4 (HL) volteados a la VRAM alta 0x7A00: B x C bloques de 32 x 32
+L 0x66A6 voltea_y_copia Voltea 32 bytes y los copia a la VRAM alta
+L 0x66B6 bandera A = el bit A de las 64 banderas de 0xCFA6 (Z = a cero)
+L 0x66D4 quita_bandera Pone a 0 el bit A de 0xCFA6
+D 0x66F2 0x66FA bits La mascara de cada bit: 0x80 ... 0x01
+B 0x66FA ===== Choques con las casillas: el byte de cada casilla en 0xCE90 (bits por tipo de casilla) =====
+L 0x66FA choca_delante_3 Choque (0x42) en la columna de delante (b0:67FC) del objeto, en toda su altura
+L 0x66FF choca_borde Choque (0x42) en el borde de delante (b0:6841), en toda su altura
+L 0x6704 choca_delante Choque (0x42) en la columna de delante (b0:680B), en toda su altura
+C 0x6707 desde 4 por debajo de su Y
+C 0x6710 baja una fila (16 bytes) cada vez
+L 0x6720 pisa_suelo_3 Suelo (0x6A) bajo el pie, en la columna de b0:67FC
+L 0x6725 choque_en_l Choque (0x6A) en la Y de L y la columna de delante
+L 0x672A pisa_suelo Suelo (0x6A) bajo el pie (Y + alto), en la columna de delante
+L 0x673E puede_avanzar NC si delante no hay pared y hay suelo debajo
+D 0x6747 0x674B restos_6747 4 bytes sin uso
+L 0x674B suelo_mas_abajo Suelo 16 por debajo del pie (dentro de la zona de juego, Y < 0x90)
+L 0x675B techo Choque (0x42) 14 por encima, en la columna de delante
+L 0x676F en_casilla_2 CF si la casilla de su (Y, X) tiene el bit 1
+L 0x677F choca_abajo_14 Choque (0x6A) en la fila Y + 14, todo su ancho
+L 0x6787 choca_pie_menos_8 Choque (0x6A) en la fila del pie - 8, todo su ancho
+L 0x6792 choca_pie Choque (0x6A) en la fila del pie, todo su ancho
+C 0x67A5 una columna mas cada vez
+L 0x67AF choca_medio Choque (0x6A) a media altura (Y + 8) delante
+L 0x67C2 pisa_suelo_2 Suelo (0x6A) bajo el pie, 2 por dentro del borde de delante
+L 0x67D6 choca_centro Choque (0x42) en el centro (Y + 6, X + 8)
+L 0x67EC choca_esquina Choque (0x42) en la esquina de delante (en los dos sentidos)
+L 0x67FC columna_delante_3 H = la X de delante, 3 por dentro (ix+33 bit 3: el borde izquierdo)
+L 0x680B columna_delante H = la X de delante, 4 por dentro, segun el sentido (+8)
+L 0x681D fila_delante L = la Y de delante, 4 por dentro, segun el sentido en Y (+9)
+L 0x682F columna_delante_2 H = la X de delante, 2 por dentro
+L 0x6841 borde_delante H = el borde de delante (X o X + ancho)
+L 0x684F filas_de_alto B = filas de 16 que ocupa el alto (+1D), una mas si no esta alineado
+L 0x6862 columnas_de_ancho B = columnas de 16 que ocupa el ancho (+1C), una mas si no esta alineado
+B 0x6875 ===== Choques del protagonista: (0xCCA3 Y, 0xCCA4 X) la posicion que quiere tomar =====
+L 0x6875 protagonista_choca_lado CF si en la columna de delante (3 o 12 segun mire) hay una casilla con el bit 6
+L 0x689D protagonista_toca_bit6 CF si en la fila Y + 4 alguna casilla tiene el bit 6
+L 0x68B9 protagonista_en_el_suelo CF si bajo los pies (Y + 0x20) hay suelo (0x48), o una plataforma (bit 5) que no sea la de su propia fila
+C 0x68D1 bit 5: plataforma
+C 0x68D7 0x48: suelo firme
+L 0x68F9 bajo_los_pies_bit4 CF si bajo los pies hay una casilla con el bit 4
+L 0x6906 en_casilla_bit4 CF si en Y + 4 hay una casilla con el bit 4
+L 0x6918 columna_bit4 CF si en toda su columna hay una casilla con el bit 4
+L 0x6933 bajo_los_pies_60 CF si bajo los pies hay una casilla con los bits 5 o 6
+L 0x694A choca_al_lado CF si se sale (b0:6968) o hay pared (0x42) en su columna
+L 0x6968 casilla_de_al_lado H a la columna de al lado (A = 1 derecha); CF si se sale
+L 0x6982 bajo_delante_18 Bits 3-4 (0x18) bajo los pies, delante
+L 0x699D delante_18 CF si delante (arriba o debajo) hay una casilla con los bits 3-4
+L 0x69BD pies_84 CF si en Y + 0x18 hay una casilla con 0x84
+L 0x69D8 suelo_actual Suelo (0x6A) bajo los pies en la posicion de ahora (0xCCA1)
+L 0x69E9 columnas_protagonista B = 1 o 2 columnas que ocupa (X + 3)
+L 0x69F7 filas_protagonista B = 2 o 3 filas que ocupa (Y + 4)
+L 0x6A05 casilla_de HL = el byte de choque (0xCE90) de la casilla de (L = Y, H = X); bajo la zona de juego, la fila 0
+L 0x6A1E toca_caja CF si la caja del objeto (centro +/- +23/+24) toca la del protagonista
+L 0x6A3C toca_caja_hl CF si la caja H-D (X) / L-E (Y) toca la del protagonista (0xCD34-0xCD37)
+L 0x6A50 casilla_bit6_objeto CF si la casilla del centro de (+4, +5) tiene el bit 6
+L 0x6A67 casilla_bit6 CF si la casilla del centro de (L, H) tiene el bit 6
+L 0x6A78 caja_protagonista La caja de choque del protagonista en 0xCD34-0xCD37: X + 6 a X + 10 y un alto segun su postura
+L 0x6A99 alto_de_postura L = arriba, E = abajo de la caja segun la postura (0xCCB8): agachado (1, 0x0B, 0x0C) 0x0E-0x20, la 2 6-0x18, las demas 6-0x20
+L 0x6AB5 baja_al_suelo Pone la Y del protagonista en la primera fila con suelo (de 16 en 16); sin suelo, 0x50
+L 0x6AD5 pinchos Cuenta de la invulnerabilidad (0xCD14); si pisa 0x84: con el bit 7 muere, si no un golpe (una vez cada 60 cuadros)
+C 0x6AE5 golpe: marca 0xCD15 y 0xCCBB
+C 0x6AFA bit 7: muere (0xCCBB = 0xFE)
+L 0x6B0C muere El protagonista muere: estado 0xFF, postura 0x0D, la caida de b0:6B32 y la cancion 0x0A
+D 0x6B32 0x6B5B caida_muerte Los pasos en Y de la caida al morir (0x80 repite el ultimo)
+L 0x6B5B muriendo Cae con los pasos de 0xCCF3; al tocar suelo o salir, 150 cuadros quieto y b0:436C (una vida menos)
+C 0x6B61 ya en el suelo: cuenta y se acaba
+C 0x6B82 bajando: hay suelo?
+C 0x6B93 por debajo de la pantalla: sin dibujo
+C 0x6B9A en el suelo: tumbado (postura 7)
+L 0x6BB8 mueve_protagonista Cada cuadro: lee los mandos, segun el estado (0xCCB0: 0 suelo, 1 salto, 2 caida, 0xFF muerte) se mueve y se dibuja
+C 0x6BBE los mandos (0xCCA6)
+C 0x6BC4 todo vuelve a b0:6BE7
+L 0x6BE7 protagonista_hecho Toma la posicion nueva (0xCCA3 -> 0xCCA1), la postura del arma y lo dibuja
+L 0x6C06 agacharse Con abajo (0xCCA6 bit 2) desde las posturas 0, 3 y 4 se agacha (1, 0x0B, 0x0C)
+L 0x6C30 sube_o_baja Arriba o abajo sin lados: si hay escalera (bits 3-4) se mete en ella
+C 0x6C5D parpadea: un cuadro de cada dos no se ve
+C 0x6C86 YMMM: 128 bytes, los 4 patrones
+C 0x6C8C sus atributos desde 0xCD88
+C 0x6C96 tumbado (7): los dos sprites en horizontal
+L 0x6CCA dibuja_arma El arma (0xCCF8) en la mano segun la postura (tabla de b0:6D1A / 6D44)
+L 0x6CEE mas_desplazamiento D += +1, E += +2 de IX
+L 0x6CF9 arma_de_postura HL = la entrada (3 bytes: patron, dX, dY) de la postura en la tabla de su lado
+L 0x6D12 dos_sprites Dos atributos seguidos (b1:87B0)
+D 0x6D1A 0x6D6E arma_por_postura El arma de cada postura (patron, dX, dY): mirando a la izquierda (6D1A) y a la derecha (6D44)
+F 0x6D1A 3
+L 0x6D6E en_el_suelo Estado 0: andar, saltar, agacharse, escaleras
+C 0x6D72 empujado?
+C 0x6D79 empieza un salto?
+C 0x6D87 a los lados
+C 0x6D96 sin suelo: cae
+L 0x6DA6 postura_andando Andando: cada 10 cuadros el paso siguiente (posturas 8-...); quieto, la 0
+L 0x6DC9 paso_siguiente 0xCCB9 + 1
+L 0x6DCF paso_lateral D = el siguiente desplazamiento de la tabla de 0xCCB6 (0xFF vuelve a empezar)
+L 0x6DDE tabla_de_pasos La tabla de pasos: en el aire (6DF3), tocado (6DFA) o normal (6DF6)
+D 0x6DF3 0x6DFE pasos Las tablas de desplazamientos a los lados (acaban en 0xFF)
+L 0x6DFE paso_a_los_lados Mueve la X que quiere (0xCCA3/4) D puntos hacia donde mira; en el borde marca el cambio de pantalla (0xCCEE); con pared, no se mueve
+C 0x6E08 2: izquierda
+C 0x6E17 1: derecha
+C 0x6E2A pared?
+L 0x6E36 impulso_al_andar 0xCCAF: 0x0D si sigue en el mismo sentido, 0 si cambia
+L 0x6E50 impulso_en_el_aire En el aire: mismo sentido sube el impulso (hasta 0x0D); el contrario lo frena de 2 en 2 y al acabar se da la vuelta
+L 0x6E85 empujado Lanzado hacia arriba (tocado): salto corto
+L 0x6E8B empieza_salto Estado 1 (salto); altura 0x0C si viene de un muelle (0xCCB5), 9 con las botas (0xCD78), 5 sin ellas
+L 0x6EAA empieza_caida Estado 1 sin impulso: cae por la tabla de b0:6EC6
+D 0x6EBF 0x6EE0 tablas_salto Los pasos en Y del salto (subida 6EC1, caida 6EC6) y el impulso a los lados (6ED1)
+L 0x6EE0 en_el_aire Estado 1: se agarra a una escalera, o sigue el salto
+L 0x6EE6 salto Un cuadro de salto: postura 2, impulso a los lados y los pasos en Y
+C 0x6EFA subiendo
+C 0x6F07 por arriba de la pantalla: si 0xCD66 no deja, se queda en 0
+C 0x6F12 techo: empieza a caer
+C 0x6F28 bajando: el paso de la tabla (0xFF repite)
+C 0x6F3A por abajo de la zona de juego
+C 0x6F47 0xCD0E: caer por abajo le hace dano (0xE2)
+C 0x6F56 si no, cambia de pantalla
+C 0x6F5E aterriza?
+C 0x6F72 el efecto 0x0A
+C 0x6F86 b1:832C al aterrizar
+L 0x6F8A impulso_lateral D = el desplazamiento a los lados segun el impulso (tabla de b0:6ED1); con el maximo, el de andar
+L 0x6F9E paso_de_salto D = el siguiente paso de subida; CF al acabar. Mantener el salto (0xCCAA) o el muelle alargan la subida
+L 0x6FD3 agarra_escalera CF si esta en una columna justa (X & 0x0E = 0), pulsa arriba o abajo y hay escalera (bit 4)
+L 0x6FEF sube_escalera Estado 2 (escalera)
+L 0x7001 en_la_escalera Estado 2: sube, baja o se suelta a un lado saltando
+C 0x7008 a un lado: puede salir?
+C 0x701E sigue habiendo escalera?
+C 0x7023 la postura 5 alternando el lado cada 8 pasos
+C 0x7037 se acaba la escalera: al suelo
+L 0x7045 suelta_escalera Sale de la escalera saltando hacia el lado pulsado
+L 0x7055 sale_de_escalera CF si no puede: pulsa arriba/abajo, o al lado hay pared
+L 0x7065 sube_o_baja_y Mueve la Y D puntos arriba (bit 3) o abajo (bit 2); en el borde marca el cambio de pantalla
+L 0x7092 choca_en_escalera Si choca arriba (b0:689D) o abajo (b0:6933) no se mueve; si no, un paso
+B 0x70B4 ===== Las bombas: el objeto de 0xD1E8 =====
+L 0x70B4 lanza_bomba Con arriba solo y el boton de hablar (0xCCAB), si hay bombas (0xCD76) y no esta en la escalera: lanza una
+C 0x70D8 activa y con su recorrido (b0:718C)
+C 0x70E9 desde 12 por debajo de su Y
+C 0x70EC hacia donde mira
+C 0x7100 una bomba menos
+C 0x7107 sus colores
+C 0x7113 el efecto 9
+L 0x7119 mueve_bomba Un cuadro de la bomba: el recorrido en Y, el sentido en X; al chocar (bit 6) o salir, explota
+C 0x714D el primer cuadro no choca
+C 0x7155 su caja (0xD1E9 / 0xD1F6)
+C 0x716F sus dos sprites (patrones 0x78 y 0x7C)
+L 0x7184 explota_bomba Se acaba la bomba (b0:735B)
+D 0x718C 0x71AB recorrido_bomba Los pasos en Y de la bomba (sube y cae; 0x80 repite)
+L 0x71AB sube_arma El arma un nivel mas (0xCD25, hasta 9)
+L 0x71B5 baja_arma El arma un nivel menos
+L 0x71C3 dibujo_del_arma Los patrones del arma (0xD64B hasta el nivel 4, 0xD6CB desde el 5) a la VRAM 0x7A80
+B 0x71E6 ===== Los disparos de magia: hasta 6 en 0xD1F8 (16 bytes cada uno) =====
+L 0x71E6 coge_magia Coge la magia C: si es otra, empieza en el nivel 0; sube un nivel (hasta 4) y rehace los disparos
+L 0x71ED nivel_de_magia La magia de 0xCD23 y su nivel (0xCD24, 0-4)
+L 0x7206 magia_inicial Sin magia, arma a 0, 0xCD28 = 0, 0xCD29 = 2 y dibujos pequenos
+L 0x722B prepara_disparos Los recorridos de la magia y nivel, cuantos salen a la vez (0xCD26) y cuantos caben (0xCD27, hasta 6)
+L 0x7244 disparos_totales A = disparos por tanda * (0xCD29 + 1)
+L 0x7253 recorridos_magia HL = los 4 recorridos de la magia y nivel en b0:72A0 (4 x 4 por magia); sin magia, b0:729C
+L 0x7270 copia_recorridos Los 4 recorridos (numeros de la tabla de b0:72D0) a 0xCD2B; C = cuantos hay
+D 0x729C 0x7351 magias Sin magia (729C), los recorridos por magia y nivel (72A0) y la tabla de recorridos (72D0)
+L 0x7351 colores_disparos Los colores de los sprites de los disparos (0x7460) y de la bomba (0x75D0) a 0x0E
+L 0x735B colores_bomba Los de la bomba
+L 0x7367 dispara_magia Con arma, magia (0xCD74) y el golpe en su punto (0xCCF9 = 2): una tanda de disparos si caben
+C 0x738B cuantos libres
+C 0x739F uno por recorrido
+C 0x73A7 activo, en marcha, y alterna el sprite (bit 1)
+C 0x73BE el patron: 0x50, o 0x58 hacia la izquierda
+C 0x73C9 su fase al azar
+C 0x73E5 una magia menos
+L 0x73F2 magia_3_3 Con la magia 3 en el nivel 3 el disparo lleva el bit 2
+L 0x7403 salida_del_disparo HL = de donde sale (la mano: 0xCCFC + 7) y C = el sentido
+L 0x741C disparos_libres C = cuantos de los 0xCD27 estan libres
+L 0x742B disparo_libre IX = el primero libre
+L 0x743A tabla_disparos HL = 0xD1F8, DE = 16, B = cuantos caben (Z si ninguno)
+L 0x7446 mueve_disparos Cada cuadro, los disparos activos (alternando su sprite)
+L 0x7467 mueve_disparo Un paso del recorrido en Y y 5 * sentido en X; se apaga al salir o al chocar (bit 6)
+L 0x749A caja_disparo La caja del disparo (+1/+2 a +0E/+0F) segun el tamano
+L 0x74BA tamano_disparo Los bordes de la caja: pequeno (nivel 1) o grande
+L 0x74E1 paso_de_disparo El siguiente byte del recorrido (+0C/+0D; 0x80 repite, 0x81 salta)
+L 0x7500 sprite_disparo Su atributo: Y - 1, X, patron (+9, +4 cada 4 cuadros)
+L 0x7525 pinta_barra_fuego La barra FIRE del marcador: 5 trozos segun el arma (0xCD25: hasta 4 uno, desde 5 el otro)
+L 0x7554 sprites_de_disparos Apaga la bomba y los 6 disparos y les da sus atributos (0xCD98 en adelante, de 4 en 4)
+L 0x7571 tres_disparos Tres disparos con el estado A y sus atributos
+L 0x7588 tocado_por_disparos CF si la caja del objeto toca algun disparo o la bomba; en 0xCD13 la fuerza del golpe
+C 0x75AD activo (bit 6)?
+C 0x75B3 se tocan en X
+C 0x75C0 y en Y
+L 0x75DF golpe_de_disparo Lo que hace el disparo segun lo que el objeto deja (C) y lo que es el disparo (+3)
+C 0x75DF bit 0: magia, quita 0xCD2A (y el disparo se acaba salvo el de la magia 3-3)
+C 0x7602 bit 1: la bomba, empuja una vez (+1A bit 7) con su fuerza (+6) en +33
+C 0x7626 bit 2: un punto
+L 0x7636 objeto_a_recoger HL = la rutina y C = el dato de lo que se recoge (+11, 0x13-0x24; si no, el 0x13)
+D 0x765F 0x7695 lo_que_se_recoge Por cada cosa (0x13-0x24): un byte y la rutina (3 bytes)
+F 0x765F 3
+L 0x7695 recoge Hace lo de la cosa recogida (b0:7636 y salta)
+L 0x7699 recoge_oro Oro: lo de +11 (bits 0-6)
+L 0x76A5 recoge_arma El arma un nivel mas
+L 0x76A9 recoge_bombas 10 bombas mas (hasta 99)
+L 0x76BB recoge_llave Una llave mas (hasta 15)
+L 0x76C7 recoge_frasco Un frasco mas (0xCD77, hasta 7)
+L 0x76D3 recoge_vida_maxima La vida maxima + 1 (hasta 15) y 3 de vida
+L 0x76DE vida_entera La vida (0xCCD3) al maximo (0xCCD2) y la barra
+L 0x76E1 pon_vida Vida = A y la barra (b1:80BC)
+L 0x76E8 sube_hasta (HL) + 1 sin pasar de C
+L 0x76EE recoge_mala El efecto 6 y un golpe (0xCCBB) al protagonista
+L 0x7700 recoge_vida Una vida mas (0xCCBC, hasta 15)
+L 0x770C recoge_magia_10 10 de magia (0xCD74, hasta 99)
+L 0x770E suma_magia Magia + C (hasta 99)
+L 0x771F recoge_843F b1:843F
+L 0x7727 recoge_magia_1 La magia 1
+L 0x772B recoge_magia_2 La magia 2
+L 0x772F recoge_magia_3 La magia 3
+L 0x7731 recoge_magia_c La magia C
+L 0x7739 cura_3 3 de vida sin pasar del maximo
+L 0x774A recoge_botas Las botas (0xCD78): saltan mas
+L 0x7753 recoge_nada Nada
+L 0x7754 recoge_senal Abre la puerta grande (0xCD21 = 1)
+L 0x775D recoge_tres_magias 3 de magia
+L 0x7763 pinta_cosas Las 4 cosas del marcador (casillas 0x17, 5, 6, 7) y sus cuentas
+L 0x778E casilla_y_avanza La casilla A en DE y 0x16 a la derecha
+L 0x7798 pinta_cuentas Las 4 cuentas del marcador
+L 0x77A5 pinta_magia La magia (0xCD74) en (0x8A, 0xAF)
+L 0x77AC pinta_llaves Las llaves (0xCD75) en (0xA0, 0xAF)
+L 0x77B3 pinta_bombas Las bombas (0xCD76) en (0xB6, 0xAF)
+L 0x77BA pinta_frascos Los frascos (0xCD77) en (0xCC, 0xAF)
+L 0x77BF pinta_cuenta El numero A en (D, 0xAF)
+L 0x77C5 carga_dibujo_compartido Carga los patrones del dibujo C en uno de los 4 huecos (0xD1D0) si no esta; CF sin sitio
+L 0x77C9 copia_64 64 bytes de HL a la VRAM DE
+L 0x77D5 hueco_de_dibujo Busca el dibujo C en los huecos o uno libre
+L 0x77D9 ocupa_hueco Apunta C en el hueco y cuenta un uso; DE = su sitio en la VRAM (0x7B00 + n * 64), HL = sus patrones (0xD74B)
+L 0x7808 dibujo_compartido El numero del dibujo segun C (0x2C-0x42, 0x5A-0x5E, 0x60...)
+L 0x7824 busca_hueco D = el hueco que ya tiene C, o el primero libre; CF si no hay
+L 0x784F suelta_hueco Un uso menos del hueco A; al llegar a 0 queda libre
+L 0x7861 huecos_iniciales Los 4 huecos libres y el 3 con el dibujo 0x32
+L 0x7878 patrones_protagonista_extra Los patrones del banco 4 (0x8200, o 0x8480 con 0xCCFF) y sus volteados a la VRAM 0x7880
+L 0x78A6 voltea_6 6 patrones volteados de HL a HL + 0xC0
+L 0x78C1 copia_3_patrones 3 patrones, dejando un hueco de 32 bytes entre cada uno
+L 0x78D4 patrones_arma Los patrones del arma (b4:8500 y 8540) y sus volteados a 0xD64B
+L 0x6C57 dibuja_protagonista Copia sus 4 patrones de la linea 0x280 + postura (+0x20 mirando a la izquierda; VRAM 0x14000) a la linea 0xF0 (los patrones 0-3, 0x7800) y pone sus sprites
+L 0x78E8 patrones_y_volteados B patrones de HL a DE y luego los mismos volteados
+L 0x7907 ciclo_de_3 A & 3, con el 3 convertido en 1 (0, 1, 2, 1)
+L 0x790F azar Un numero al azar: R y la semilla de 0xCD39
+L 0x7924 lee_mandos Los mandos de este cuadro: salto (0xCCA9 / mantenido 0xCCAA), accion (0xCCAB / 0xCCAC) y direccion (0xCCA6); en la demostracion (0xCD44), la de 0xCD45
+L 0x7955 direccion Las direcciones de la palanca o los cursores en bits: 0 derecha, 1 izquierda, 2 abajo, 3 arriba
+D 0x7965 0x796E direcciones Los bits de cada posicion de GTSTCK (0-8)
+L 0x796E espera_salto Espera a que se pulse el salto
+L 0x7975 espera_accion Espera a que se pulse la accion
+L 0x797C boton_salto A = el salto recien pulsado (no vale mantenerlo); C = como esta
+L 0x7996 boton_accion A = la accion recien pulsada; C = como esta
+L 0x79B0 palanca GTSTCK de los cursores; si no, la palanca 1
+L 0x79C3 tecla_salto Boton 1 de la palanca, SHIFT o espacio
+L 0x79D4 tecla_accion Boton 2 de la palanca, Z o N
+L 0x79E3 alguna_tecla A distinto de 0 si se pulsa el salto o la accion
+L 0x79ED tecla_esc Fila 7 bit 2 (ESC)
+L 0x79F3 tecla_shift Fila 6 bit 0 (SHIFT)
+L 0x79F9 tecla_z Fila 5 bit 7 (Z)
+L 0x79FF tecla_graph Fila 6 bit 2 (GRAPH)
+L 0x7A05 tecla_select Fila 7 bit 6 (SELECT)
+L 0x7A17 lee_tecla La fila A del teclado (SNSMAT) con la mascara C: A = 0xFF y CF si esta pulsada
+B 0x7A25 ===== El final =====
+L 0x7A25 final El final: el dibujo de b7:9000, el texto de b7:A600 (en 0xDB4B) con la cancion 9 y las escenas, y se queda ahi
+C 0x7A38 el texto del final a 0xDB4B
+C 0x7A49 la paleta de la zona 0x14
+C 0x7A73 algo en la interrupcion (b0:7C72)
+C 0x7A90 cada 6 cuadros: el agua y el texto que sube, cambiando de pagina
+C 0x7ABC escena: dos lineas de texto
+C 0x7AFF 10 pasos de 5 cuadros
+C 0x7B22 8 pasos de 3 cuadros
+C 0x7B41 0xEF: se acaba
+C 0x7B50 el ultimo texto (b0:7C50)
+L 0x7B6B fin_del_juego Se queda aqui para siempre
+L 0x7B6D texto_final Escribe el siguiente texto del final (0xCD6E) en DE
+L 0x7B77 escena_final_paso Copia dos trozos de 0x18 x 8 segun el paso (0xCD72)
+L 0x7B86 trozo_final Un trozo: de la fila L + paso a la E, entre las dos paginas
+L 0x7BAB oscurece_final Rellena 26 franjas con el color del paso (0xCD73)
+L 0x7BCF texto_que_sube Cada 16 cuadros, el siguiente texto en (3, 0x19); 0xEF lo acaba
+L 0x7BFC sube_texto Sube el texto una linea (HMMM entre paginas)
+L 0x7C18 agua_final La franja de agua: una linea distinta cada cuadro (16)
+L 0x7C3C paginas H = la pagina que se ve, D = la otra
+L 0x7C44 borra_franja Rellena con 0 la franja de abajo (Y 0xC0, 0x20 lineas)
+D 0x7C50 0x7C72 texto_final_ultimo El ultimo texto del final
+L 0x7C72 parpadeo_color_9 Desde la interrupcion: cada 5 cuadros el color 9 toma los 3 componentes siguientes de la lista de 0xCD3D (0xFF vuelve a b0:7C93)
+D 0x7C93 0x7CC1 colores_9 La lista de colores del color 9 (R, B, V), acabada en 0xFF
+B 0x7CC1 ===== La contrasena: 13 letras en 0xCD53 =====
+L 0x7CC1 cifra_contrasena Pasa los 13 valores de 0xCD53 a letras: la letra n es la de la tabla de b0:7CDF en (valor + n) & 31
+L 0x7CFF descifra_contrasena Pasa las 13 letras de 0xCD53 a valores (al reves que b0:7CC1)
+L 0x7D15 valor_de_letra A = la posicion de la letra A en la tabla, menos C, & 31
+D 0x7CDF 0x7CFF letras_contrasena Las 32 letras que puede tener la contrasena
+L 0x7D26 contrasena_valida NC si las dos sumas de control cuadran: la de los 12 primeros con el 13 (0xCD5F) y la de los 11 del medio con el primero
+L 0x7D3F lee_contrasena Reparte los bits de la contrasena por las variables de la partida (lista de b0:7DCF)
+L 0x7D4F bits_a_variable Junta B bits (de C en cada uno de los bytes de HL) en un byte y lo guarda en DE
+L 0x7D61 hace_contrasena Monta la contrasena de la partida: los bits de cada variable de la lista de b0:7DCF, las dos sumas y la cifra
+L 0x7D88 suma_11 La suma de los 11 del medio (0xCD54...) & 31
+L 0x7D8F suma_12 La suma de los 12 primeros & 31
+L 0x7D9C variable_a_bits Reparte los B bits altos de (DE) por los bytes de HL (con la mascara C)
+L 0x7DB3 siguiente_variable La siguiente entrada de la lista (6 bytes: variable DE, sitio HL, bits B, mascara C); Z al acabar
+D 0x7DCF 0x7E25 variables_contrasena La lista de lo que guarda la contrasena: la variable, el primer valor, cuantos bits y el bit que usa
+F 0x7DCF 6
+L 0x7E25 pantalla_contrasena La pantalla de la contrasena: 3 intentos; la de b0:7E95 pone musicas (prueba de sonido)
+C 0x7E39 el mensaje 0x4B
+C 0x7E4D escribe las 13 letras
+C 0x7E55 es la de las musicas?
+C 0x7E5A vale?
+C 0x7E61 no vale: mensaje 0x4D
+C 0x7E72 un intento menos
+C 0x7E7F la de las musicas: la cancion de la 7a letra (1-10)
+D 0x7E95 0x7E9B contrasena_musicas Los 6 primeros valores de la contrasena que abre la prueba de musicas
+L 0x7E9B compara_contrasena Z si los B primeros valores de 0xCD53 son los de HL
+L 0x7EA7 escribe_contrasena Bucle de la pantalla: cursor que parpadea, mandos y las letras
+L 0x7EBF letra_contrasena Accion: la siguiente letra (efecto 0x14), CF tras la 13; salto: la de antes; los lados cambian la letra
+C 0x7EF9 mantener: la primera espera 20 cuadros, las demas 6
+C 0x7F1A derecha +1, izquierda -1 (de 0 a 31)
+L 0x7F36 cursor_a_0 Reinicia el parpadeo
+L 0x7F3A pinta_cursor El cursor bajo la letra 0xCD60: visible 8 cuadros de cada 16
+L 0x7F55 pinta_contrasena Las 13 letras desde la fila E: la letra (de la fila 0xD0) y su raya (de la 0xD8)
+L 0x7F89 x_de_letra D = 0x46 + A * 8 + (A & 0xFC): las letras de 4 en 4 con un hueco
+L 0x7F96 rotulo_contrasena Borra la franja y los mensajes 0x49 y 0x4A
+L 0x7FB0 menu_principal Los textos del menu: 0x4E y 0x4F (cuatro veces)
+L 0x7FCF mensaje_14 El mensaje L en DE con el color 14
+L 0x7FD5 marco_final El marco del final: los mensajes 0x53, 0x54/0x55 cuatro veces y 0x56
+L 0x7FF2 mensaje_fila El mensaje L en (2, E) y E + 1
+D 0x7FFB 0x8000 relleno_b0 Relleno del final del banco 0
+B 0x4004 ===== Cabecera y arranque =====
+L 0x4004 salida_sin_uso Restos de otra version: vuelve a la BIOS (H.KEYI, sonido, teclado) y salta a 0xC003; solo llega el `jp c` de b0:421B, que nunca salta
+L 0x4026 inicio INIT de la cabecera: pila, cartucho en 0x8000, SCREEN 5, sprites de 16, interrupcion y al titulo
+C 0x4030 0xF3DB: sin clic de las teclas
+C 0x4038 colores de la BIOS
+C 0x4040 SCREEN 5
+C 0x4045 R#1 = 0x62: sprites de 16 x 16
+C 0x404C R#9 = 0: 192 lineas, 60 Hz
+C 0x4059 0xCD4E-0xCD50 a 0
+C 0x406C la interrupcion
+L 0x407B titulo Vuelve aqui al acabar una partida: pila, graficos y el titulo
+C 0x407E los graficos de la VRAM (b0:425F)
+L 0x4081 menu_titulo El titulo y su menu: START, CONTINUE o PASSWORD
+C 0x40A8 el rotulo
+C 0x40AB los textos 0x44 y 0x45: las opciones y el (C)
+C 0x40C9 3 opciones
+C 0x40D9 START
+C 0x40DB PASSWORD
+C 0x40DF CONTINUE: solo si hay vuelta guardada (0xCD18)
+L 0x40EF empieza_partida Partida nueva: b1:8167, b0:5840 y la zona 1
+L 0x40FC partida_con_contrasena La pantalla de la contrasena; si vale, la partida que guarda
+L 0x4119 prepara_partida El marcador, la paleta, las magias y el arma de la partida
+L 0x4140 vida_nueva Una vida nueva: pila, la entrada del mapa de la vuelta y la pantalla
+L 0x41BA bucle Un cuadro de juego: fundido, protagonista, objetos, disparos, marcador, pantallas
+C 0x41B6 la pila del bucle (0xCC82), para salir de las puertas
+C 0x41FA sin efecto en marcha: b0:6B0C?
+C 0x4201 el quinto sprite
+C 0x4204 los sprites a la VRAM
+C 0x420B 0xCD12: fundido
+C 0x4212 0xCCEE: cambio de pantalla
+C 0x4215 `ld a,1 / or a`: CF a 0, el `jp c` de detras no salta nunca
+C 0x421E b3:BEE3
+L 0x4224 compara_hl_de CF si HL < DE (sin tocar HL)
+L 0x422A por_8_de D y E * 8 (cuadros de 8 a puntos)
+L 0x4230 por_8_e E * 8
+L 0x4237 por_8_hl H y L * 8
+L 0x4244 borra_textos_marcador El mensaje 0x40 en cuatro sitios del marcador
+L 0x425F graficos_a_vram Los bancos 4 y 5 a la VRAM alta, los colores de los sprites (b5:9800), el blanco, los patrones del arma y los del protagonista
+C 0x4267 banco 5
+C 0x426E b5:9800 -> 0xDB4B: los colores de los sprites
+C 0x4290 banco 4
+C 0x4295 b4:8580/8B40/8C40 -> 0xD74B
+L 0x42D8 punto_de_vuelta La vuelta (0xCD1D) A (hasta 5): su entrada del mapa de b0:42F1 en 0xCD1B
+D 0x42F1 0x42FD vueltas Las 6 entradas del mapa donde se vuelve
+F 0x42F1 w6
+L 0x42FD fin_de_vida El marcador y la vuelta siguiente (0xCD38 + 1) tras perder la vida
+L 0x434E espera_con_rotulo Espera una tecla con el rotulo parpadeando (cada 8 cuadros)
+L 0x436C pierde_vida Una vida menos (0xCCBC); sin vidas, la pantalla del fin de la partida
+C 0x438F aun quedan: otra vida
+C 0x439B fin: la cancion 8 y los mensajes
+C 0x43C8 tres pasos de paleta
+C 0x43DA el mensaje 0x47; con tecla, se acaba
+L 0x440B pinta_vidas Las vidas del marcador, la vida (b1:8133) y el mensaje 0x3F
+L 0x4444 mensaje_3e_y_numero El mensaje 0x3E en DE y el numero de 0xCD38 al lado; D avanza 8
+L 0x4462 rellena B bytes de A desde HL
+L 0x4467 rellena_bc BC bytes de A desde HL
+D 0x44A1 0x44A7 opciones_titulo Las casillas de las 3 opciones del titulo
