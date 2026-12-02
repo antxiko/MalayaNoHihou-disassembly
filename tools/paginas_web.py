@@ -39,8 +39,11 @@ def imagenes():
         im = Image.open(os.path.join(g, n))
         im.resize((im.width * 2, im.height * 2), Image.NEAREST).save(os.path.join(IMG, n))
     shutil.copy(os.path.join(IMG, "rotulo.png"), os.path.join(IMG, "logotipo.png"))
-    mapa = Image.open(os.path.join(RAIZ, "work", "mapa.png"))
-    mapa.resize((mapa.width // 2, mapa.height // 2), Image.LANCZOS).save(os.path.join(IMG, "mapa.png"))
+    os.makedirs(os.path.join(IMG, "mapa"), exist_ok=True)
+    for n in os.listdir(os.path.join(RAIZ, "work", "mapa")):
+        shutil.copy(os.path.join(RAIZ, "work", "mapa", n), os.path.join(IMG, "mapa", n))
+    if os.path.exists(os.path.join(IMG, "mapa.png")):
+        os.remove(os.path.join(IMG, "mapa.png"))
     for n in os.listdir(os.path.join(RAIZ, "work", "gif")):
         if n.endswith(".gif"):
             shutil.copy(os.path.join(RAIZ, "work", "gif", n), os.path.join(IMG, n))
@@ -126,23 +129,143 @@ def pagina_musica():
     escribe("THE-MUSIC.md", "LA-MUSICA.md", "\n".join(en), "\n".join(es))
 
 
+# Lo que pasa en cada fase, desde los mensajes (textos/traduccion.json) y los objetos medidos (tools/mapa.py)
+FASES_TXT = {
+    1: ("Se empieza en el pueblo (mensaje 0x01: &laquo;ve a ver al jefe del pueblo&raquo;). En una de sus casas "
+        "est&aacute; el jefe (tipo 0x24, pantalla 13), que da la espada m&aacute;gica (mensaje 0x05). Por el "
+        "bosque (0x06: &laquo;lleno de criaturas malvadas&raquo;) se llega al pueblo de al lado, donde el viejo "
+        "habla del templo en la cima de la monta&ntilde;a m&aacute;s alta (0x0D). Al fondo, la cueva: dentro, en "
+        "la pantalla 128, est&aacute; el cristal (la cosa 0x23, b0:7754) que abre la puerta de roca (0x0C), la "
+        "puerta grande que acaba la fase.",
+        "You start in the village (message 0x01: &ldquo;go and see the village elder&rdquo;). In one of its houses "
+        "is the elder (type 0x24, screen 13), who gives the magic sword (message 0x05). Through the forest (0x06: "
+        "&ldquo;full of evil creatures&rdquo;) you reach the next village, where the old man speaks of the temple "
+        "on top of the highest mountain (0x0D). At the end, the cave: inside, on screen 128, lies the crystal "
+        "(item 0x23, b0:7754) that opens the rock door (0x0C), the great door that ends the stage."),
+    2: ("Dos pueblos m&aacute;s (en el del acantilado, 0x0F: &laquo;tiene que haber un pasadizo escondido, prueba "
+        "con una bomba&raquo;), bosques y montes, y el castillo, con los dragones verdes (0x38-0x3A) y el "
+        "drag&oacute;n morado (0x1C) dentro. Su puerta grande lleva a la fase 3.",
+        "Two more villages (in the cliff one, 0x0F: &ldquo;there must be a hidden passage, try a bomb&rdquo;), "
+        "forests and hills, and the castle, with the green dragons (0x38-0x3A) and the purple dragon (0x1C) "
+        "inside. Its great door leads to stage 3."),
+    3: ("El pueblo del lago (0x11: &laquo;debajo hay una cueva enorme&raquo;; 0x12: una hechicera mueve el lago). "
+        "La puerta con llave del pueblo baja al lago y a la cueva de debajo, la zona m&aacute;s grande del "
+        "juego, que lleva a la ciudad en ruinas bajo tierra (0x13, 0x17) y a la entrada del sello: &laquo;lo "
+        "guardan 3 estatuas de piedra&raquo; (0x08).",
+        "The lake village (0x11: &ldquo;beneath it there is a huge cave&rdquo;; 0x12: a witch moves the lake). "
+        "The village's locked door goes down to the lake and the cave beneath, the biggest area in the game, "
+        "which leads to the ruined town underground (0x13, 0x17) and to the sealed entrance: &ldquo;3 stone "
+        "statues guard it&rdquo; (0x08)."),
+    4: ("En el pueblo de la monta&ntilde;a: &laquo;para llegar al gran templo hay que romper el sello y conseguir "
+        "el cristal de la puerta&raquo; (0x14), y &laquo;el cristal lo tiene la vieja del pueblo de al lado&raquo; "
+        "(0x19). Y as&iacute; es: en una casa de ese pueblo (pantalla 453) est&aacute; la cosa 0x23. Las "
+        "estatuas del sello duermen en el subsuelo (0x1C). La cima de la monta&ntilde;a acaba en la puerta "
+        "grande.",
+        "In the mountain village: &ldquo;to reach the great temple you must break the seal and get the door's "
+        "crystal&rdquo; (0x14), and &ldquo;the old woman in the next village has the crystal&rdquo; (0x19). And "
+        "so it is: in a house of that village (screen 453) lies item 0x23. The seal's statues sleep underground "
+        "(0x1C). The mountain top ends at the great door."),
+    5: ("La entrada del gran templo (0x1B, 0x1D: &laquo;por fin se ha abierto&raquo;) y el templo: tres pisos "
+        "de piedra y la cueva de abajo, con el gigante del templo (0x13, 0x6C). La &uacute;ltima pantalla (603, "
+        "c&iacute;rculo rojo) lleva los tipos 0x66 y 0x67: el final (b1:89BC, 89F6).",
+        "The great temple's entrance (0x1B, 0x1D: &ldquo;it has finally opened&rdquo;) and the temple: three "
+        "stone floors and the cave below, with the temple giant (0x13, 0x6C). The last screen (603, red circle) "
+        "carries types 0x66 and 0x67: the ending (b1:89BC, 89F6)."),
+}
+
+
 def pagina_mapa():
-    m = mundo()
+    import mapa as M
+    pos, todos, puertas = M.grafo()
+    pasos = M.pasos_buenos(pos, todos)
+    zona = M.zonas(pos, pasos)
+    fase = M.fases(pos, pasos, puertas)
+    inter = M.interiores(pos, zona)
+    por_zona = {}
+    for k, z in zona.items():
+        if k in fase:
+            por_zona.setdefault(z, []).append(k)
+    llenas = sum(not p["vacia"] for p in pos)
     es = ["# El mapa", "",
-          "El mundo es una lista de %d entradas (b1:AC3F): cada una, un separador con el mapa, el n&uacute;mero de "
-          "pantalla y los objetos de esa pantalla. Ir a la derecha o a la izquierda es moverse una entrada; "
-          "arriba o abajo, diez (b0:5627). As&iacute; que puesto de diez en diez, el mundo se ve como lo recorre "
-          "el juego. Cada pantalla la monta aqu&iacute; la propia rutina del juego (b0:55C4) en nuestro "
-          "emulador: descomprime sus 16 x 9 casillas (b0:579F), pone la paleta de su zona y se fotograf&iacute;a "
-          "la VRAM. Las pantallas negras son las vac&iacute;as (0xFE) que separan zonas." % len(m), "",
-          img("mapa.png", "es", "el mundo"), ""]
+          "El mundo de Malaya no es una rejilla de pantallas: es una lista (b1:AC3F) que el juego recorre contando "
+          "cada byte 0xF0-0xFE (b0:5670). Salir por la derecha o la izquierda es una posici&oacute;n m&aacute;s o "
+          "menos; por arriba o por abajo, diez (b0:5627). As&iacute; ve %d posiciones, %d con pantalla y %d "
+          "vac&iacute;as que separan unas zonas de otras. Por un borde se pasa si el choque de sus casillas lo deja "
+          "(<code>tools/mapa.py</code>: paredes, suelo, escaleras, la altura del salto con y sin botas, los "
+          "fosos); lo dem&aacute;s se cruza por puertas, que llevan a una etiqueta de la lista (b0:6572)." %
+          (len(pos), llenas, len(pos) - llenas), "",
+          "Las <b>puertas grandes</b> (tipo 5) marcan el avance: al cruzar una, el juego escribe &laquo;STAGE n "
+          "CLEAR!&raquo;, da la contrase&ntilde;a y la vuelta siguiente es su destino (b0:63C9, b0:42FD). Son 5 "
+          "fases. Una fase es lo que se alcanza desde su vuelta sin cruzar otra puerta grande. Desde la salida se "
+          "llega a todas las pantallas menos la de la intro y 6 sin borde ni puerta de entrada "
+          "(<code>tests/test_mapa.py</code>).", "",
+          "**C&oacute;mo leer los esquemas:** cada caja es una zona (sus pantallas a su sitio, unidas por los "
+          "bordes); las flechas blancas son puertas (de dos puntas si hay otra de vuelta), las amarillas, puertas "
+          "con llave, y la roja, la puerta grande que lleva a la fase siguiente. Las miniaturas bajo una caja son "
+          "sus casas y tiendas (se sale por la puerta de vuelta, tipo 0x17). El c&iacute;rculo verde es donde se "
+          "empieza la fase y donde se vuelve al morir. Los nombres salen de lo que dicen los vecinos de cada zona "
+          "y, si no dicen nada, de lo que se ve.", ""]
     en = ["# The map", "",
-          "The world is a list of %d entries (b1:AC3F): each one a separator with the map, the screen number and "
-          "the objects of that screen. Going right or left moves one entry; up or down, ten (b0:5627). So laid "
-          "out ten per row, the world looks the way the game walks it. Each screen here is built by the game's own "
-          "routine (b0:55C4) in our emulator: it unpacks its 16 x 9 tiles (b0:579F), sets its zone palette and "
-          "the VRAM is photographed. Black screens are the empty ones (0xFE) between areas." % len(m), "",
-          img("mapa.png", "en", "the world"), ""]
+          "Malaya's world is not a grid of screens: it is a list (b1:AC3F) the game walks counting every 0xF0-0xFE "
+          "byte (b0:5670). Leaving right or left is one position more or less; up or down, ten (b0:5627). So it "
+          "sees %d positions, %d with a screen and %d empty ones keeping areas apart. An edge can be crossed if "
+          "its tiles' collision allows it (<code>tools/mapa.py</code>: walls, floor, ladders, the jump height with "
+          "and without boots, pits); everything else is crossed through doors, which lead to a label in the list "
+          "(b0:6572)." % (len(pos), llenas, len(pos) - llenas), "",
+          "The <b>great doors</b> (type 5) mark progress: crossing one, the game writes &ldquo;STAGE n "
+          "CLEAR!&rdquo;, gives the password and the next restart point is its destination (b0:63C9, b0:42FD). "
+          "There are 5 stages. A stage is what can be reached from its restart point without crossing another "
+          "great door. From the start every screen can be reached except the intro and 6 with no edge or door "
+          "leading in (<code>tests/test_mapa.py</code>).", "",
+          "**How to read the diagrams:** each box is an area (its screens in place, joined by their edges); white "
+          "arrows are doors (two-headed when there is one back), yellow ones locked doors, and the red one the "
+          "great door to the next stage. The thumbnails under a box are its houses and shops (left through the "
+          "way-back door, type 0x17). The green circle is where the stage starts and where you return after "
+          "dying. Names come from what each area's neighbours say and, when they say nothing, from what can be "
+          "seen.", ""]
+    for n in range(1, 6):
+        zs = [z for z in sorted(por_zona) if fase[por_zona[z][0]] == n and z not in inter]
+        pant = sum(1 for k in fase if fase[k] == n)
+        es += ["## Fase %d" % n, "", "%d pantallas. %s" % (pant, FASES_TXT[n][0]), "",
+               "[%s](%simagenes/mapa/fase_%d_es.png)" % (img("mapa/fase_%d_es.png" % n, "es", "fase %d" % n),
+                                                         "../", n), ""]
+        en += ["## Stage %d" % n, "", "%d screens. %s" % (pant, FASES_TXT[n][1]), "",
+               "[%s](imagenes/mapa/fase_%d_en.png)" % (img("mapa/fase_%d_en.png" % n, "en", "stage %d" % n), n),
+               ""]
+        for z in zs:
+            ks = por_zona[z]
+            for idi, out in ((0, es), (1, en)):
+                nom = M.nombre_de_zona(ks, idi)
+                sal = []
+                for pu in puertas:
+                    if pu["desde"] not in ks or pu["hacia"] is None:
+                        continue
+                    dz = zona[pu["hacia"]]
+                    if pu["tipo"] == 5:
+                        sal.append(("puerta grande (pantalla %d) &rarr; fase %d" if idi == 0 else
+                                    "great door (screen %d) &rarr; stage %d") % (pu["desde"], n + 1))
+                    elif dz in inter:
+                        continue
+                    elif dz != z:
+                        t = M.nombre_de_zona(por_zona[dz], idi)
+                        sal.append(("%s%s (pantalla %d)" if idi == 0 else "%s%s (screen %d)") %
+                                   (t, (" con llave" if idi == 0 else ", locked") if pu["tipo"] == 2 else "",
+                                    pu["desde"]))
+                    else:
+                        sal.append(("de la %d a la %d%s" if idi == 0 else "from %d to %d%s") %
+                                   (pu["desde"], pu["hacia"],
+                                    (" con llave" if idi == 0 else ", locked") if pu["tipo"] == 2 else ""))
+                casas = sorted({pu["hacia"] for pu in puertas if pu["desde"] in ks and pu["hacia"] is not None
+                                and zona[pu["hacia"]] in inter})
+                lin = ["### " + nom, "", ("%d pantallas (%d-%d)." if idi == 0 else "%d screens (%d-%d).") %
+                       (len(ks), min(ks), max(ks))]
+                if sal:
+                    lin.append(("Puertas: " if idi == 0 else "Doors: ") + "; ".join(sal) + ".")
+                if casas:
+                    lin.append(("Casas y tiendas: pantallas " if idi == 0 else "Houses and shops: screens ") +
+                               ", ".join(str(c) for c in casas) + ".")
+                out += [" ".join(lin[2:]) and lin[0], "", " ".join(lin[2:]), "",
+                        img("mapa/zona_%02d.png" % z, "es" if idi == 0 else "en", nom), ""]
     escribe("THE-MAP.md", "EL-MAPA.md", "\n".join(en), "\n".join(es))
 
 

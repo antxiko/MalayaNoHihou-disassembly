@@ -8,7 +8,7 @@ MSX2: a 128 KB MegaROM with a 16 KB ASCII mapper.
 - `src/malaya_b0.asm` ... `b7.asm`: the eight banks, commented, rebuilding the ROM byte for byte (`make verify`).
   Every byte explained: 24,727 bytes of code and 106,345 of data, 40.7 % of the instructions commented, no routine
   below 10 %.
-- The 508 screens of the world built by the game's own routines; the enemies and the hero played in GIF; the 10
+- The 484 screens of the world built by the game's own routines; the enemies and the hero played in GIF; the 10
   songs from its engine, identical to openMSX frame by frame; the 92 messages and the ending translated; every
   graphic in the ROM.
 - The secrets taken from the code: the DEBUG password, the music test and a hidden screen selector. And a

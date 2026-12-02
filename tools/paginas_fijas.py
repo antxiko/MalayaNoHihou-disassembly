@@ -156,15 +156,21 @@ def curiosidades(i, img):
             "## 1988, no 1989", "",
             "TOSEC fecha el cartucho en 1989, pero el propio juego dice &laquo;(C) 1988 PONY CANYON INC.&raquo; en "
             "el t&iacute;tulo y en los cr&eacute;ditos.", "",
-            "## 29 pantallas con objetos fuera de la tabla", "",
-            "29 de las 508 entradas del mundo llevan objetos de tipos mayores que 0x6E, fuera de la tabla de 111 "
-            "rutinas (b0:5E18): para esos tipos, el juego salta a lo que diga la palabra que hay detr&aacute;s de la "
-            "tabla. Probado en openMSX (Sony HB-F900, <code>tools/lanza_salta.ps1</code>: se salta a cada una como el "
-            "selector secreto y se cuentan las vueltas del bucle en 300 cuadros): 15 siguen jugando con normalidad; "
-            "12 se descarrilan, con el procesador ejecutando dentro de la BIOS o las variables de la RAM; y 2 "
-            "(b1:B495, BA3B) se quedan parados esperando el cuadro. Nuestro emulador no sigue esos saltos a la BIOS, "
-            "por eso los tipos 0x16 y 0x21, que solo salen en esas entradas, no tienen GIF en Personajes y enemigos. "
-            "En el mapa salen con su fondo.", "",
+            "## Huecos que son etiquetas", "",
+            "Moverse de pantalla es correr por la lista del mundo contando cada byte 0xF0-0xFE (b0:5670): as&iacute; el "
+            "juego ve 605 posiciones en una rejilla de 10 de ancho, 121 de ellas vac&iacute;as. Muchas son "
+            "<code>F0 00 nn</code>: la pantalla 0 del mapa 0 (vac&iacute;a, 0xFE) que hace de hueco en la rejilla y, a "
+            "la vez, de etiqueta <code>00 nn</code> para las puertas (b0:6572 busca el primer 0 seguido de nn). Las "
+            "cuatro puertas grandes llevan a las etiquetas 50, 100, 150 y 200, todas de este tipo. Leyendo uno de "
+            "esos huecos como si fuera una pantalla, nn parecer&iacute;a un objeto, y en 11 de ellos un tipo mayor que "
+            "0x6E, fuera de la tabla de 111 rutinas (b0:5E18). El juego no entra nunca: ning&uacute;n borde abierto "
+            "ni puerta lleva a una posici&oacute;n vac&iacute;a (<code>tests/test_mapa.py</code>). Forzando la "
+            "entrada en openMSX como el selector secreto (Sony HB-F900, <code>tools/lanza_salta.ps1</code>, 29 "
+            "direcciones de la primera lectura del mundo, 300 cuadros): 15 siguen jugando, 12 se descarrilan dentro "
+            "de la BIOS o de las variables de la RAM y 2 (b1:B495, BA3B) se quedan esperando el cuadro. Una primera "
+            "versi&oacute;n de esta web los tom&oacute; por 29 pantallas con objetos rotos: eran estos huecos. El "
+            "tipo 0x16 no sale en ninguna pantalla de verdad; el 0x21 s&iacute;, en la 305 (el vecino escondido "
+            "bajo la ciudad en ruinas).", "",
             "## El katakana que no est&aacute;", "",
             "La orden 0xF7 del texto cambia a katakana sumando 0x60 a la letra (b0:54CA), pero ah&iacute; la "
             "fuente no tiene katakana: tiene piezas de dibujo (el marco del marcador, iconos, cifras grandes y la "
@@ -202,14 +208,19 @@ def curiosidades(i, img):
         "## 1988, not 1989", "",
         "TOSEC dates the cartridge 1989, but the game itself says &ldquo;(C) 1988 PONY CANYON INC.&rdquo; on the "
         "title and in the credits.", "",
-        "## 29 screens with objects past the table", "",
-        "29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): for those "
-        "types the game jumps wherever the word after the table says. Tested in openMSX (Sony HB-F900, "
-        "<code>tools/lanza_salta.ps1</code>: jumping to each one like the secret selector and counting main-loop "
-        "passes over 300 frames): 15 keep playing normally; 12 derail, with the CPU running inside the BIOS or "
-        "through RAM variables; and 2 (b1:B495, BA3B) stall waiting for the frame. Our emulator does not follow "
-        "those jumps into the BIOS, which is why types 0x16 and 0x21, which only appear in those entries, have no "
-        "GIF on the Characters and enemies page. The map shows their background.", "",
+        "## Gaps that are labels", "",
+        "Changing screen means walking the world list counting every 0xF0-0xFE byte (b0:5670): so the game sees "
+        "605 positions on a 10-wide grid, 121 of them empty. Many are <code>F0 00 nn</code>: screen 0 of map 0 "
+        "(empty, 0xFE) acting as a gap in the grid and, at the same time, as the label <code>00 nn</code> for the "
+        "doors (b0:6572 looks for the first 0 followed by nn). The four great doors lead to labels 50, 100, 150 and "
+        "200, all of this kind. Reading one of those gaps as if it were a screen, nn would look like an object, and "
+        "in 11 of them a type above 0x6E, past the 111-routine table (b0:5E18). The game never goes in: no open "
+        "edge or door leads to an empty position (<code>tests/test_mapa.py</code>). Forcing the way in on openMSX "
+        "like the secret selector (Sony HB-F900, <code>tools/lanza_salta.ps1</code>, 29 addresses from the first "
+        "reading of the world, 300 frames): 15 keep playing, 12 derail inside the BIOS or the RAM variables and 2 "
+        "(b1:B495, BA3B) stall waiting for the frame. A first version of this site took them for 29 screens with "
+        "broken objects: they were these gaps. Type 0x16 appears on no real screen; 0x21 does, on 305 (the "
+        "neighbour hiding under the ruined town).", "",
         "## The missing katakana", "",
         "Text command 0xF7 switches to katakana by adding 0x60 to the letter (b0:54CA), but there the font has no "
         "katakana: it holds drawing pieces (the marker frame, icons, big digits and the word ネックレス, "
@@ -241,7 +252,7 @@ def por_dentro(i):
             "El mundo (b1:AC3F), las pantallas comprimidas (b6:8004, b7:B604; b0:579F), las casillas (b2/b3), "
             "los patrones (b4), las posturas y la fuente (b5), los mensajes (b7:A880), las paletas (b7:A400), "
             "el sonido (b5:8780, b7:9F00): todos en <code>tools/formatos.py</code> y <code>tools/textos.py</code>, "
-            "cotejados con el juego ejecutado (<code>tests/</code>: las 508 entradas del mundo dan las mismas "
+            "cotejados con el juego ejecutado (<code>tests/</code>: las 484 pantallas del mundo dan las mismas "
             "casillas y objetos que sus rutinas).", "",
             "## El cotejo con openMSX", "",
             "La VRAM de nuestro emulador es la de openMSX (Sony HB-F900, <code>tools/lanza_vuelca.ps1</code>): "
@@ -275,7 +286,7 @@ def por_dentro(i):
         "The world (b1:AC3F), the packed screens (b6:8004, b7:B604; b0:579F), the tiles (b2/b3), the patterns "
         "(b4), the poses and the font (b5), the messages (b7:A880), the palettes (b7:A400), the sound (b5:8780, "
         "b7:9F00): all in <code>tools/formatos.py</code> and <code>tools/textos.py</code>, checked against the "
-        "running game (<code>tests/</code>: the 508 world entries give the same tiles and objects as its "
+        "running game (<code>tests/</code>: the world's 484 screens give the same tiles and objects as its "
         "routines).", "",
         "## The check against openMSX", "",
         "Our emulator's VRAM matches openMSX (Sony HB-F900, <code>tools/lanza_vuelca.ps1</code>): the play area of "

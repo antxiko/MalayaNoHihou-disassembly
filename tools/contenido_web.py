@@ -40,7 +40,7 @@ PORTADA = {
     "es": dict(
         titulo="Malaya no Hihou - desensamblado comentado",
         claim="El tesoro de Malaya: un aventurero, una espada m&aacute;gica y un templo maldito en lo alto de la "
-              "monta&ntilde;a. Las 508 pantallas del mundo montadas por las propias rutinas del juego, los "
+              "monta&ntilde;a. Las 484 pantallas del mundo montadas por las propias rutinas del juego, los "
               "enemigos jugados en GIF, sus 10 canciones id&eacute;nticas a openMSX cuadro a cuadro, los 92 "
               "mensajes y el final traducidos, todos los gr&aacute;ficos de la ROM y los secretos: la "
               "contrase&ntilde;a <b>DEBUG</b>, la prueba de m&uacute;sicas y un selector de pantallas escondido.",
@@ -54,7 +54,7 @@ PORTADA = {
     "en": dict(
         titulo="Malaya no Hihou - commented disassembly",
         claim="The Treasure of Malaya: an adventurer, a magic sword and a cursed temple on top of the mountain. "
-              "The 508 screens of the world built by the game's own routines, the enemies played in GIF, its 10 "
+              "The 484 screens of the world built by the game's own routines, the enemies played in GIF, its 10 "
               "songs identical to openMSX frame by frame, the 92 messages and the ending translated, every "
               "graphic in the ROM and the secrets: the <b>DEBUG</b> password, the music test and a hidden "
               "screen selector.",
@@ -74,8 +74,8 @@ PAGINAS = [
       "the story, the hero and his moves, the items, the shops and the marker",
       "la historia, el h&eacute;roe y sus movimientos, los objetos, las tiendas y el marcador"),
      ("THE-MAP.html", "EL-MAPA.html", "The map", "El mapa",
-      "the 508 screens of the world, built by the game's own routine",
-      "las 508 pantallas del mundo, montadas por la propia rutina del juego"),
+      "the 484 screens of the world in 5 stages: areas, doors and how you move on",
+      "las 484 pantallas del mundo en 5 fases: zonas, puertas y c&oacute;mo se avanza"),
      ("THE-ENEMIES.html", "LOS-ENEMIGOS.html", "Characters and enemies", "Personajes y enemigos",
       "the bosses, the enemies, the neighbours and shops, the doors and the mechanisms, played in GIF",
       "los jefes, los enemigos, los vecinos y tiendas, las puertas y los mecanismos, jugados en GIF"),

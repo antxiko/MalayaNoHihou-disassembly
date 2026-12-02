@@ -14,7 +14,7 @@ Eight listings, one per bank (<code>src/malaya_b0.asm</code> ... <code>b7</code>
 
 ## The formats
 
-The world (b1:AC3F), the packed screens (b6:8004, b7:B604; b0:579F), the tiles (b2/b3), the patterns (b4), the poses and the font (b5), the messages (b7:A880), the palettes (b7:A400), the sound (b5:8780, b7:9F00): all in <code>tools/formatos.py</code> and <code>tools/textos.py</code>, checked against the running game (<code>tests/</code>: the 508 world entries give the same tiles and objects as its routines).
+The world (b1:AC3F), the packed screens (b6:8004, b7:B604; b0:579F), the tiles (b2/b3), the patterns (b4), the poses and the font (b5), the messages (b7:A880), the palettes (b7:A400), the sound (b5:8780, b7:9F00): all in <code>tools/formatos.py</code> and <code>tools/textos.py</code>, checked against the running game (<code>tests/</code>: the world's 484 screens give the same tiles and objects as its routines).
 
 ## The check against openMSX
 

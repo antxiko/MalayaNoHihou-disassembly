@@ -3,11 +3,13 @@
 
   pantallas   el fondo de cada entrada del mundo montado con las rutinas del juego (b0:5730 descomprime,
               b0:5688 pinta las 144 casillas, b0:5886 pone la paleta de su zona) y fotografiado del V9938:
-              work/pantallas/NNN.png (256 x 144, la zona de juego). Sin los objetos: 29 entradas llevan tipos
-              fuera de la tabla de b0:5E18 (mayores que 0x6E) y su rutina seria cualquier cosa.
+              work/pantallas/NNN.png (256 x 144, la zona de juego). Sin los objetos. Ojo: la lista de F.mundo() junta
+              los huecos `F0 00 nn` con la pantalla de detras; las de verdad son las de "posiciones".
   mapa        el mosaico de las 508 entradas, 10 por fila como las recorre el juego (b0:5627): work/mapa.png
+  posiciones  lo mismo para cada una de las 605 posiciones que cuenta el juego al moverse (tools/mapa.py), con
+              pantalla: work/posiciones/KKK.png
 
-Uso:  imagenes.py pantallas | mapa
+Uso:  imagenes.py pantallas | mapa | posiciones
 """
 import os
 import sys
@@ -46,6 +48,37 @@ def pantallas():
     print("%d pantallas" % len(m))
 
 
+def posiciones():
+    from malaya_run import Malaya
+    import mapa as M
+    sal = os.path.join(RAIZ, "work", "posiciones")
+    os.makedirs(sal, exist_ok=True)
+    g = Malaya()
+    g.arranca()
+    g.cuadros(300)
+    g.botones = {0}
+    g.cuadros(5)
+    g.botones = set()
+    g.cuadros(1500)
+    n = 0
+    for p in M.posiciones():
+        if p["vacia"]:
+            continue
+        g.mem[0xCC8E] = p["dir"] & 255
+        g.mem[0xCC8F] = p["dir"] >> 8
+        try:
+            g.rutina_con_cuadros(0x5730)
+            g.rutina_con_cuadros(0x5688)
+            g.mem[0xCD04] = 0
+            g.rutina_con_cuadros(0x5886)
+        except Exception as ex:                    # noqa: BLE001
+            print("b1:%04X %s" % (p["dir"], ex))
+            continue
+        g.foto(sprites=True).crop((0, 0, 256, 144)).save(os.path.join(sal, "%03d.png" % p["k"]))
+        n += 1
+    print("%d posiciones" % n)
+
+
 def mapa():
     from PIL import Image
     m = [e for e in F.mundo() if not e.get("fin")]
@@ -60,4 +93,4 @@ def mapa():
 
 
 if __name__ == "__main__":
-    {"pantallas": pantallas, "mapa": mapa}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
+    {"pantallas": pantallas, "mapa": mapa, "posiciones": posiciones}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()

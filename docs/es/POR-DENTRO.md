@@ -14,7 +14,7 @@ MegaROM de 128 KB con mapper ASCII de 16 KB (la base de openMSX lo dice para est
 
 ## Los formatos
 
-El mundo (b1:AC3F), las pantallas comprimidas (b6:8004, b7:B604; b0:579F), las casillas (b2/b3), los patrones (b4), las posturas y la fuente (b5), los mensajes (b7:A880), las paletas (b7:A400), el sonido (b5:8780, b7:9F00): todos en <code>tools/formatos.py</code> y <code>tools/textos.py</code>, cotejados con el juego ejecutado (<code>tests/</code>: las 508 entradas del mundo dan las mismas casillas y objetos que sus rutinas).
+El mundo (b1:AC3F), las pantallas comprimidas (b6:8004, b7:B604; b0:579F), las casillas (b2/b3), los patrones (b4), las posturas y la fuente (b5), los mensajes (b7:A880), las paletas (b7:A400), el sonido (b5:8780, b7:9F00): todos en <code>tools/formatos.py</code> y <code>tools/textos.py</code>, cotejados con el juego ejecutado (<code>tests/</code>: las 484 pantallas del mundo dan las mismas casillas y objetos que sus rutinas).
 
 ## El cotejo con openMSX
 

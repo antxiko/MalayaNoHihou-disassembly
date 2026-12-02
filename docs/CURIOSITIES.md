@@ -28,9 +28,9 @@ Sweeping the 128 KB (no <code>call</code>, no <code>jp</code>, no address as a w
 
 TOSEC dates the cartridge 1989, but the game itself says &ldquo;(C) 1988 PONY CANYON INC.&rdquo; on the title and in the credits.
 
-## 29 screens with objects past the table
+## Gaps that are labels
 
-29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): for those types the game jumps wherever the word after the table says. Tested in openMSX (Sony HB-F900, <code>tools/lanza_salta.ps1</code>: jumping to each one like the secret selector and counting main-loop passes over 300 frames): 15 keep playing normally; 12 derail, with the CPU running inside the BIOS or through RAM variables; and 2 (b1:B495, BA3B) stall waiting for the frame. Our emulator does not follow those jumps into the BIOS, which is why types 0x16 and 0x21, which only appear in those entries, have no GIF on the Characters and enemies page. The map shows their background.
+Changing screen means walking the world list counting every 0xF0-0xFE byte (b0:5670): so the game sees 605 positions on a 10-wide grid, 121 of them empty. Many are <code>F0 00 nn</code>: screen 0 of map 0 (empty, 0xFE) acting as a gap in the grid and, at the same time, as the label <code>00 nn</code> for the doors (b0:6572 looks for the first 0 followed by nn). The four great doors lead to labels 50, 100, 150 and 200, all of this kind. Reading one of those gaps as if it were a screen, nn would look like an object, and in 11 of them a type above 0x6E, past the 111-routine table (b0:5E18). The game never goes in: no open edge or door leads to an empty position (<code>tests/test_mapa.py</code>). Forcing the way in on openMSX like the secret selector (Sony HB-F900, <code>tools/lanza_salta.ps1</code>, 29 addresses from the first reading of the world, 300 frames): 15 keep playing, 12 derail inside the BIOS or the RAM variables and 2 (b1:B495, BA3B) stall waiting for the frame. A first version of this site took them for 29 screens with broken objects: they were these gaps. Type 0x16 appears on no real screen; 0x21 does, on 305 (the neighbour hiding under the ruined town).
 
 ## The missing katakana
 
