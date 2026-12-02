@@ -1,0 +1,555 @@
+# Banco 0: fijo en 0x4000. Arranque, bucle, interrupcion, biblioteca del VDP, objetos.
+B 0x4E3F ===== Biblioteca de ordenes del V9938 (R#32-R#46) =====
+L 0x4E3F orden_tamano NX/NY de la orden desde 0xCC84 (D = ancho, E = alto; ancho 0 = 256)
+C 0x4E43 ancho 0?
+C 0x4E45 entonces NX = 256: byte alto 1
+C 0x4E4A R#40-41 NX
+C 0x4E4F R#42-43 NY
+L 0x4E54 tamano_16 Ordenes de 16 x 16 (0xCC84)
+L 0x4E5A tamano_8 Ordenes de 8 x 8 (0xCC84)
+L 0x4E63 pon_color_paleta Color L de la paleta: E = rojo, D = azul, H = verde (R#16 y puerto 0x9A)
+C 0x4E69 R#16 = L: el color
+C 0x4E70 rojo * 16 + azul
+C 0x4E78 verde
+L 0x4E7C pon_registro Registro A del VDP = D (espera a que acabe la orden de antes)
+C 0x4E89 el valor
+C 0x4E8B y el registro con el bit 7
+L 0x4E95 rellena_lmmv LMMV (0x80): rellena con el color B un rectangulo de la pantalla (H = X, 0xCC87 = Y)
+L 0x4E99 rellena_hmmv HMMV (0xC0): rellena con el byte B; H = X, L = Y
+C 0x4EA6 empieza en R#36 (DX)
+C 0x4EAC DX = H
+C 0x4EB0 DY
+C 0x4EBA R#44 color = B
+C 0x4EC0 R#46 la orden
+L 0x4ECA mueve_lineas_ymmm YMMM (0xE0): B lineas enteras desde la Y = HL a la Y = DE
+C 0x4ECB empieza en R#34 (SY)
+C 0x4ED1 SY = HL
+C 0x4ED5 DX = 0
+C 0x4ED9 DY = DE
+C 0x4EDD NX = 0
+C 0x4EE1 NY = B
+C 0x4EEB R#46 = YMMM
+L 0x4EF4 copia_hmmm_sigue HMMM con las Y de antes (0xCC87/0xCC89)
+L 0x4EFF copia_lmmm_espejo LMMM (0x90) de derecha a izquierda (ARG = 4: DIX)
+L 0x4F08 copia_lmmm_tras LMMM con TIMP (0x98): el color 0 no se copia
+L 0x4F10 copia_hmmm_misma_y HMMM con la Y de origen de antes (0xCC87)
+L 0x4F1B copia_hmmm_espejo HMMM (0xD0) con ARG = 4 (DIX)
+L 0x4F24 copia_hmmm HMMM (0xD0): de (H, L) a (D, E), del tamano de 0xCC84
+C 0x4F2A la orden en 0xCC8B
+C 0x4F2E SY = L
+C 0x4F35 DY = E
+C 0x4F40 desde R#32 (SX)
+C 0x4F46 SX = H
+C 0x4F4A SY
+C 0x4F51 DX = D
+C 0x4F55 DY
+C 0x4F5C NX, NY
+C 0x4F5F R#44 = 0
+C 0x4F61 R#45 ARG
+C 0x4F66 R#46 la orden: arranca
+L 0x4FE4 pinta_hmmc HMMC (0xF0): pinta en (D, E) los bytes de HL, del tamano de 0xCC84
+C 0x4FF0 el primero va con la orden
+C 0x4FF5 los demas, a R#44 uno a uno
+L 0x4FFA pinta_hmmc_mascara HMMC con cada byte pasado por la mascara de 0xCC90
+L 0x501D pinta_lmmc_nibbles LMMC con TIMP (0xB8): cada byte de HL son dos puntos (nibble alto y bajo), con la mascara de 0xCC90
+C 0x502D B = puntos: dos por byte
+L 0x5046 nibble_alto Envia el nibble alto de (HL)
+L 0x5052 nibble_bajo Envia el nibble bajo de (HL) y pasa al siguiente
+L 0x505B prepara_cmc R#36-R#43: destino (D, E) y tamano, para HMMC/LMMC
+C 0x5061 R#17 = 36 con autoincremento
+L 0x5078 lanza_cmc R#44 = 0, R#46 = la orden de 0xCC8B y R#17 = 44 fijo: lo que siga va a R#44
+C 0x5083 R#17 = 0xAC: R#44 sin autoincremento
+L 0x508E escribe_vram Escribe B bytes de HL en la VRAM DE (los primeros 64 KB); DE avanza B
+L 0x5098 escribe_vram_alta Lo mismo en los 64 KB altos de la VRAM
+L 0x50AA escribe_vram_alta_bc Escribe BC bytes de HL en la VRAM alta DE
+L 0x50B4 escribe_vram_bc Escribe BC bytes de HL en la VRAM DE
+C 0x50BC primero los C sueltos
+C 0x50C3 luego B bloques de 256
+L 0x50D4 rellena_vram Escribe B veces A en la VRAM DE
+L 0x50DF lee_vram Lee B bytes de la VRAM HL a la RAM de HL
+L 0x50E6 vram_escribe_alta Direccion de escritura DE + 0x10000 (R#14 con el bit 16)
+L 0x50F6 vram_escribe Direccion de escritura DE: R#14 = bits 14-15, luego los 14 bajos con el bit 6
+C 0x5102 R#14
+C 0x5106 0x40: escritura
+L 0x5111 vram_lee Direccion de lectura HL
+L 0x512A estado_0 R#15 = 0 (vuelve a leer S#0, el de la BIOS)
+L 0x5135 empieza_orden Espera a que acabe la orden de antes y pone R#17 = A con autoincremento; C = puerto 0x9B
+L 0x5143 espera_orden Espera a que S#2 bit 0 (CE) baje
+L 0x514D estado_2 R#15 = 2
+L 0x515B orden_en_marcha A = S#2 bit 0 (CE)
+L 0x5163 lee_estado_0 A = S#0
+B 0x4472 ===== Arranque de la musica: copia las tablas de sonido a la RAM =====
+L 0x4472 copia_sonido Copia las canciones (b5:8780, 0x880 bytes) a 0xC000 y los efectos (b7:9F00, 0x400) a 0xC880
+C 0x4474 banco 5
+C 0x4478 b5:8780 -> 0xC000: las canciones y sus pistas
+C 0x4485 banco 7
+C 0x4489 b7:9F00 -> 0xC880: los efectos
+L 0x4498 calla_todo Cancion 0 y efecto 0: silencio
+B 0x44A7 ===== Cuadros: la interrupcion y las esperas =====
+L 0x44A7 pon_reloj_a_0 0xCC9D (cuadros desde...) a 0
+L 0x44AC espera_reloj Espera a que 0xCC9D llegue a C cuadros
+L 0x44B4 espera_cuadro Espera a la siguiente interrupcion (0xCC9C lo pone a 1)
+L 0x44C2 espera_cuadros Espera B cuadros
+L 0x44C8 espera_o_tecla Espera B cuadros; CF si se pulsa algo antes (b0:79E3)
+L 0x44D7 engancha_interrupcion Guarda H.KEYI (0xFD9A) en 0xCC91 y pone `jp 44FE`
+L 0x44F0 suelta_interrupcion Devuelve H.KEYI a como estaba
+L 0x44FE interrupcion Cada cuadro: marca el cuadro, cuenta el reloj, toca el sonido y lee S#0
+C 0x44FF el cuadro ha llegado (b0:44B4)
+C 0x4504 el reloj
+C 0x4508 el motor de sonido
+C 0x450B S#0 (borra el aviso del VDP) en 0xCC8D
+C 0x4511 0xCD3C: algo mas que hacer en cada cuadro (b0:7C72)
+L 0x451A guarda_c000_sin_uso Copiaria 0xC000 a la pagina 0: `ld a,1 / or a / ret nz` sale siempre
+L 0x452B lee_c000_sin_uso Copiaria la pagina 0 a 0xC000: `ld a,1 / or a / ret nz` sale siempre
+L 0x453C pon_banco A = banco de 16 KB en 0x8000-0xBFFF (salta a b0:45A6)
+D 0x453E 0x45A6 hueco Ceros y restos sin uso entre pon_banco y su final
+L 0x45A6 pon_banco_fin Escribe el banco en el mapper (0x7000)
+L 0x45AB cartucho_en_8000 Pone el slot del cartucho tambien en 0x8000 (ENASLT), con el subslot si esta expandido
+C 0x45B3 el slot primario de la pagina 1 (la del cartucho)
+C 0x45BA EXPTBL: expandido?
+C 0x45C3 el subslot de SLTTBL
+C 0x45CB slot expandido: bit 7
+L 0x45D4 pon_casa Banco 1, el de las rutinas de los objetos
+L 0x45DC copia_con_ram_en_0 ldir con la RAM en las paginas 0 y 3 (sin uso: solo la llaman las de 451A/452B)
+L 0x45E5 ram_en_pagina_0 Pone la RAM (slot 3) en la pagina 0
+L 0x4611 bios_en_pagina_0 Devuelve el slot 0 a la pagina 0
+L 0x4619 copia_bancos_4_5_a_vram Copia los bancos 4 y 5 enteros a la VRAM alta (0x10000 y 0x14000); el `ld a,1 / or a / call nz` de b0:425F la llama siempre
+B 0x4634 ===== El motor de sonido (desde la interrupcion) =====
+L 0x4634 toca_sonido Avanza las 4 pistas (0xCF20 + 15 * n) y sus 4 canales del PSG (0xCF5C + 18 * n); el 4o es el de los efectos
+C 0x4660 canal A
+C 0x4667 canal B
+C 0x466E canal C: el de la musica o el del efecto
+C 0x4674 al PSG
+L 0x4678 canal_c_activo IY = el canal del efecto (0xCF92) si suena algo, si no el de la tercera pista (0xCF80)
+C 0x4688 0x3F en el mezclador: el efecto esta callado
+L 0x4690 al_psg Escribe los periodos (R0-R5), volumenes (R8-R10), ruido (R6) y mezclador (R7) del PSG
+C 0x4699 el tercero: el de musica o el de efecto
+C 0x46A2 periodo
+C 0x46AB volumen
+C 0x46AE callado (0x3F): volumen 0
+C 0x46C5 R6: el ruido
+C 0x46CE R7: los bits de tono y ruido de cada canal
+C 0x46E4 bit 7: el puerto B del PSG de salida
+L 0x46ED psg_palabra Registros A y A+1 del PSG = L y H (puertos 0xA0/0xA1)
+L 0x46FB psg_registro Registro A del PSG = D
+L 0x4701 avanza_pista La cuenta de la nota (+1/+2) baja 16 cada cuadro; al acabar lee la siguiente de la pista (+3/+4)
+C 0x4721 un byte de la pista: >= 0xEC es una orden
+C 0x4728 la duracion de la nota
+C 0x4737 la nota: 0x18 en adelante; lo de antes es silencio
+C 0x4743 su periodo en la tabla de b0:4A68
+C 0x4756 el canal toma la envolvente de volumen de la pista (+5/+6)
+C 0x4762 y la de tono (+7/+8)
+C 0x476F sonando (tono) o callado (0x3F)
+L 0x4781 orden_de_pista Las ordenes de la pista (0xEC-0xFF)
+C 0x4783 0xEC: vuelve de la subrutina
+C 0x4788 0xFF: subrutina
+C 0x478C 0xFE: repite n veces
+C 0x4790 0xFD: envolvente de volumen
+C 0x4794 0xFC: envolvente de tono
+C 0x4798 0xFB: duracion por defecto
+C 0x479C 0xFA: tempo
+C 0x47A0 0xF9: secuencia de ruido nueva
+C 0x47A4 0xF8: la secuencia de ruido otra vez
+C 0x47A8 0xF7: atenuacion
+C 0x47AC 0xF6: mas fuerte
+C 0x47B0 0xF5: mas flojo
+C 0x47B4 0xED-0xF4: fin de la pista, callada
+L 0x47C1 pista_subrutina 0xFF nn: salta a nn y guarda la vuelta (+0C/+0D, bit 7 de +0B); dentro de otra, se salta la orden
+L 0x47DE pista_vuelve 0xEC: vuelve de la subrutina
+L 0x47F1 pista_repite 0xFE n nn: vuelve a nn n veces (cuenta en +0E)
+L 0x480E pista_duracion 0xFB n: duracion de las notas que no la llevan
+L 0x481A pista_volumen 0xFD nn: envolvente de volumen
+L 0x4827 pista_tono 0xFC nn: envolvente de tono
+L 0x4834 pista_tempo 0xFA n: el tempo (multiplica las duraciones)
+L 0x483C pista_ruido 0xF9 nn: secuencia de ruido nueva y la empieza
+L 0x4848 pista_ruido_otra 0xF8: empieza otra vez la secuencia de ruido
+L 0x485B pista_atenua 0xF7 n: atenuacion = 15 - n
+L 0x4865 pista_mas_fuerte 0xF6: atenuacion + 1 (hasta 15)
+L 0x486F pista_mas_flojo 0xF5: atenuacion - 1 (hasta 0)
+L 0x487C duracion_nota DE = la duracion * tempo + lo que sobraba: nota con bit 7 = la de por defecto; si no, la lee (1 byte, o 2 con bit 7)
+C 0x4893 dos bytes: los 7 bits altos y el bajo
+C 0x4899 multiplica por el tempo (5 bits): suma y desplaza
+C 0x48AC mas lo que le quedaba a la nota de antes
+L 0x48B5 avanza_canal Envolventes de tono y volumen y la secuencia de ruido de un canal
+L 0x48BF canal_ruido La secuencia de ruido: un periodo de ruido (R6) por cuadro hasta 0xFF; 0x20 apaga el tono
+C 0x48DB 0x20: solo ruido
+C 0x48EB fin: solo tono
+L 0x48F8 envolvente_tono Cada +0B cuadros un paso de la envolvente de tono (+5/+6): desplazamiento con signo sobre el periodo
+C 0x4904 0x80: se queda
+C 0x4907 0x81 nn: salta
+C 0x490B 0x82 n: espera n cuadros
+L 0x4942 envolvente_volumen Cada +8 cuadros un volumen de la envolvente (+3/+4) menos la atenuacion (+11)
+C 0x4954 de 0x10 en adelante lleva detras los cuadros que dura
+C 0x496F 0xFF: se queda; si no, salta
+L 0x497E pon_cancion Cancion A: sus 3 pistas desde la tabla de 0xC000 (6 bytes cada una)
+C 0x4984 * 6
+L 0x49B2 efecto_ya Efecto A aunque suene otro (prioridad en 0xCFA5)
+L 0x49BA efecto_si_otro Efecto A salvo que sea el mismo que suena
+L 0x49C7 efecto Efecto A en la cuarta pista si esta libre (o si el que suena no tiene prioridad)
+C 0x49D7 su pista en la tabla de 0xC880
+L 0x49F1 efecto_libre NC si la cuarta pista calla; CF si suena un efecto
+L 0x4A03 espera_efecto Espera a que acabe el efecto
+L 0x4A0A reinicia_pistas Las 4 pistas a cero
+L 0x4A15 reinicia_pista La pista A (1-4) y su canal desde las plantillas de b0:4A42 (15 bytes) y b0:4A51 (18)
+L 0x4A38 elemento_a HL + (A - 1) * BC; DE = el resultado
+D 0x4A42 0x4A51 plantilla_pista Plantilla de una pista (15 bytes)
+D 0x4A51 0x4A63 plantilla_canal Plantilla de un canal del PSG (18 bytes)
+D 0x4A63 0x4A64 pista_vacia Una pista que acaba ya (0xED)
+D 0x4A64 0x4A66 volumen_cero Envolvente de volumen: 0 y se queda (0xFF)
+D 0x4A66 0x4A68 tono_quieto Envolvente de tono: 0 y se queda (0x80)
+D 0x4A68 0x4B2A periodos Los periodos del PSG de las 97 notas: 0 (silencio) y de 0xD5D (do1, 32,7 Hz) hacia arriba
+F 0x4A68 w8
+B 0x4B2A ===== Sprites: atributos en 0xCD80 (copia de la VRAM 0x7600), colores 0x7400, patrones 0x7800 =====
+L 0x4B2A alterna_sprites_quinto Si S#0 dice quinto sprite en una linea (bit 6), un cuadro de cada dos esconde los sprites 10 y 11
+C 0x4B30 0xCD7C cambia cada vez
+C 0x4B39 Y = 0xEF: fuera de la pantalla
+L 0x4B42 colorea_sprite El sprite A entero (16 lineas) del color C
+L 0x4B4B colores_sprite Los 16 colores de linea del sprite A desde HL
+L 0x4B55 dir_color_sprite DE = 0x7400 + A * 16: los colores del sprite A en la VRAM
+L 0x4B62 esconde_sprites Los 32 sprites de 0xCD80 con Y = 0xEF (fuera)
+L 0x4B71 carga_patrones B patrones de 16 x 16 desde el C del banco 4 al A de la VRAM (0x7800); devuelve A + B
+L 0x4B82 carga_patrones_casa carga_patrones y vuelve al banco 1
+L 0x4B89 carga_patrones_espejo Como carga_patrones, volteados de izquierda a derecha (para mirar al otro lado)
+C 0x4B95 32 bytes del patron volteado
+L 0x4BA6 voltea_patron Los 32 bytes de HL volteados en 0xD1B0: la mitad izquierda pasa a la derecha
+C 0x4BA8 las 16 lineas de la izquierda (las segundas de HL) a 0xD1C0
+C 0x4BAE las de la derecha a 0xD1B0
+L 0x4BB7 voltea_16 16 bytes de HL con los bits al reves en DE
+L 0x4BC3 voltea_byte A = C con los 8 bits al reves
+L 0x4BDC direcciones_patron Banco 4; HL = su patron C (32 bytes; desde 0x80, 0x8000/0x9000/0xA000 segun 0xCD1F), DE = VRAM 0x7800 + A * 32, BC = B * 32
+C 0x4BEF del 0x80 en adelante hay tres juegos (0xCD1F)
+C 0x4C07 DE = 0x7800 + A * 32
+C 0x4C14 BC = B * 32
+L 0x4C20 reserva_sprites Reserva C sprites: HL = sus atributos en 0xCD80; A = el primero (cuenta en 0xCCC0)
+L 0x4C33 colores_sprites Los colores de B sprites desde el C de 0xDB4B (16 bytes cada uno) al sprite A de la VRAM
+L 0x4C5A sprites_a_vram Espera el cuadro y copia los 32 atributos de 0xCD80 a la VRAM (0x7600)
+L 0x4C6B borra_atributos Los 32 atributos con la plantilla de b0:4C7C (Y = 0xD8: aqui se acaban)
+D 0x4C7C 0x4C80 atributo_fin Un atributo con Y = 0xD8: ningun sprite desde este
+L 0x4C80 sin_sprites Borra los atributos y los copia a la VRAM
+L 0x4C87 pinta_b7_9000 Pinta el dibujo de b7:9000 (96 x 80) en (0x50, 0x10)
+L 0x4C93 pinta_titulo Pinta el rotulo del titulo (b7:8000, 202 x 40) en (0x18, 0x18)
+C 0x4C9D banco 7
+C 0x4CA3 una linea de C puntos cada vez
+C 0x4CAA dos puntos por byte
+C 0x4CAE la linea con HMMC
+B 0x4CB6 ===== Menu con flecha =====
+L 0x4CB6 menu_con_salida Menu: C opciones en las casillas de IY (desde DE); con la tecla de salida (b0:7A05) devuelve 0xFF
+L 0x4CC3 menu Menu: C opciones en las casillas de IY (X, Y en cuadros de 8) desde DE; A = la elegida
+C 0x4CCF DE en puntos (* 8)
+C 0x4CDA la flecha parpadea cada 30 cuadros
+C 0x4CEE se puede salir?
+C 0x4D01 disparo: elegida
+C 0x4D0D arriba o abajo
+C 0x4D14 abajo (+1) o arriba (-1)
+C 0x4D1C solo un paso por pulsacion
+C 0x4D2B de la primera a la ultima y al reves
+C 0x4D36 borra la flecha de la de antes
+C 0x4D3E y la pinta en la nueva
+L 0x4D51 parpadeo_flecha Un cuadro; cada 30 cambia la flecha (pintada / borrada)
+L 0x4D60 pinta_flecha La flecha (de 0x60 o 0x68, 0xC8 de la pagina) en la opcion 0xCCDC
+B 0x4D98 ===== Numeros con la fuente de la fila 0xC0 de la pagina =====
+L 0x4D9E pinta_numero_5 HL en decimal (5 cifras, ceros de delante en blanco) en DE
+L 0x4DA2 pinta_numero_tabla Una cifra por cada divisor de IY (0xFFFF acaba); la cifra n esta en (n * 8, 0xC0)
+C 0x4DBC cuantas veces cabe: la cifra * 8
+C 0x4DCC cero de delante: el blanco de 0xA8
+D 0x4DE4 0x4DF0 divisores Los divisores de las cifras: 10000, 1000, 100, 10, 1 y 0xFFFF
+F 0x4DE4 w6
+L 0x4DF0 pinta_numero_2 A (0-99) en dos cifras en DE; la de las decenas a cero sale en blanco
+L 0x4E01 divide Cuantas veces cabe B en A (H) y lo que sobra (A); si cabe 0, H = 0x15 (el blanco)
+L 0x4E10 pinta_cifra La cifra H en DE (8 x 8 desde (H * 8, 0xC0))
+L 0x4E1E muestra_pagina_0 Ensena la pagina 0
+L 0x4E22 muestra_pagina Ensena la pagina de 0xCC86 (R#2 = 0x1F + pagina * 32)
+L 0x4E36 cambia_pagina 0xCC86 pasa a la otra pagina
+L 0x5173 espera_vdp Espera a que acabe la orden del VDP en marcha
+B 0x5187 ===== Mensajes: textos en b7:A880 (acabados en 0), letras 8 x 8 en b5:A000 (32 bytes) =====
+L 0x5187 prepara_texto Banco 5 (la fuente), banderas del texto a cero, color C en 0xCC90 y la posicion DE (en cuadros de 8)
+C 0x519C con ruido de maquina y velocidad 3
+C 0x51AD el color en los dos nibbles: la mascara de cada punto
+C 0x51B6 la linea de las letras: 2 cuadros mas abajo
+L 0x51CF mensaje Escribe el mensaje L en DE (cuadros de 8) con el color 15; L avanza al siguiente
+L 0x51D1 mensaje_color El mensaje L en DE con el color C
+C 0x51D5 lo busca en el banco 7 y lo copia a 0xD4CB
+L 0x51E0 escribe_texto_sin_casa Escribe el texto de 0xD4CB sin volver al banco 1 al acabar
+L 0x51E6 escribe_texto Escribe el texto: letra a letra, con su espera; CF si se corta con una tecla
+C 0x51ED tecla y se puede cortar?
+C 0x51F2 una letra o una orden
+C 0x51F5 0: fin
+C 0x51F7 la espera entre letras
+L 0x520D espera_letra Espera B cuadros (cortando con una tecla si 0xCCE8)
+L 0x521F letra Una letra o una orden del texto
+C 0x5227 0x00: fin
+C 0x522D 0xFF: cambia a las letras grandes de dibujo (0xCCE2)
+C 0x5232 0xFC n: repite el texto n veces
+C 0x5240 0xFE: la ventana de siempre
+C 0x5245 0xFD x y w h: una ventana
+C 0x524A 0xFB: guarda la ventana
+C 0x524F 0xFA: borra la ventana guardada
+C 0x5254 0xF8: con o sin espera
+C 0x5259 0xF7: hiragana / katakana
+C 0x525E 0xF6: guarda el cursor
+C 0x5263 0xF5: vuelve al cursor guardado
+C 0x5268 0xF3: letras de 16 x 16
+C 0x526D 0xF2 n: velocidad
+C 0x5272 0xF1: con o sin ruido de maquina
+C 0x5277 0xF0: se puede cortar con una tecla
+C 0x527C 0xEE: ruido y espera a la vez
+C 0x5281 0xED: vuelve al cursor y borra
+C 0x5286 0x0D: linea nueva
+C 0x528B 0xF4: pausa de 40 cuadros
+C 0x5292 una letra: la pinta, suena y espera
+C 0x529B repitiendo: vuelve al principio
+L 0x52B2 ruido_letra El efecto 1 por cada letra (si estan las dos banderas)
+L 0x52C4 cuadros_por_letra B = la espera de cada letra (0xCCE6), 0 sin espera
+L 0x52D0 corta_texto CF si se puede cortar y se pulsa algo
+L 0x52DC texto_linea 0x0D: vuelve a la X de la ventana, 16 puntos mas abajo
+L 0x52F2 texto_repite 0xFC n
+L 0x52FE texto_letras_dibujo 0xFF
+L 0x5304 texto_guarda_ventana 0xFB
+L 0x5315 texto_vuelve_y_borra 0xED
+L 0x5318 texto_borra_ventana 0xFA: copia dos veces el fondo sobre la ventana guardada
+L 0x5325 borra_ventana Copia (HMMM) el rectangulo de la ventana guardada desde 8 lineas mas arriba
+L 0x5348 texto_espera 0xF8
+L 0x534D texto_kana 0xF7
+L 0x5352 texto_guarda_cursor 0xF6
+L 0x5367 texto_vuelve_cursor 0xF5
+L 0x536D vuelve_cursor Recupera el cursor y la ventana guardados con 0xF6
+L 0x5380 texto_grandes 0xF3
+L 0x5385 texto_velocidad 0xF2 n
+L 0x538D texto_ruido 0xF1
+L 0x5392 texto_cortable 0xF0
+L 0x5397 texto_ruido_y_espera 0xEE
+L 0x53A2 texto_cambia Cambia la bandera de BC y sigue
+L 0x53A8 cambia_bandera (BC) = no (BC)
+L 0x53AC texto_ventana_fija 0xFE: ventana en (2, 3) de 0x11 x 4
+L 0x53C7 texto_ventana 0xFD x y w h
+C 0x53E4 pinta el marco
+L 0x53EC byte_por_8 A = (HL) * 8; HL avanza (sin uso)
+L 0x53F2 pinta_letra Pinta la letra de (HL) en DE y avanza 8 a la derecha
+C 0x53F9 las de dibujo: su numero + 0x80, con HMMC
+C 0x5416 grandes?
+C 0x541E las normales con LMMC (dos puntos por byte)
+C 0x5435 detras 0xDE/0xDF (tenten, maru): van encima de la misma
+L 0x543F letra_grande La letra al doble: la pinta pequena en (0xC8, 0xE0) y la copia agrandada
+L 0x548F x_mas_8 D + 8
+L 0x5494 ajusta_tenten 0x7E/0x7F (tenten, maru) suben un poco y vuelven 8 atras
+L 0x54A3 dir_letra HL = la letra A en b5:A000 (32 bytes cada una)
+L 0x54B5 numero_de_letra El codigo del texto -> la letra de la fuente: 0x20-0x5F -> 0-0x3F, 0xA0-0xDF -> 0x40-0x7F (+0x60 en hiragana)
+L 0x54DE marco_de_ventana Pinta el marco de la ventana 0xCCC2/0xCCC4
+L 0x54F5 quita_ventana Si hay ventana pintada (0xCCC1), repone lo de debajo (b0:56CF)
+L 0x5506 limpia_ventana Rellena la ventana con 0x11 (sin uso)
+L 0x550F rectangulo_ventana HL = esquina, DE = tamano de la ventana en puntos
+L 0x5521 esconde_sprites_ventana Esconde los sprites que caen dentro de la ventana (Y = 0xEE)
+L 0x5566 pinta_marco El marco: esquinas, lados y centro copiados de la fila 0xC8 de la pagina
+L 0x558B linea_de_marco Una fila del marco: el trozo de la izquierda, B del centro y el de la derecha
+L 0x55A9 trozo_de_marco Copia 8 x 8 con TIMP y avanza 8
+L 0x6358 busca_mensaje Banco 7: busca el mensaje B en b7:A880 y lo copia (0x180 bytes) a 0xD4CB
+B 0x55B5 ===== Cambio de pantalla: 16 x 9 casillas de 16 x 16 en 0xCE00, su choque en 0xCE90 =====
+L 0x55B5 sale_de_la_pantalla El protagonista toca un borde: la pantalla de al lado en el mapa y la monta
+C 0x55BB la de al lado (0xCC8E)
+L 0x55C4 entra_en_pantalla Monta la pantalla de 0xCC8E: casillas, paleta si cambia la zona, objetos y sprites
+C 0x55C7 descomprime la pantalla
+C 0x55D1 la zona de la pantalla de antes (0xCC9F) contra la nueva (0xCD06)
+C 0x55E4 zona nueva: funde y pone su paleta
+C 0x55EC la misma zona: la paleta tal cual
+C 0x5603 pinta las casillas
+C 0x5612 los objetos de la pantalla
+L 0x5627 pantalla_de_al_lado Si el protagonista esta en un borde (X 0 / 0xF0, Y 0 / 0x70) mueve 0xCC8E a la de al lado y le pone en el borde de enfrente
+C 0x5637 borde derecho
+C 0x563B borde de arriba
+C 0x5641 borde de abajo
+C 0x5646 izquierda: una entrada atras y X = 0xF0
+C 0x564F derecha: una adelante y X = 0
+C 0x5658 arriba: 10 atras (el mapa tiene 10 de ancho) e Y = 0x70
+C 0x5661 abajo: 10 adelante e Y = 0
+L 0x5670 entrada_siguiente B entradas adelante en el mapa (saltando los separadores 0xF0-0xFE)
+L 0x567C entrada_anterior B entradas atras en el mapa
+L 0x5688 pinta_pantalla Toma el juego de casillas (0xCD05) y la zona (0xCD06) nuevos y pinta las 144 casillas
+C 0x56A4 si cambia la zona, borra la zona de juego
+L 0x56AF banco_de_casillas Banco 2 o 3 segun el bit 1 del juego de casillas
+L 0x56BE borra_zona_juego Rellena con 0 las 0x90 lineas de arriba (la zona de juego)
+L 0x56C2 borra_pantalla Rellena con 0 las 0xBF lineas
+L 0x56CF repinta_fondo Repinta las casillas que no son de delante (bit 1 del choque): quita la ventana
+L 0x56D3 pinta_casillas Pinta las 9 filas de 16 casillas de 0xCE00
+C 0x56EB repintando: salta las que tienen el bit 1 en el choque (0xCE90)
+L 0x5709 pinta_casilla La casilla A en DE: 128 bytes (16 x 16 a 4 bits) del banco 2/3, 0x8000 o 0xA000 segun el bit 0 del juego
+C 0x5719 mitad baja o alta del banco
+L 0x5730 descomprime_pantalla La entrada del mapa (0xCC8E: mapa en los 4 bits bajos, pantalla en el byte de detras) a 0xCE00 y su choque a 0xCE90
+C 0x5740 mapas 0 y 1: banco 6 desde 0x8004
+C 0x5749 mapas 2 en adelante: banco 7 desde 0xB604
+C 0x5754 salta E pantallas
+L 0x5761 choque_de_casillas El byte de choque de cada una de las 144 casillas, desde la tabla del juego (b7:A300 + juego * 64)
+L 0x5792 salta_pantallas Salta DE pantallas comprimidas (cada una acaba en 0xFF)
+L 0x579F descomprime Pantalla comprimida de HL a 0xCE00. Primer byte: juego de casillas (bits 0-2) y zona (3-7: paleta y musica); 0xFE = vacia
+C 0x57B8 0xFF: fin
+C 0x57BC 0x00-0x3F: la casilla tal cual
+C 0x57C4 0x40 + c, n: la casilla c n veces
+C 0x57C8 0x80 + c: la casilla c dos veces
+C 0x57CC 0xC0 + c, n: n casillas c + (2 bits) de los bytes de detras
+C 0x57DE n con el bit 7: alternando c y el byte de detras
+L 0x5826 dos_bits La casilla c + los 2 bits altos de A
+L 0x5831 pantalla_vacia 0xFE: las 144 casillas a 0
+L 0x5840 copia_paletas_de_zona Copia la paleta de cada zona (b0:584C) a 0xD032
+D 0x584C 0x586A paleta_de_zona La paleta (1-15) de cada una de las 30 zonas; va a 0xD032
+L 0x5861 borra_d258 Los 3 bytes de 0xD258 a 0
+L 0x586B copia_a_d258 Copia 3 bytes de HL a 0xD258
+L 0x5874 colores_de_d258 Los 6 colores de 0xD258 (nibbles) a 0xD020
+L 0x5877 nibbles_a_colores 6 nibbles de HL a 0xD020
+L 0x5886 paleta_de_zona_ya La paleta de la zona sin fundido
+L 0x5891 paleta_de_zona La paleta de la zona 0xCC9F en 0xD002 (16 colores x R, B, V): los 6 primeros de b0:5A09 (o 5A1B en la zona 0x14) y 8 de b7:A400
+C 0x58A2 zona 0x14: otros 6 primeros
+C 0x58B4 la paleta de la zona (0xD032) - 1
+C 0x58C1 * 12: 8 colores a 4 bits
+C 0x58CC tres componentes
+C 0x58D5 8 colores, cada uno 3 bytes mas alla
+L 0x58E6 siguiente_nibble El siguiente nibble de HL (alto, luego bajo; C bit 0 dice cual)
+L 0x58FA paleta_sin_fundido Pone la paleta sin oscurecer (si no esta fundiendo)
+L 0x5908 empieza_fundido Fundido de entrada: oscuridad 7 y cuenta 0xFF
+L 0x591B paleta_negra Los 16 colores a negro
+L 0x5930 aparece Fundido de negro a la paleta (8 pasos, uno cada 2 cuadros)
+L 0x5934 aparece_desde Fundido desde la oscuridad de 0xCD04
+L 0x594F desaparece Fundido a negro (8 pasos)
+L 0x5965 sigue_fundido Un paso del fundido de entrada (cada 4 cuadros)
+L 0x598A paleta_12 Los 12 primeros colores con la oscuridad de 0xCD04
+L 0x598E paleta_16 Los 16 colores de 0xD002 con la oscuridad de 0xCD04
+L 0x59A0 paleta_menos_10_11 Los 16 colores oscurecidos menos el 10 y el 11
+L 0x59BD pon_color El color L desde IY (3 componentes) menos la oscuridad C
+L 0x59D0 componente Un componente menos C, sin bajar de 0
+L 0x59D9 color_9 El color 9 desde 0xD01D sin oscurecer
+L 0x59E5 color_14_oscuro El color 14 con oscuridad 7
+L 0x59EA color_14 El color 14 desde 0xD02C con la oscuridad de 0xCD04
+L 0x59F8 apaga_color_14 Fundido del color 14 a negro
+D 0x5A09 0x5A2D colores_fijos Los 6 primeros colores (R, B, V): normales (5A09) y los de la zona 0x14 (5A1B)
+L 0x5A2D objetos_de_pantalla Vacia la lista de patrones (0xCFAE) y crea los objetos de la pantalla
+C 0x5A4C 32 patrones libres
+C 0x5A51 9 sprites ya usados (protagonista y marcador)
+C 0x5A5F quita los que ya se han llevado (b1:AB4A)
+L 0x5A66 quita_vencidos Libera los objetos con su bit a 0 en la palabra de b1:AB4A
+L 0x5A82 patrones_del_objeto A = el primer patron en la VRAM del juego de dibujos C (lo carga si no esta: 0xCFAE)
+C 0x5A85 ya cargado?
+C 0x5A94 nuevo: cabe en los 0x40 patrones?
+C 0x5AAE se apunta: juego de dibujos y primer patron
+C 0x5AB9 los patrones del banco 4
+C 0x5ACD y los volteados si el objeto mira a los dos lados (modo 1 o 2)
+L 0x5AEB patrones_usados 0xCCBF + B: el siguiente patron libre
+B 0x5AF3 ===== Los objetos de cada pantalla: detras de su entrada en el mapa =====
+L 0x5AF3 lee_objetos Crea hasta 12 objetos con la lista que sigue a la entrada del mapa (hasta un byte >= 0xF0)
+C 0x5AF9 detras de mapa y pantalla
+L 0x5B1C lee_objeto Un objeto de la lista: tipo, posicion (Y en los 4 bits bajos, X en los altos) y lo que pida su tipo
+C 0x5B28 repetido: el mismo tipo en otra posicion
+C 0x5B2F tipo 0: hueco de dos bytes
+C 0x5B38 activo (bit 7) y nuevo (bit 0)
+C 0x5B40 tipo 1 e n: la zona e usa la paleta n (no es un objeto)
+C 0x5B54 tipos 0x6D, 0x6E y 0x1F-0x23: posicion y un dato (+10)
+C 0x5B6D tipo 0x0E: marca 0xCD0E (no es un objeto)
+C 0x5B79 tipos 2-5: posicion, +15, +12/+13 (dos nibbles) y en el 2 y el 5 un dato mas
+C 0x5BAE tipos 0x15 y 0x18: hasta 12 piezas de 3 bytes en 0xCFC2 (b1:A189)
+C 0x5BFA tipo 0x0B: guarda la vuelta (0xCD38 en 0xCD19, 0xCD18 = FF)
+C 0x5C0C tipo 6 n: musica n si no suena ya
+C 0x5C24 tipo 0x40: posicion de 4 bits y un dato
+C 0x5C31 tipo 0x41: va y viene en X
+L 0x5C3C lee_va_y_viene Posicion, sentido (1 o -1), +27/+13 y +12
+C 0x5C57 tipo 0x33: va y viene en Y
+C 0x5C62 tipo 0x0C: marca 0xCD33
+C 0x5C6E tipos 0x6B y 0x42: como el 0x40
+C 0x5C78 tipo 0x0D: punto de vuelta (la entrada del mapa en 0xCD1B y 0xCD38 en 0xCD1D)
+C 0x5C8D tipos 0x4E, 0x52, 0x16 y 0x43: posicion, +2E y una cuenta (+2C/+2D)
+C 0x5CAE tipo 0x14: solo la posicion
+C 0x5CB6 tipo 7: marca 0xCD66
+C 0x5CC2 tipo 0x2F: posicion, sentido y un dato
+C 0x5CDA tipo 9: b1:A324
+C 0x5CE4 tipo 0x50: un dato
+L 0x5CEE posicion_objeto El resto: la posicion; el bit 3 del byte dice que el siguiente es otra posicion del mismo tipo
+L 0x5D12 posicion_16 Y con 4 bits
+L 0x5D16 posicion_8 Y con 3 bits (el 3 es una bandera)
+C 0x5D20 Y = nibble bajo * 16
+C 0x5D26 X = nibble alto * 16
+L 0x5D2A borra_objetos Las 12 fichas a 0 (12 x 0x34 bytes)
+L 0x5D39 mueve_objetos Cada cuadro: las rutinas de los 12 objetos
+C 0x5D45 los 12 objetos
+C 0x5D4E +0 bit 7: activo
+C 0x5D56 su rutina en la tabla de b0:5E18 por el tipo (+1)
+C 0x5D63 vuelve a b0:5D9E al acabar
+C 0x5D67 y salta a la rutina con `ret`
+C 0x5D68 ya creado: la rutina con Z (sigue a lo suyo)
+C 0x5D6C nuevo: lo prepara y entra en la rutina con NZ (crea)
+L 0x5D9E siguiente_objeto El siguiente de los 12
+L 0x5DA7 reserva_objeto_espejo reserva_objeto en modo 1 (con dibujos volteados)
+L 0x5DAB reserva_objeto_0 reserva_objeto en modo 0
+L 0x5DAF reserva_objeto B sprites, los patrones del juego D y E colores: los apunta en la ficha (+4 sprite, +5 patron, +6/+7 atributos, +16-+19 colores); CF si no caben
+C 0x5DB3 30 sprites como mucho
+C 0x5DCC el primer patron
+C 0x5DD6 los colores 0x80 en adelante son el 0x80
+C 0x5DE6 +16/+17: sus colores en la VRAM
+C 0x5DFA +18/+19: sus colores en la RAM (0xDB4B)
+D 0x5E18 0x5EF6 rutinas_de_objeto La rutina de cada tipo de objeto (111 palabras); b0:5D45 salta con `push de / ret`
+F 0x5E18 w8
+L 0x5EF6 objeto_nada Tipos sin rutina (0, 1, 6, 7, 9...)
+L 0x5EF7 objeto_5EF7 Si el protagonista llega a su X (par) sin otra cosa en marcha, mensaje 0x5A
+L 0x5F17 objeto_5F17 Espera 4 cuadros y, si el protagonista esta encima, el mensaje 0x59
+L 0x5F36 pinta_marcador Pinta las casillas del marcador (lista de b0:5F51: X, Y, casilla; acaba con X impar) del banco 2
+D 0x5F51 0x5F70 casillas_marcador Las casillas del marcador: X, Y y casilla; 0xFF acaba
+F 0x5F51 3
+L 0x5F70 piezas_cambiadas Las piezas de 0xCFC2 (X, Y, casilla, la de antes): copia el fondo, guarda la de antes y pinta la nueva
+L 0x5F99 cambia_pieza Una pieza: la casilla de la ficha (+28) en el choque y la casilla nueva en pantalla
+L 0x5FC1 choque_de_pieza HL = el byte de choque (0xCE90) de la casilla (X, Y) de IY
+L 0x5FD7 pregunta_si_no El mensaje 0x39 (la pregunta) y un menu de dos opciones; A = la elegida
+D 0x5FEE 0x5FF2 opciones_si_no Las casillas de las dos opciones
+L 0x5FF2 objeto_5FF2 Vecino: cuando se le habla, el efecto 5 (b0:76A9 antes)
+L 0x600F objeto_600F Crea el objeto del descriptor de b0:6018
+D 0x6018 0x6022 desc_6018 Descriptor de objeto (b1:87BF)
+L 0x6022 objeto_6022 Ofrece algo (mensajes 0x1E-0x21): si acepta, destello y b0:66D4 con 0x1E
+L 0x603F destello_12 El efecto 0x12 con destello
+L 0x6043 destello Efecto 0x15 y 30 cuadros alternando el color 1 entre dos (b0:606A / 606D)
+D 0x606A 0x6070 colores_destello Los dos colores del destello
+L 0x6070 objeto_6070 Vecino con el descriptor de b0:6079
+D 0x6079 0x6083 desc_6079 Descriptor de objeto
+L 0x6083 objeto_6083 Vecino: cara al protagonista y su mensaje si le habla
+L 0x6087 objeto_6087 Vecino con el descriptor de b0:6090
+D 0x6090 0x6099 desc_6090 Descriptor de objeto
+L 0x6099 objeto_6099 Vecino con mensaje 0x1B o 0x1D segun b0:66B6 (0x37)
+L 0x60AB objeto_60AB Crea el objeto de b0:60B4
+D 0x60B4 0x60BE desc_60B4 Descriptor de objeto
+L 0x60BE objeto_curandero Habla (0x22), rellena la vida (0xCCD3 = 0xCCD2) y destello
+L 0x60D8 objeto_60D8 Crea el objeto de b0:60E1
+D 0x60E1 0x60EB desc_60E1 Descriptor de objeto
+L 0x60EB tienda_10 Vende algo por 10 de oro (mensajes 0x24-0x27)
+C 0x60F9 hay oro? (b1:811F)
+C 0x6101 lo paga (b1:8126)
+L 0x6109 objeto_6109 Crea el objeto de b0:6112
+D 0x6112 0x611C desc_6112 Descriptor de objeto
+L 0x611C tienda_20_suerte Por 20 de oro, una vez de cada 32 (azar) da lo de b0:66D4 0x1E (mensajes 0x28-0x2D)
+L 0x6153 objeto_6153 Crea el objeto de b0:615C
+D 0x615C 0x6166 desc_615C Descriptor de objeto
+L 0x6166 tienda_20 Por 20 de oro, si 0xCD76 < 0x59 (mensajes 0x2E-0x31)
+L 0x6197 objeto_6197 Crea el objeto de b0:61A0
+D 0x61A0 0x61AA desc_61A0 Descriptor de objeto
+L 0x61AA tienda_30 Por 30 de oro, b0:76BB (mensajes 0x32-0x34)
+L 0x61D1 objeto_61D1 Crea el objeto de b0:61DA
+D 0x61DA 0x61E4 desc_61DA Descriptor de objeto
+L 0x61E4 curandero_40 Por 40 de oro rellena la vida (mensajes 0x35-0x38)
+L 0x6209 dice_y_espera Mensaje L y espera una tecla
+L 0x620C espera_y_quita Espera una tecla y quita la ventana
+L 0x6210 habla_y_pregunta Si se le habla: mensaje L y si/no; NZ = no
+L 0x621D vecino_quieto Cara al protagonista, dibujo, sprites y CF si se le habla
+L 0x622C objeto_622C Crea el objeto de b0:6235
+D 0x6235 0x623F desc_6235 Descriptor de objeto
+L 0x623F objeto_623F Vecino que habla
+L 0x6243 objeto_6243 Crea el objeto de b0:624C
+D 0x624C 0x6255 desc_624C Descriptor de objeto
+L 0x6255 objeto_6255 Vecino: 0xCD65 = 1, y 2 despues de hablar
+L 0x6264 objeto_6264 Crea el objeto de b0:6270 cara al protagonista
+D 0x6270 0x6281 desc_6270 Descriptor de objeto
+L 0x6281 objeto_paseante Anda en X, se borra al salir; habla si se le habla
+L 0x6288 paseante_anda Paso en X, se borra fuera, anima y sprites
+L 0x629B objeto_629B Crea el objeto de b0:62A4
+D 0x62A4 0x62AD desc_62A4 Descriptor de objeto
+L 0x62AD objeto_62AD Vecino con mensaje 5 o 7 (0xCCF8); tras el 7, 0xCD65 = 2
+L 0x62D4 objeto_62D4 Vecino con mensaje 0x15 o 0x1A (segun 0xCD04)
+L 0x6300 vecino Cara al protagonista, dibujo, sprites y su mensaje (+10) si se le habla; CF si hablo
+L 0x6309 habla_si_toca Si se le habla, su mensaje (+10) y CF
+L 0x630D su_mensaje El mensaje del objeto (+10) y espera una tecla
+L 0x6315 dice Mensaje L, espera una tecla y quita la ventana
+C 0x6318 espera el disparo o la otra tecla
+L 0x6328 se_le_habla CF si se ha pulsado hablar (0xCCAB) cerca del objeto y de frente
+C 0x632D tocandolo (b1:8460)?
+C 0x6338 0xCCA4 entre X - 0x18 y X + 0x10

@@ -1,0 +1,127 @@
+# Banco 1: el "de casa" (b0:45D4). Las rutinas de los objetos y su biblioteca.
+# La ficha de un objeto: 0x34 bytes, 12 en 0xD25B (ver tools/anota.py FICHA).
+L 0x849A rebota_en_x Si el objeto llega al borde (X >= 0xEE yendo a la derecha, X < 2 a la izquierda) le da la vuelta
+C 0x849D yendo a la izquierda?
+C 0x84A3 borde derecho
+C 0x84A8 borde izquierdo
+L 0x84AF rumbo_al_protagonista Sentido (D, E: -1/+1) y pasos hacia el protagonista: el eje mas lejano manda
+C 0x84AF distancia en X
+C 0x84B3 distancia en Y
+C 0x84B9 B = la menor, C = la mayor; D = 1 si la mayor es la Y
+C 0x84C2 umbrales: la mayor / 4 y / 8
+C 0x84CB H/L = pasos en cada eje segun la proporcion de las dos distancias
+C 0x84EF si la mayor era la Y, cambia los pasos de eje
+C 0x84F6 D = sentido en X
+C 0x84FA E = sentido en Y
+L 0x84FF supera_umbral CF si B (la menor) es menor que E; si no, E sube D y sigue
+L 0x8507 avanza_por_mascara Rota las mascaras de velocidad (+31 Y, +32 X): cada bit que sale avanza un paso doble
+L 0x8516 avanza_por_mascara_1 Como avanza_por_mascara, de un paso
+L 0x8525 pon_ritmo_animacion A = cuadros por dibujo: cuenta (+1F) y recarga (+20)
+L 0x852C pon_ritmo_movimiento A = cuadros por paso: cuenta (+0E) y recarga (+26)
+L 0x8533 alinea_y_16 Y a multiplo de 16 (casilla)
+L 0x853C avanza_x Suma a la X el sentido (+8)
+L 0x8541 avanza_x_doble Suma a la X dos veces el sentido (+8)
+L 0x854C avanza_y Suma a la Y el sentido (+9)
+L 0x8551 avanza_y_doble Suma a la Y dos veces el sentido (+9)
+L 0x85F4 fuera_de_la_zona CF si el objeto se sale: X + ancho pasa de 0xFF, o Y + alto pasa de 0x90
+C 0x85FB por la derecha
+C 0x8602 por abajo (0x90: el suelo de la zona de juego)
+L 0x8606 mira_al_protagonista CF si el objeto va hacia el protagonista (X de 0xCCA2 contra la suya y su sentido)
+L 0x8620 pon_recorrido HL = tabla de recorridos (+12/+13); empieza por el 0 (+15) y lo carga
+L 0x862E carga_recorrido +0C/+0D = la palabra +15 de la tabla de recorridos
+C 0x8639 * 2: palabras
+L 0x8645 recorrido2_en_x Paso del segundo recorrido (+2F) aplicado a la X con el sentido
+L 0x864A recorrido_en_x Paso del recorrido (+0C) aplicado a la X con el sentido (+8)
+C 0x864D hacia la izquierda: el paso cambia de signo
+L 0x865C recorrido_en_y_con_sentido Paso del recorrido aplicado a la Y con el sentido (+9)
+L 0x866E recorrido_en_y Paso del recorrido (+0C) sumado a la Y
+L 0x8678 paso_de_recorrido A = el siguiente byte del recorrido de +0C/+0D (interpretando 80/81/82)
+L 0x8681 guarda_recorrido Guarda HL en +0C/+0D
+L 0x8688 recorrido2_x Paso del segundo recorrido sumado a la X
+L 0x8692 paso_de_recorrido2 A = el siguiente byte del segundo recorrido (+2F/+30)
+L 0x869B guarda_recorrido2 Guarda HL en +2F/+30
+L 0x86A2 lee_recorrido Un byte de un recorrido: 80 = repetir el de antes, 81 nn = saltar a nn, 82 = marca (+0 bit 4)
+C 0x86A7 0x80: vuelve atras y repite
+C 0x86AE 0x81: la palabra de detras es la nueva direccion
+C 0x86B9 0x82: pone la marca (bit 4 de +0) y sigue
+C 0x86C4 cualquier otro: el paso
+L 0x86C8 recorrido_y_al_azar Entre 1 y 32 pasos del recorrido en Y de golpe (azar de b0:790F)
+L 0x86D7 cuenta_paso_x Cuenta los cuadros del paso (+0E); al acabar recarga (+26), avanza en X y CF
+L 0x86E7 cuenta_paso_y Cuenta los cuadros del paso (+0E); al acabar recarga (+26), avanza en Y y CF
+L 0x86F7 anima Cuenta los cuadros del dibujo (+1F); al acabar suma 1 al contador de dibujos (+1E) y recarga (+20)
+L 0x86FB anima_con_sentido Como anima, sumando el sentido (+8) al contador de dibujos
+L 0x870F dibujo_de_2 Dibujo del objeto con un ciclo de 2 (contador & 1)
+L 0x8712 dibujo_n Dibujo = base (+5) + A * paso (+22), mas el desplazamiento de la izquierda (+21) si mira a la derecha
+C 0x8720 mirando a la izquierda: sin desplazamiento
+L 0x8729 dibujo_de_ciclo Dibujo con el ciclo de b0:7907 (contador)
+L 0x872E dibujo_de_4 Dibujo con un ciclo de 4 (contador & 3)
+L 0x8746 pon_sprites Escribe el objeto en la tabla de atributos (+6/+7): columnas de 16 segun el alto (+1D) y el ancho (+1C)
+C 0x8749 filas de 16 = alto / 16
+C 0x8755 la primera columna (dos sprites: color y contorno)
+C 0x875B 16 de ancho: una columna
+C 0x8765 32 de ancho: dos
+C 0x876D la fila de debajo
+C 0x8771 fuera de la pantalla por abajo (0xDF...): se acaba
+L 0x877B prepara_sprites C = dibujo * 4 (numero de patron), HL = sus atributos (+6/+7), E = Y, D = X
+L 0x878D sprite_par Dos atributos (Y, X, patron) seguidos con el patron + 4 y la X + 16
+C 0x878D Y
+C 0x878F X
+C 0x8791 patron
+C 0x87A4 la siguiente columna, 16 a la derecha
+L 0x87A8 sprite_uno Un atributo: Y, X, patron
+L 0x87B0 sprite_uno_mas Un atributo y el patron siguiente (+4)
+L 0x87B8 crea_objeto_2 crea_objeto con el modo 2 (A en 0xCD67)
+L 0x87BF crea_objeto Rellena la ficha desde el descriptor de HL (modo 1: con desplazamiento de dibujo a la derecha)
+L 0x87C3 crea_objeto_0 Rellena la ficha desde el descriptor de HL (modo 0)
+C 0x87C4 el modo en 0xCCF6
+C 0x87C7 B = primer byte, D = segundo
+C 0x87CB D bit 7: lleva un byte mas para 0xCD1F
+C 0x87D4 E = desplazamiento de dibujo a la derecha, C = paso de dibujo
+C 0x87E9 reserva sprites y patrones (b0:5DAF); CF = no caben (30 sprites como mucho)
+C 0x87F0 bit 7 a cero: los 3 bytes de aqui van a 0xD258 (b0:586B)
+C 0x87F9 ancho
+C 0x87FE alto
+C 0x8804 +14
+C 0x8809 +11
+C 0x880E banderas +25
+C 0x8813 +23
+C 0x8818 +24
+C 0x881D ritmo de animacion
+C 0x8822 ritmo de movimiento
+L 0x8827 apaga_bit7_de_1A Quita el bit 7 de +1A en los 12 objetos (0xD275 = 0xD25B + 0x1A)
+L 0x8835 choques_del_objeto Choque con el protagonista o sus disparos; si muere salta a b1:9DDA
+C 0x8838 b0:7588: tocado?
+C 0x883D b1:8984: le quita vida; CF = muerto
+C 0x8849 +1A bit 6: no muere, se marca (bit 5)
+C 0x8855 muerto: no vuelve a la rutina del objeto
+L 0x8859 datos_de_choque C = banderas (+25), D = +23, E = +24
+L 0x8863 empujon Si esta tocado (+1B) le empuja en X (+33 * 2) salvo que choque con la pared
+C 0x8873 b0:66FA: pared?
+C 0x8881 X + empuje * 2
+C 0x8889 se saldria por la derecha
+L 0x8891 parpadeo_tocado Mientras +1B cuenta, copia sus patrones (+18/+19; en los cuadros impares los de 0xE33B) a la VRAM (+16/+17)
+C 0x88AC cuadros impares: los patrones de 0xE33B
+C 0x88B9 16 bytes a la VRAM (b0:508E)
+L 0x88D0 sprites_del_objeto B = (ancho / 16) * (alto / 16): cuantos sprites de 16 ocupa
+L 0x88EC da_la_vuelta_x Sentido en X (+8) cambia de signo
+L 0x88F5 da_la_vuelta_y Sentido en Y (+9) cambia de signo
+L 0x88FE vuelta_x_al_azar La mitad de las veces da la vuelta en X
+L 0x8907 vuelta_y_al_azar La mitad de las veces da la vuelta en Y
+L 0x890F encara_x Sentido en X hacia el protagonista
+L 0x8916 sentido_x_al_protagonista A = -1 si el protagonista (0xCCA2) esta a la izquierda, +1 si no
+L 0x8924 encara_y Sentido en Y hacia el protagonista
+L 0x892B sentido_y_al_protagonista A = -1 si el protagonista (0xCCA1 + 6) esta arriba, +1 si no
+L 0x8939 encara_como_el_protagonista Sentido en X igual que el del protagonista (0xCCAD = 1: izquierda)
+L 0x8948 toca_al_protagonista_2 Como toca_al_protagonista con el choque de b0:6A3C
+L 0x894E toca_al_protagonista Si el objeto toca al protagonista (b0:6A1E) le marca el golpe (0xCCBB = FF)
+C 0x8952 +25 bit 6: hace dano aunque parpadee
+C 0x895D ya tiene un golpe en este cuadro
+L 0x8968 distancia_x A = |X del protagonista - X del objeto|
+L 0x8975 distancia_y A = |Y del protagonista + 6 - Y del objeto|
+L 0x8984 quita_vida Resta la fuerza del disparo (0xCD13) a la vida (+14); CF si se acaba. Parpadea 16 cuadros y suena el 3
+C 0x8990 sin vida: 0 y CF
+C 0x8995 16 cuadros de parpadeo
+C 0x899A +25 bit 7: b0:65E1
+C 0x89A3 sonido 3 (b0:49C7)
+L 0x89AA borra_objeto Libera la ficha (bit 7 de +0 a cero)
+L 0x89AF marca_bit6 Pone el bit 6 de +0
