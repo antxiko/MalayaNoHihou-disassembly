@@ -592,7 +592,7 @@ C 0x8287 mensaje: Escribe el mensaje L en DE
 C 0x828d espera_o_tecla: Espera B cuadros
 C 0x8294 espera_o_tecla: Espera B cuadros
 C 0x8299 baja_volumen: Baja el volumen de los tres canales un paso cada 30 cuadros hasta 8
-C 0x829c aparece_desde: Fundido desde la oscuridad de 0xCD04
+C 0x829c funde_a_negro_desde: Fundido a negro desde la oscuridad de 0xCD04
 C 0x82a0 atenua_canales: Un paso mas de atenuacion en los tres canales
 C 0x82a6 espera_cuadros: Espera B cuadros
 C 0x82b8 atenua_uno: Un paso en

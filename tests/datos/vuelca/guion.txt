@@ -1,0 +1,1 @@
+600 v titulo;600 k 8 0 5;2600 v partida;2601 x

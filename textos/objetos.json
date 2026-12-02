@@ -1,0 +1,374 @@
+{
+ "02": [
+  "puerta con llave (b0:6453): pide una llave (mensajes 0x3A/0x3B)",
+  "locked door (b0:6453): asks for a key (messages 0x3A/0x3B)"
+ ],
+ "03": [
+  "puerta ancha (b0:6453)",
+  "wide door (b0:6453)"
+ ],
+ "04": [
+  "puerta (b0:6453)",
+  "door (b0:6453)"
+ ],
+ "05": [
+  "puerta grande (b0:6373): se abre con la señal (0xCD21) y su música",
+  "great door (b0:6373): opens with the signal (0xCD21) and its music"
+ ],
+ "08": [
+  "en una sala a oscuras",
+  "in a dark room"
+ ],
+ "0A": [
+  "jefe (barra BOSS), en una sala a oscuras",
+  "boss (BOSS bar), in a dark room"
+ ],
+ "0F": [
+  "jefe (barra BOSS): un bicho verde volador, a oscuras",
+  "boss (BOSS bar): a green flying creature, in the dark"
+ ],
+ "10": [
+  "jefe (barra BOSS): un pájaro esqueleto en la cueva",
+  "boss (BOSS bar): a skeleton bird in the cave"
+ ],
+ "12": [
+  "las lámparas de la pared (las luces que se apagan, mensaje 0x1A)",
+  "the wall lamps (the lights you switch off, message 0x1A)"
+ ],
+ "13": [
+  "jefe (la barra BOSS más larga): el gigante morado del templo",
+  "boss (the longest BOSS bar): the purple giant of the temple"
+ ],
+ "14": [
+  "solo su posición (b1:A27A)",
+  "position only (b1:A27A)"
+ ],
+ "15": [
+  "piezas del fondo que cambian (b1:A0EC, lista de 0xCFC2)",
+  "background pieces that change (b1:A0EC, list at 0xCFC2)"
+ ],
+ "17": [
+  "la puerta de vuelta (b0:6453): devuelve a donde se entró",
+  "the way-back door (b0:6453): returns where you came in"
+ ],
+ "18": [
+  "tinajas sobre bloques (piezas, b1:A0EC)",
+  "jars on blocks (pieces, b1:A0EC)"
+ ],
+ "19": [
+  "la hechicera del lago: 20 de oro, acierta 1 de cada 32 (b0:611C)",
+  "the lake sorceress: 20 gold, succeeds 1 in 32 (b0:611C)"
+ ],
+ "1A": [
+  "la cascada (b1:A1CC)",
+  "the waterfall (b1:A1CC)"
+ ],
+ "1B": [
+  "el fuego del suelo (b1:A263)",
+  "the floor fire (b1:A263)"
+ ],
+ "1C": [
+  "jefe (barra BOSS): un dragón morado volador en el castillo",
+  "boss (BOSS bar): a purple flying dragon in the castle"
+ ],
+ "1E": [
+  "vecino que da 10 bombas (b0:5FF2)",
+  "neighbour who gives 10 bombs (b0:5FF2)"
+ ],
+ "1F": [
+  "vecino (b0:6070)",
+  "neighbour (b0:6070)"
+ ],
+ "21": [
+  "vecino (b0:622C)",
+  "neighbour (b0:622C)"
+ ],
+ "22": [
+  "vecino (b0:6243)",
+  "neighbour (b0:6243)"
+ ],
+ "23": [
+  "paseante (b0:6264): anda y habla",
+  "walker (b0:6264): walks and talks"
+ ],
+ "24": [
+  "el jefe del pueblo: da la espada mágica (b0:62AD)",
+  "the village elder: gives the magic sword (b0:62AD)"
+ ],
+ "25": [
+  "curandero: 40 de oro (b0:61E4)",
+  "healer: 40 gold (b0:61E4)"
+ ],
+ "26": [
+  "tienda de llaves: 30 de oro (b0:61AA)",
+  "key shop: 30 gold (b0:61AA)"
+ ],
+ "27": [
+  "tienda de bombas: 10 por 20 de oro (b0:6166)",
+  "bomb shop: 10 for 20 gold (b0:6166)"
+ ],
+ "28": [
+  "babosas azules",
+  "blue slimes"
+ ],
+ "29": [
+  "murciélago",
+  "bat"
+ ],
+ "2A": [
+  "serpientes",
+  "snakes"
+ ],
+ "2B": [
+  "esqueletos",
+  "skeletons"
+ ],
+ "2C": [
+  "fantasmas blancos",
+  "white ghosts"
+ ],
+ "2E": [
+  "pájaros amarillos",
+  "yellow birds"
+ ],
+ "2F": [
+  "estatua de piedra",
+  "stone statue"
+ ],
+ "31": [
+  "flor roja junto a la cascada",
+  "red flower by the waterfall"
+ ],
+ "32": [
+  "en una sala a oscuras",
+  "in a dark room"
+ ],
+ "33": [
+  "murciélago rojo en la cueva del lago",
+  "red bat in the lake cave"
+ ],
+ "34": [
+  "babosas azules",
+  "blue slimes"
+ ],
+ "35": [
+  "bicho amarillo en la montaña",
+  "yellow creature on the mountain"
+ ],
+ "36": [
+  "hombres rojos en la cueva",
+  "red men in the cave"
+ ],
+ "38": [
+  "jefe (barra BOSS): dragón verde volador, a oscuras",
+  "boss (BOSS bar): green flying dragon, in the dark"
+ ],
+ "39": [
+  "jefe (barra BOSS): dragón verde volador, a oscuras",
+  "boss (BOSS bar): green flying dragon, in the dark"
+ ],
+ "3A": [
+  "jefe (barra BOSS): dragón verde volador, a oscuras",
+  "boss (BOSS bar): green flying dragon, in the dark"
+ ],
+ "3B": [
+  "en una sala a oscuras",
+  "in a dark room"
+ ],
+ "3C": [
+  "en una sala a oscuras",
+  "in a dark room"
+ ],
+ "3D": [
+  "tinajas flotando sobre pinchos",
+  "jars floating over spikes"
+ ],
+ "3E": [
+  "llamas en la cueva",
+  "flames in the cave"
+ ],
+ "3F": [
+  "vecino (b0:62D4: mensaje 0x15 o 0x1A)",
+  "neighbour (b0:62D4: message 0x15 or 0x1A)"
+ ],
+ "41": [
+  "murciélago en la cueva del lago",
+  "bat in the lake cave"
+ ],
+ "43": [
+  "planta roja trepadora en el castillo",
+  "red climbing plant in the castle"
+ ],
+ "44": [
+  "rocas en la montaña",
+  "rocks on the mountain"
+ ],
+ "45": [
+  "babosas azules",
+  "blue slimes"
+ ],
+ "47": [
+  "flor roja junto a la cascada",
+  "red flower by the waterfall"
+ ],
+ "48": [
+  "encapuchado en la cueva",
+  "hooded figure in the cave"
+ ],
+ "49": [
+  "espectros amarillos en el bosque",
+  "yellow wraiths in the forest"
+ ],
+ "11": [
+  "jefe (barra BOSS): un demonio verde con alas",
+  "boss (BOSS bar): a green winged demon"
+ ],
+ "2D": [
+  "hombre rosa en la montaña",
+  "pink man on the mountain"
+ ],
+ "30": [
+  "figura gris en la cueva",
+  "grey figure in the cave"
+ ],
+ "37": [
+  "guerrero naranja en el castillo",
+  "orange warrior in the castle"
+ ],
+ "40": [
+  "murciélago morado en el bosque",
+  "purple bat in the forest"
+ ],
+ "42": [
+  "solo su posición y un dato (b1:8F38)",
+  "position and one value only (b1:8F38)"
+ ],
+ "46": [
+  "en el bosque, de noche",
+  "in the forest, at night"
+ ],
+ "4A": [
+  "pájaros amarillos",
+  "yellow birds"
+ ],
+ "4B": [
+  "en una sala a oscuras",
+  "in a dark room"
+ ],
+ "4C": [
+  "el hechicero del sello: rompe el sello del subsuelo (mensajes 0x1E-0x21, b0:6022)",
+  "the seal wizard: breaks the underground seal (messages 0x1E-0x21, b0:6022)"
+ ],
+ "4D": [
+  "bichos naranjas en el bosque",
+  "orange creatures in the forest"
+ ],
+ "4E": [
+  "el fuego del suelo",
+  "the floor fire"
+ ],
+ "50": [
+  "fantasmas blancos",
+  "white ghosts"
+ ],
+ "51": [
+  "bicho amarillo en el castillo",
+  "yellow creature in the castle"
+ ],
+ "52": [
+  "en el castillo",
+  "in the castle"
+ ],
+ "53": [
+  "murciélago rojo en la cueva del lago",
+  "red bat in the lake cave"
+ ],
+ "54": [
+  "encapuchado en la montaña",
+  "hooded figure on the mountain"
+ ],
+ "55": [
+  "hombres rojos de noche",
+  "red men at night"
+ ],
+ "56": [
+  "babosas azules",
+  "blue slimes"
+ ],
+ "57": [
+  "sombra en la cueva",
+  "shadow in the cave"
+ ],
+ "58": [
+  "bicho amarillo en la montaña",
+  "yellow creature on the mountain"
+ ],
+ "59": [
+  "flor amarilla en lo alto",
+  "yellow flower up high"
+ ],
+ "5A": [
+  "en una sala a oscuras",
+  "in a dark room"
+ ],
+ "5B": [
+  "espadachín azul en el castillo",
+  "blue swordsman in the castle"
+ ],
+ "5C": [
+  "caballero morado en el castillo",
+  "purple knight in the castle"
+ ],
+ "5D": [
+  "hombre rojo en el castillo",
+  "red man in the castle"
+ ],
+ "5E": [
+  "bicho amarillo en la montaña",
+  "yellow creature on the mountain"
+ ],
+ "63": [
+  "el que devuelve las fuerzas antes del último combate (mensajes 0x22-0x23, b0:60BE)",
+  "the one who restores your strength before the final battle (messages 0x22-0x23, b0:60BE)"
+ ],
+ "64": [
+  "vecino (b0:6087)",
+  "neighbour (b0:6087)"
+ ],
+ "65": [
+  "jefe (barra BOSS): el dragón morado volador",
+  "boss (BOSS bar): the purple flying dragon"
+ ],
+ "66": [
+  "el final: el cofre del tesoro; mandos automáticos (b1:89BC)",
+  "the ending: the treasure chest; automatic controls (b1:89BC)"
+ ],
+ "67": [
+  "el otro buscador de tesoros: anda, dice el mensaje 0x5B y salta al final (b1:89F6)",
+  "the other treasure hunter: walks, says message 0x5B and jumps to the ending (b1:89F6)"
+ ],
+ "69": [
+  "(b0:5F17): mensaje 0x59 si el héroe está encima",
+  "(b0:5F17): message 0x59 if the hero stands on it"
+ ],
+ "6A": [
+  "(b0:5EF7): mensaje 0x5A al llegar a su X",
+  "(b0:5EF7): message 0x5A on reaching its X"
+ ],
+ "6B": [
+  "en el puente sobre el agua roja",
+  "on the bridge over the red water"
+ ],
+ "6C": [
+  "jefe (la barra BOSS más larga): el gigante del templo",
+  "boss (the longest BOSS bar): the temple giant"
+ ],
+ "6D": [
+  "vecino (b1:8A6A)",
+  "neighbour (b1:8A6A)"
+ ],
+ "6E": [
+  "vecino (b1:8A81)",
+  "neighbour (b1:8A81)"
+ ]
+}

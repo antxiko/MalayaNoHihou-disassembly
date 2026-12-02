@@ -108,7 +108,7 @@ menu_titulo:		; El titulo y su menu: START, CONTINUE o PASSWORD
 	xor a			;40bb
 	ld (0cc9fh),a		;40bc   ; 0xCC9F zona
 	call paleta_de_zona		;40bf   ; paleta_de_zona: La paleta de la zona 0xCC9F en 0xD002
-	call desaparece		;40c2   ; desaparece: Fundido a negro
+	call aparece		;40c2   ; aparece: Fundido de negro a la paleta
 	xor a			;40c5
 	ld (0cd1ah),a		;40c6
 	ld c,003h		;40c9   ; 3 opciones
@@ -147,7 +147,7 @@ partida_con_contrasena:		; La pantalla de la contrasena; si vale, la partida que
 	ld (0cd29h),a		;4116
 prepara_partida:		; El marcador, la paleta, las magias y el arma de la partida
 	call 0aaf1h		;4119   ; olvida las pantallas (b1:AAF1)
-	call aparece		;411c   ; aparece: Fundido de negro a la paleta
+	call funde_a_negro		;411c   ; funde_a_negro: Fundido de la paleta a negro
 	call borra_textos_marcador		;411f   ; borra_textos_marcador: El mensaje 0x40 en cuatro sitios del marcador
 	call pinta_marcador		;4122   ; pinta_marcador: Pinta las casillas del marcador
 	call menu_principal		;4125   ; menu_principal: Los textos del menu
@@ -360,7 +360,7 @@ DATA_vueltas:
 
 
 fin_de_vida:		; El marcador y la vuelta siguiente (0xCD38 + 1) tras perder la vida
-	call aparece		;42fd   ; aparece: Fundido de negro a la paleta
+	call funde_a_negro		;42fd   ; funde_a_negro: Fundido de la paleta a negro
 	call sin_sprites		;4300   ; sin_sprites: Borra los atributos y los copia a la VRAM
 	call borra_zona_juego		;4303   ; borra_zona_juego: Rellena con 0 las 0x90 lineas de arriba
 	ld de,00904h		;4306
@@ -378,10 +378,10 @@ fin_de_vida:		; El marcador y la vuelta siguiente (0xCD38 + 1) tras perder la vi
 	call hace_contrasena		;4326   ; hace_contrasena: Monta la contrasena de la partida
 	ld e,00bh		;4329
 	call pinta_contrasena		;432b   ; pinta_contrasena: Las 13 letras desde la fila E
-	call desaparece		;432e   ; desaparece: Fundido a negro
+	call aparece		;432e   ; aparece: Fundido de negro a la paleta
 	ld de,08068h		;4331
 	call espera_con_rotulo		;4334   ; espera_con_rotulo: Espera una tecla con el rotulo parpadeando
-	call aparece		;4337   ; aparece: Fundido de negro a la paleta
+	call funde_a_negro		;4337   ; funde_a_negro: Fundido de la paleta a negro
 	call borra_textos_marcador		;433a   ; borra_textos_marcador: El mensaje 0x40 en cuatro sitios del marcador
 	call pinta_marcador		;433d   ; pinta_marcador: Pinta las casillas del marcador
 	ld b,078h		;4340   ; 120 cuadros
@@ -468,7 +468,7 @@ L_43CA:
 	call espera_o_tecla		;43ef   ; espera_o_tecla: Espera B cuadros
 	jr c,L_43FA		;43f2
 	call 082a0h		;43f4   ; b1 baja_volumen: Baja el volumen de los tres canales un paso cada 30 cuadros hasta 8
-	call aparece_desde		;43f7   ; aparece_desde: Fundido desde la oscuridad de 0xCD04
+	call funde_a_negro_desde		;43f7   ; funde_a_negro_desde: Fundido a negro desde la oscuridad de 0xCD04
 L_43FA:
 	ld a,000h		;43fa   ; cancion 0x00
 	call pon_cancion		;43fc   ; pon_cancion: Cancion A
@@ -2037,9 +2037,9 @@ rellena_lmmv:		; LMMV (0x80): rellena con el color B un rectangulo de la pantall
 	ld a,080h		;4e95
 	jr L_4EA2		;4e97
 rellena_hmmv:		; HMMV (0xC0): rellena con el byte B; H = X, L = Y
-	ld a,0c0h		;4e99
+	ld a,0c0h		;4e99   ; HMMV
 	push hl			;4e9b
-	ld h,000h		;4e9c
+	ld h,000h		;4e9c   ; H = 0: la Y de 0xCC87 es L
 	ld (0cc87h),hl		;4e9e   ; 0xCC87 Y de origen de la orden
 	pop hl			;4ea1
 L_4EA2:
@@ -2055,7 +2055,7 @@ L_4EA2:
 	out (c),h		;4eb5
 	call L_4E43		;4eb7
 	out (c),b		;4eba   ; R#44 color = B
-	ld a,000h		;4ebc
+	ld a,000h		;4ebc   ; R#45 ARG = 0
 	out (c),a		;4ebe
 	ld a,(0cc8bh)		;4ec0   ; R#46 la orden
 	out (c),a		;4ec3
@@ -2068,17 +2068,17 @@ mueve_lineas_ymmm:		; YMMM (0xE0): B lineas enteras desde la Y = HL a la Y = DE
 	call empieza_orden		;4ecd   ; R#34
 	xor a			;4ed0
 	out (c),l		;4ed1   ; SY = HL
-	out (c),h		;4ed3
+	out (c),h		;4ed3   ; SY alta
 	out (c),a		;4ed5   ; DX = 0
 	out (c),a		;4ed7
 	out (c),e		;4ed9   ; DY = DE
-	out (c),d		;4edb
+	out (c),d		;4edb   ; DY alta
 	out (c),a		;4edd   ; NX = 0
 	out (c),a		;4edf
 	out (c),b		;4ee1   ; NY = B
 	out (c),a		;4ee3
-	out (c),a		;4ee5
-	ld a,000h		;4ee7
+	out (c),a		;4ee5   ; NY alta = 0
+	ld a,000h		;4ee7   ; R#45 ARG = 0
 	out (c),a		;4ee9
 	ld a,0e0h		;4eeb   ; R#46 = YMMM
 	out (c),a		;4eed
@@ -2086,36 +2086,36 @@ mueve_lineas_ymmm:		; YMMM (0xE0): B lineas enteras desde la Y = HL a la Y = DE
 	ei			;4ef2
 	ret			;4ef3
 copia_hmmm_sigue:		; HMMM con las Y de antes (0xCC87/0xCC89)
-	xor a			;4ef4
+	xor a			;4ef4   ; ARG 0
 	ld (0cc8ch),a		;4ef5   ; 0xCC8C ARG de la orden
-	ld a,0d0h		;4ef8
+	ld a,0d0h		;4ef8   ; HMMM
 	ld (0cc8bh),a		;4efa   ; 0xCC8B orden del VDP
 	jr L_4F3C		;4efd
 copia_lmmm_espejo:		; LMMM (0x90) de derecha a izquierda (ARG = 4: DIX)
-	ld a,004h		;4eff
+	ld a,004h		;4eff   ; ARG = 4: de derecha a izquierda
 	ld (0cc8ch),a		;4f01   ; 0xCC8C ARG de la orden
-	ld a,090h		;4f04
+	ld a,090h		;4f04   ; LMMM
 	jr L_4F2A		;4f06
 copia_lmmm_tras:		; LMMM con TIMP (0x98): el color 0 no se copia
-	xor a			;4f08
+	xor a			;4f08   ; ARG 0
 	ld (0cc8ch),a		;4f09   ; 0xCC8C ARG de la orden
-	ld a,098h		;4f0c
+	ld a,098h		;4f0c   ; LMMM con TIMP
 	jr L_4F2A		;4f0e
 copia_hmmm_misma_y:		; HMMM con la Y de origen de antes (0xCC87)
 	xor a			;4f10
 	ld (0cc8ch),a		;4f11   ; 0xCC8C ARG de la orden
-	ld a,0d0h		;4f14
+	ld a,0d0h		;4f14   ; HMMM
 	ld (0cc8bh),a		;4f16   ; 0xCC8B orden del VDP
 	jr L_4F34		;4f19
 copia_hmmm_espejo:		; HMMM (0xD0) con ARG = 4 (DIX)
-	ld a,004h		;4f1b
+	ld a,004h		;4f1b   ; ARG = 4
 	ld (0cc8ch),a		;4f1d   ; 0xCC8C ARG de la orden
-	ld a,0d0h		;4f20
+	ld a,0d0h		;4f20   ; HMMM
 	jr L_4F2A		;4f22
 copia_hmmm:		; HMMM (0xD0): de (H, L) a (D, E), del tamano de 0xCC84
-	xor a			;4f24
+	xor a			;4f24   ; ARG 0
 	ld (0cc8ch),a		;4f25   ; 0xCC8C ARG de la orden
-	ld a,0d0h		;4f28
+	ld a,0d0h		;4f28   ; HMMM
 L_4F2A:
 	ld (0cc8bh),a		;4f2a   ; la orden en 0xCC8B
 	push hl			;4f2d
@@ -2136,15 +2136,15 @@ L_4F3C:
 	call empieza_orden		;4f42   ; empieza_orden: Espera a que acabe la orden de antes y pone R#17 = A con autoincrement
 	xor a			;4f45
 	out (c),h		;4f46   ; SX = H
-	out (c),a		;4f48
+	out (c),a		;4f48   ; SX alta = 0
 	ld hl,(0cc87h)		;4f4a   ; SY
-	out (c),l		;4f4d
-	out (c),h		;4f4f
+	out (c),l		;4f4d   ; SY baja
+	out (c),h		;4f4f   ; SY alta
 	out (c),d		;4f51   ; DX = D
-	out (c),a		;4f53
+	out (c),a		;4f53   ; DX alta = 0
 	ld hl,(0cc89h)		;4f55   ; DY
-	out (c),l		;4f58
-	out (c),h		;4f5a
+	out (c),l		;4f58   ; DY baja
+	out (c),h		;4f5a   ; DY alta
 	call orden_tamano		;4f5c   ; NX, NY
 	out (c),a		;4f5f   ; R#44 = 0
 	ld a,(0cc8ch)		;4f61   ; R#45 ARG
@@ -2165,9 +2165,9 @@ L_4F73:
 	call empieza_orden		;4f78   ; desde R#32
 	xor a			;4f7b
 	out (c),h		;4f7c   ; SX = H
-	out (c),a		;4f7e
+	out (c),a		;4f7e   ; SX alta
 	out (c),l		;4f80   ; SY = 0x100 + L
-	ld a,001h		;4f82
+	ld a,001h		;4f82   ; SY alta = 1: la pagina 1
 	out (c),a		;4f84
 	xor a			;4f86
 	out (c),d		;4f87   ; DX = D
@@ -2187,8 +2187,8 @@ L_4F73:
 	ret			;4fa2
 L_4FA3:
 	push hl			;4fa3
-	ld l,e			;4fa4
-	ld h,001h		;4fa5
+	ld l,e			;4fa4   ; L = la Y
+	ld h,001h		;4fa5   ; H = 1: la Y alta (pagina 1)
 	ld (0cc87h),hl		;4fa7   ; 0xCC87 Y de origen de la orden
 	pop hl			;4faa
 	call L_4FAF		;4fab
@@ -2200,10 +2200,10 @@ L_4FAF:
 	call empieza_orden		;4fb3   ; empieza_orden: Espera a que acabe la orden de antes y pone R#17 = A con autoincrement
 	xor a			;4fb6
 	out (c),d		;4fb7   ; DX = D
-	out (c),a		;4fb9
+	out (c),a		;4fb9   ; DX alta
 	ld de,(0cc87h)		;4fbb   ; DY de 0xCC87
-	out (c),e		;4fbf
-	out (c),d		;4fc1
+	out (c),e		;4fbf   ; DY baja
+	out (c),d		;4fc1   ; DY alta
 	call orden_tamano		;4fc3   ; orden_tamano: NX/NY de la orden desde 0xCC84
 	outi		;4fc6   ; R#44: el primer byte
 	ld a,000h		;4fc8   ; R#45 = 0
@@ -2225,7 +2225,7 @@ L_4FAF:
 	ret			;4fe3
 pinta_hmmc:		; HMMC (0xF0): pinta en (D, E) los bytes de HL, del tamano de 0xCC84
 	call espera_vdp		;4fe4   ; espera_vdp: Espera a que acabe la orden del VDP en marcha
-	ld a,0f0h		;4fe7
+	ld a,0f0h		;4fe7   ; HMMC
 	ld (0cc8bh),a		;4fe9   ; 0xCC8B orden del VDP
 	push de			;4fec
 	call prepara_cmc		;4fed   ; prepara_cmc: R#36-R#43
@@ -2237,15 +2237,15 @@ pinta_hmmc:		; HMMC (0xF0): pinta en (D, E) los bytes de HL, del tamano de 0xCC8
 	ret			;4ff9
 pinta_hmmc_mascara:		; HMMC con cada byte pasado por la mascara de 0xCC90
 	call espera_vdp		;4ffa   ; espera_vdp: Espera a que acabe la orden del VDP en marcha
-	ld a,0f0h		;4ffd
+	ld a,0f0h		;4ffd   ; HMMC
 	ld (0cc8bh),a		;4fff   ; 0xCC8B orden del VDP
 	push de			;5002
 	call prepara_cmc		;5003   ; prepara_cmc: R#36-R#43
 	ld a,(0cc90h)		;5006   ; 0xCC90 color del texto
-	ld d,a			;5009
+	ld d,a			;5009   ; D = la mascara de 0xCC90
 	ld a,(hl)			;500a
 	inc hl			;500b
-	and d			;500c
+	and d			;500c   ; el primer byte con la mascara
 	out (c),a		;500d
 	dec b			;500f
 	call lanza_cmc		;5010   ; lanza_cmc: R#44 = 0, R#46 = la orden de 0xCC8B y R#17 = 44 fijo
@@ -2260,7 +2260,7 @@ L_5013:
 	ret			;501c
 pinta_lmmc_nibbles:		; LMMC con TIMP (0xB8): cada byte de HL son dos puntos (nibble alto y bajo), con la mascara de 0xCC90
 	call espera_vdp		;501d   ; espera_vdp: Espera a que acabe la orden del VDP en marcha
-	ld a,0b8h		;5020
+	ld a,0b8h		;5020   ; LMMC con TIMP
 	ld (0cc8bh),a		;5022   ; 0xCC8B orden del VDP
 	push de			;5025
 	call prepara_cmc		;5026   ; prepara_cmc: R#36-R#43
@@ -2281,7 +2281,7 @@ L_5043:
 	ei			;5044
 	ret			;5045
 nibble_alto:		; Envia el nibble alto de (HL)
-	ld a,(hl)			;5046
+	ld a,(hl)			;5046   ; el nibble alto del byte
 	rrca			;5047   ; los 4 bits altos abajo (/ 16)
 	rrca			;5048
 	rrca			;5049
@@ -2293,7 +2293,7 @@ nibble_alto:		; Envia el nibble alto de (HL)
 	ret			;5051
 nibble_bajo:		; Envia el nibble bajo de (HL) y pasa al siguiente
 	ld a,(hl)			;5052   ; el nibble bajo con la mascara
-	and 00fh		;5053
+	and 00fh		;5053   ; el nibble bajo
 	and d			;5055
 	out (c),a		;5056
 	inc hl			;5058
@@ -2306,7 +2306,7 @@ prepara_cmc:		; R#36-R#43: destino (D, E) y tamano, para HMMC/LMMC
 	inc c			;5060
 	ld a,024h		;5061   ; R#17 = 36
 	out (c),a		;5063
-	ld a,091h		;5065
+	ld a,091h		;5065   ; R#17 con el bit 7: autoincremento
 	out (c),a		;5067
 	inc c			;5069
 	inc c			;506a
@@ -2326,7 +2326,7 @@ lanza_cmc:		; R#44 = 0, R#46 = la orden de 0xCC8B y R#17 = 44 fijo: lo que siga 
 	dec c			;5082
 	ld a,0ach		;5083   ; R#17 = 0xAC: R#44 sin autoincremento
 	out (c),a		;5085
-	ld a,091h		;5087
+	ld a,091h		;5087   ; R#17 = 0xAC: R#44 fijo
 	out (c),a		;5089
 	inc c			;508b
 	inc c			;508c
@@ -2373,14 +2373,14 @@ L_50BC:
 	ld a,e			;50bc   ; primero los C sueltos
 	or a			;50bd
 	jr z,L_50C3		;50be
-	ld b,e			;50c0
+	ld b,e			;50c0   ; los C sueltos
 	otir		;50c1
 L_50C3:
 	ld a,d			;50c3   ; luego B bloques de 256
 	or a			;50c4
 	jr z,L_50CE		;50c5
 L_50C7:
-	ld b,000h		;50c7
+	ld b,000h		;50c7   ; cada bloque de 256
 	otir		;50c9
 	dec a			;50cb
 	jr nz,L_50C7		;50cc
@@ -2397,23 +2397,23 @@ rellena_vram:		; Escribe B veces A en la VRAM DE
 	call vram_escribe		;50d6   ; vram_escribe: Direccion de escritura DE
 	pop af			;50d9
 L_50DA:
-	out (c),a		;50da
+	out (c),a		;50da   ; A en la VRAM
 	djnz L_50DA		;50dc
 	ret			;50de
 lee_vram:		; Lee B bytes de la VRAM HL a la RAM de HL
 	di			;50df
 	call vram_lee		;50e0   ; vram_lee: Direccion de lectura HL
-	inir		;50e3
+	inir		;50e3   ; a la RAM de HL
 	ret			;50e5
 vram_escribe_alta:		; Direccion de escritura DE + 0x10000 (R#14 con el bit 16)
 	ld a,(00007h)		;50e6   ; el puerto de escritura del VDP (0x98)
 	ld c,a			;50e9   ; en C
 	inc c			;50ea
 	ld a,d			;50eb
-	rlca			;50ec
+	rlca			;50ec   ; A14-A15 de D
 	rlca			;50ed
 	and 003h		;50ee
-	or 004h		;50f0
+	or 004h		;50f0   ; + A16
 	out (c),a		;50f2
 	jr L_5102		;50f4
 vram_escribe:		; Direccion de escritura DE: R#14 = bits 14-15, luego los 14 bajos con el bit 6
@@ -2429,7 +2429,7 @@ L_5102:
 	ld a,08eh		;5102   ; R#14
 	out (c),a		;5104
 	ld a,d			;5106   ; 0x40: escritura
-	and 03fh		;5107
+	and 03fh		;5107   ; los 6 bits altos de la direccion
 	or 040h		;5109
 	out (c),e		;510b
 	out (c),a		;510d
@@ -2440,7 +2440,7 @@ vram_lee:		; Direccion de lectura HL
 	ld c,a			;5114   ; en C
 	inc c			;5115
 	ld a,h			;5116
-	rlca			;5117
+	rlca			;5117   ; A14-A15 de H
 	rlca			;5118
 	and 003h		;5119
 	out (c),a		;511b
@@ -2473,15 +2473,15 @@ empieza_orden:		; Espera a que acabe la orden de antes y pone R#17 = A con autoi
 espera_orden:		; Espera a que S#2 bit 0 (CE) baje
 	call estado_2		;5143   ; estado_2: R#15 = 2
 L_5146:
-	in a,(c)		;5146
-	and 001h		;5148
+	in a,(c)		;5146   ; S#2
+	and 001h		;5148   ; CE: orden en marcha
 	jr nz,L_5146		;514a
 	ret			;514c
 estado_2:		; R#15 = 2
 	ld a,(00007h)		;514d   ; el puerto de escritura del VDP (0x98)
 	ld c,a			;5150   ; en C
 	inc c			;5151
-	ld a,002h		;5152
+	ld a,002h		;5152   ; R#15 = 2: leer S#2
 	out (c),a		;5154
 	ld a,08fh		;5156
 	out (c),a		;5158
@@ -2495,7 +2495,7 @@ lee_estado_0:		; A = S#0
 	ld a,(00007h)		;5163   ; el puerto de escritura del VDP (0x98)
 	ld c,a			;5166   ; en C
 	inc c			;5167
-	ld a,000h		;5168
+	ld a,000h		;5168   ; R#15 = 0: leer S#0
 	out (c),a		;516a
 	ld a,08fh		;516c
 	out (c),a		;516e
@@ -2512,7 +2512,7 @@ L_5175:
 	ld b,a			;517b
 	call estado_0		;517c   ; estado_0: R#15 = 0
 	ei			;517f
-	bit 0,b		;5180
+	bit 0,b		;5180   ; orden en marcha?
 	jr nz,L_5175		;5182
 	pop bc			;5184
 	pop af			;5185
@@ -3182,7 +3182,7 @@ entra_en_pantalla:		; Monta la pantalla de 0xCC8E: casillas, paleta si cambia la
 L_55E1:
 	ld a,c			;55e1
 	cp 0ffh		;55e2
-	call nz,aparece_desde		;55e4   ; zona nueva: funde y pone su paleta
+	call nz,funde_a_negro_desde		;55e4   ; zona nueva: funde y pone su paleta
 	call empieza_fundido		;55e7   ; empieza_fundido: Fundido de entrada
 	jr L_55EF		;55ea
 L_55EC:
@@ -3699,10 +3699,10 @@ L_5921:
 	ld a,007h		;592a
 	ld (0cd04h),a		;592c   ; 0xCD04 oscuridad
 	ret			;592f
-aparece:		; Fundido de negro a la paleta (8 pasos, uno cada 2 cuadros)
+funde_a_negro:		; Fundido de la paleta a negro: oscuridad de 0 a 7 (un paso cada 2 cuadros)
 	xor a			;5930
 	ld (0cd04h),a		;5931   ; 0xCD04 oscuridad
-aparece_desde:		; Fundido desde la oscuridad de 0xCD04
+funde_a_negro_desde:		; Fundido a negro desde la oscuridad de 0xCD04
 	ld a,(0cd04h)		;5934   ; 0xCD04 oscuridad
 	and 007h		;5937
 	ld (0cd04h),a		;5939   ; 0xCD04 oscuridad
@@ -3716,7 +3716,7 @@ L_593C:
 	cp 008h		;594a
 	jr c,L_593C		;594c
 	ret			;594e
-desaparece:		; Fundido a negro (8 pasos)
+aparece:		; Fundido de negro a la paleta: oscuridad de 7 a 0
 	ld a,007h		;594f
 	ld (0cd04h),a		;5951   ; 0xCD04 oscuridad
 L_5954:
@@ -5036,7 +5036,7 @@ DATA_desc_62A4:
 ; ======================================================================
 
 
-objeto_62AD:		; Vecino con mensaje 5 o 7 (0xCCF8); tras el 7, 0xCD65 = 2
+jefe_del_pueblo:		; El jefe del pueblo (tipo 0x24): la primera vez el mensaje 5 y da la espada magica (0xCCF8 = 0xFF); despues el 7
 	ld a,001h		;62ad
 	ld (0cd65h),a		;62af
 	ld a,(0ccf8h)		;62b2   ; 0xCCF8 arma
@@ -8482,11 +8482,11 @@ L_7A21:
 ; ===== El final =====
 ; ----------------------------------------------------------------------
 final:		; El final: el dibujo de b7:9000, el texto de b7:A600 (en 0xDB4B) con la cancion 9 y las escenas, y se queda ahi
-	ld hl,07ca5h		;7a25   ; la lista de colores del color 9 (b0:7CA5) cada 5 cuadros
+	ld hl,07ca5h		;7a25   ; la lista de colores del color 9 (b0:7CA5) cada 5 cuadros; funde a negro
 	ld (0cd3dh),hl		;7a28
 	ld a,005h		;7a2b
 	ld (0cd3fh),a		;7a2d
-	call aparece		;7a30   ; aparece: Fundido de negro a la paleta
+	call funde_a_negro		;7a30   ; funde_a_negro: Fundido de la paleta a negro
 	ld a,007h		;7a33
 	call pon_banco		;7a35   ; banco 7 en 0x8000
 	ld hl,0a600h		;7a38   ; el texto del final a 0xDB4B
@@ -8509,7 +8509,7 @@ final:		; El final: el dibujo de b7:9000, el texto de b7:A600 (en 0xDB4B) con la
 	ld h,000h		;7a69
 	ld d,000h		;7a6b
 	call copia_hmmm_sigue		;7a6d   ; copia_hmmm_sigue: HMMM con las Y de antes
-	call desaparece		;7a70   ; desaparece: Fundido a negro
+	call aparece		;7a70   ; aparece: Fundido de negro a la paleta
 	ld a,0ffh		;7a73   ; algo en la interrupcion (b0:7C72)
 	ld (0cd3ch),a		;7a75
 	ld a,009h		;7a78   ; cancion 0x09
@@ -9021,7 +9021,7 @@ L_7E5E:
 	dec (hl)			;7e75
 	ld l,04ch		;7e76
 	jr nz,L_7E3B		;7e78
-	call aparece		;7e7a   ; aparece: Fundido de negro a la paleta
+	call funde_a_negro		;7e7a   ; funde_a_negro: Fundido de la paleta a negro
 	scf			;7e7d   ; acarreo: si
 	ret			;7e7e
 L_7E7F:

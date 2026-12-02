@@ -44,6 +44,14 @@ class Malaya(Partida):
             return                                  # escribir en la ROM no hace nada
         self.mem[d] = v
 
+    def bios(self, pc):
+        """CHGMOD tambien borra la pantalla con el color de fondo (BAKCLR, 0xF3EA), como la BIOS de verdad: el
+        juego lo pone a 1 antes (b0:403A) y en openMSX las lineas que nunca pinta quedan con 0x11."""
+        if pc == 0x005F:
+            c = self.mem[0xF3EA] & 15
+            self.vdp.vram[0:212 * 128] = bytes([c * 17]) * (212 * 128)
+        super().bios(pc)
+
     @staticmethod
     def banco16(k):
         b, pc = k

@@ -401,9 +401,9 @@ L 0x58E6 siguiente_nibble El siguiente nibble de HL (alto, luego bajo; C bit 0 d
 L 0x58FA paleta_sin_fundido Pone la paleta sin oscurecer (si no esta fundiendo)
 L 0x5908 empieza_fundido Fundido de entrada: oscuridad 7 y cuenta 0xFF
 L 0x591B paleta_negra Los 16 colores a negro
-L 0x5930 aparece Fundido de negro a la paleta (8 pasos, uno cada 2 cuadros)
-L 0x5934 aparece_desde Fundido desde la oscuridad de 0xCD04
-L 0x594F desaparece Fundido a negro (8 pasos)
+L 0x5930 funde_a_negro Fundido de la paleta a negro: oscuridad de 0 a 7 (un paso cada 2 cuadros)
+L 0x5934 funde_a_negro_desde Fundido a negro desde la oscuridad de 0xCD04
+L 0x594F aparece Fundido de negro a la paleta: oscuridad de 7 a 0
 L 0x5965 sigue_fundido Un paso del fundido de entrada (cada 4 cuadros)
 L 0x598A paleta_12 Los 12 primeros colores con la oscuridad de 0xCD04
 L 0x598E paleta_16 Los 16 colores de 0xD002 con la oscuridad de 0xCD04
@@ -538,7 +538,7 @@ L 0x6281 objeto_paseante Anda en X, se borra al salir; habla si se le habla
 L 0x6288 paseante_anda Paso en X, se borra fuera, anima y sprites
 L 0x629B objeto_629B Crea el objeto de b0:62A4
 D 0x62A4 0x62AD desc_62A4 Descriptor de objeto
-L 0x62AD objeto_62AD Vecino con mensaje 5 o 7 (0xCCF8); tras el 7, 0xCD65 = 2
+L 0x62AD jefe_del_pueblo El jefe del pueblo (tipo 0x24): la primera vez el mensaje 5 y da la espada magica (0xCCF8 = 0xFF); despues el 7
 L 0x62D4 objeto_62D4 Vecino con mensaje 0x15 o 0x1A (segun 0xCD04)
 L 0x6300 vecino Cara al protagonista, dibujo, sprites y su mensaje (+10) si se le habla; CF si hablo
 L 0x6309 habla_si_toca Si se le habla, su mensaje (+10) y CF
@@ -1228,7 +1228,7 @@ C 0x5DC0 sus atributos en la RAM
 C 0x5DCA los patrones del juego de dibujos
 C 0x5DCF su primer patron
 C 0x5DDD los colores
-C 0x7A25 la lista de colores del color 9 (b0:7CA5) cada 5 cuadros
+C 0x7A25 la lista de colores del color 9 (b0:7CA5) cada 5 cuadros; funde a negro
 C 0x7A51 el dibujo de b7:9000
 C 0x7A54 el marco
 C 0x7A57 copia la pantalla a la pagina 1 (0x100)
@@ -1693,6 +1693,67 @@ D 0x4408 0x440B colores_vidas Los colores (nibbles) que pone b0:43A9 al acabar l
 D 0x4CC1 0x4CC3 salto_4CC1 `ld a,0`: los dos bytes que salta el `jr` de b0:4CBF; no se ejecutan
 D 0x51E4 0x51E6 salto_51E4 Los dos bytes que salta el `jr` de b0:51E2; no se ejecutan
 D 0x7A0B 0x7A17 teclas_sin_uso Tres entradas de teclas (fila y mascara, `jr` a b0:7A17) que nadie llama
+D 0x8000 0x8700 posturas_derecha Las 14 posturas del protagonista mirando a la derecha: 4 patrones (128 bytes) cada una; van a la VRAM 0x14000 (linea 0x280 + postura) y b0:6C57 las copia con YMMM
+D 0x8700 0x8780 ceros_8700 128 bytes a cero entre las posturas y las canciones
+D 0x8780 0x9000 canciones Las 11 canciones (tabla de 6 bytes y pistas); b0:4472 las copia a 0xC000; tools/formatos.py las recorre
+D 0x9000 0x9700 posturas_izquierda Las 14 posturas mirando a la izquierda (linea 0x2A0 + postura)
+D 0x9700 0x9800 ceros_9700 256 bytes a cero
+D 0x9800 0xA000 colores_sprites Los colores de linea de 128 sprites (16 bytes cada uno); b0:425F los copia a 0xDB4B
+D 0xA000 0xC000 fuente La fuente: 256 letras de 8 x 8 a 4 bits (32 bytes). 0x00-0x7F las letras del texto (0x40-0x7F hiragana), 0x80-0xFF las piezas de dibujo (marcador, iconos, cifras grandes)
+F 0x8000 16
+C 0x4E99 HMMV
+C 0x4E9C H = 0: la Y de 0xCC87 es L
+C 0x4EBC R#45 ARG = 0
+C 0x4ED3 SY alta
+C 0x4EDB DY alta
+C 0x4EE5 NY alta = 0
+C 0x4EE7 R#45 ARG = 0
+C 0x4EF4 ARG 0
+C 0x4EF8 HMMM
+C 0x4EFF ARG = 4: de derecha a izquierda
+C 0x4F04 LMMM
+C 0x4F08 ARG 0
+C 0x4F0C LMMM con TIMP
+C 0x4F14 HMMM
+C 0x4F1B ARG = 4
+C 0x4F20 HMMM
+C 0x4F24 ARG 0
+C 0x4F28 HMMM
+C 0x4F48 SX alta = 0
+C 0x4F4D SY baja
+C 0x4F4F SY alta
+C 0x4F53 DX alta = 0
+C 0x4F58 DY baja
+C 0x4F5A DY alta
+C 0x4F7E SX alta
+C 0x4F82 SY alta = 1: la pagina 1
+C 0x4FA4 L = la Y
+C 0x4FA5 H = 1: la Y alta (pagina 1)
+C 0x4FB9 DX alta
+C 0x4FBF DY baja
+C 0x4FC1 DY alta
+C 0x4FE7 HMMC
+C 0x4FFD HMMC
+C 0x5009 D = la mascara de 0xCC90
+C 0x500C el primer byte con la mascara
+C 0x5020 LMMC con TIMP
+C 0x5046 el nibble alto del byte
+C 0x5053 el nibble bajo
+C 0x5065 R#17 con el bit 7: autoincremento
+C 0x5087 R#17 = 0xAC: R#44 fijo
+C 0x50C0 los C sueltos
+C 0x50C7 cada bloque de 256
+C 0x50DA A en la VRAM
+C 0x50E3 a la RAM de HL
+C 0x50EC A14-A15 de D
+C 0x50F0 + A16
+C 0x5107 los 6 bits altos de la direccion
+C 0x5117 A14-A15 de H
+C 0x5146 S#2
+C 0x5148 CE: orden en marcha
+C 0x5152 R#15 = 2: leer S#2
+C 0x5168 R#15 = 0: leer S#0
+C 0x5180 orden en marcha?
 # --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
 C 0x4004 pon_casa: Banco 1, el de las rutinas de los objetos
 C 0x4007 muestra_pagina_0: Ensena la pagina 0
@@ -1740,7 +1801,7 @@ C 0x40b6 mensaje 0x45
 C 0x40b8 mensaje: Escribe el mensaje L en DE
 C 0x40bc 0xCC9F zona
 C 0x40bf paleta_de_zona: La paleta de la zona 0xCC9F en 0xD002
-C 0x40c2 desaparece: Fundido a negro
+C 0x40c2 aparece: Fundido de negro a la paleta
 C 0x40d2 menu_con_salida: Menu
 C 0x40d5 pon_casa: Banco 1, el de las rutinas de los objetos
 C 0x40e5 b1 vidas_iniciales: 2 vidas y la magia inicial
@@ -1753,7 +1814,7 @@ C 0x4102 b1 partida_nueva: Todo a cero
 C 0x4105 lee_contrasena: Reparte los bits de la contrasena por las variables de la partida
 C 0x4108 0xCD38 vuelta actual
 C 0x410b punto_de_vuelta: La vuelta
-C 0x411c aparece: Fundido de negro a la paleta
+C 0x411c funde_a_negro: Fundido de la paleta a negro
 C 0x411f borra_textos_marcador: El mensaje 0x40 en cuatro sitios del marcador
 C 0x4122 pinta_marcador: Pinta las casillas del marcador
 C 0x4125 menu_principal: Los textos del menu
@@ -1858,7 +1919,7 @@ C 0x42de 0xCD1D vuelta
 C 0x42e2 DE = A
 C 0x42e9 DE = la palabra de (HL)
 C 0x42ec 0xCD1B entrada del mapa de la vuelta
-C 0x42fd aparece: Fundido de negro a la paleta
+C 0x42fd funde_a_negro: Fundido de la paleta a negro
 C 0x4300 sin_sprites: Borra los atributos y los copia a la VRAM
 C 0x4303 borra_zona_juego: Rellena con 0 las 0x90 lineas de arriba
 C 0x4309 mensaje_3e_y_numero: El mensaje 0x3E en DE y el numero de 0xCD38 al lado
@@ -1873,9 +1934,9 @@ C 0x4321 mensaje 0x3C
 C 0x4323 mensaje: Escribe el mensaje L en DE
 C 0x4326 hace_contrasena: Monta la contrasena de la partida
 C 0x432b pinta_contrasena: Las 13 letras desde la fila E
-C 0x432e desaparece: Fundido a negro
+C 0x432e aparece: Fundido de negro a la paleta
 C 0x4334 espera_con_rotulo: Espera una tecla con el rotulo parpadeando
-C 0x4337 aparece: Fundido de negro a la paleta
+C 0x4337 funde_a_negro: Fundido de la paleta a negro
 C 0x433a borra_textos_marcador: El mensaje 0x40 en cuatro sitios del marcador
 C 0x433d pinta_marcador: Pinta las casillas del marcador
 C 0x4340 120 cuadros
@@ -1920,7 +1981,7 @@ C 0x43e8 espera_o_tecla: Espera B cuadros
 C 0x43ed 180 cuadros
 C 0x43ef espera_o_tecla: Espera B cuadros
 C 0x43f4 b1 baja_volumen: Baja el volumen de los tres canales un paso cada 30 cuadros hasta 8
-C 0x43f7 aparece_desde: Fundido desde la oscuridad de 0xCD04
+C 0x43f7 funde_a_negro_desde: Fundido a negro desde la oscuridad de 0xCD04
 C 0x43fa cancion 0x00
 C 0x43fc pon_cancion: Cancion A
 C 0x43ff esconde_sprites: Los 32 sprites de 0xCD80 con Y = 0xEF
@@ -3423,7 +3484,7 @@ C 0x79df tecla_graph: Fila 6 bit 2
 C 0x79e3 tecla_salto: Boton 1 de la palanca, SHIFT o espacio
 C 0x79e8 tecla_accion: Boton 2 de la palanca, Z o N
 C 0x7a23 acarreo: si
-C 0x7a30 aparece: Fundido de negro a la paleta
+C 0x7a30 funde_a_negro: Fundido de la paleta a negro
 C 0x7a35 banco 7 en 0x8000
 C 0x7a43 sin_sprites: Borra los atributos y los copia a la VRAM
 C 0x7a46 borra_pantalla: Rellena con 0 las 0xBF lineas
@@ -3433,7 +3494,7 @@ C 0x7a5a 0xCC84 tamano de la orden del VDP
 C 0x7a60 0xCC87 Y de origen de la orden
 C 0x7a66 0xCC89 Y de destino de la orden
 C 0x7a6d copia_hmmm_sigue: HMMM con las Y de antes
-C 0x7a70 desaparece: Fundido a negro
+C 0x7a70 aparece: Fundido de negro a la paleta
 C 0x7a78 cancion 0x09
 C 0x7a7a pon_cancion: Cancion A
 C 0x7a8a borra_franja: Rellena con 0 la franja de abajo
@@ -3539,7 +3600,7 @@ C 0x7e64 mensaje 0x4D
 C 0x7e66 mensaje: Escribe el mensaje L en DE
 C 0x7e6c espera_con_rotulo: Espera una tecla con el rotulo parpadeando
 C 0x7e6f cifra_contrasena: Pasa los 13 valores de 0xCD53 a letras
-C 0x7e7a aparece: Fundido de negro a la paleta
+C 0x7e7a funde_a_negro: Fundido de la paleta a negro
 C 0x7e7d acarreo: si
 C 0x7e90 pon_cancion: Cancion A
 C 0x7e9b 0xCD53 contrasena

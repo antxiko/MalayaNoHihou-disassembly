@@ -365,7 +365,7 @@ L_8271:
 	call 044c8h		;8294   ; espera_o_tecla: Espera B cuadros
 	jr c,L_829F		;8297
 	call baja_volumen		;8299   ; baja_volumen: Baja el volumen de los tres canales un paso cada 30 cuadros hasta 8
-	call 05934h		;829c   ; aparece_desde: Fundido desde la oscuridad de 0xCD04
+	call 05934h		;829c   ; funde_a_negro_desde: Fundido a negro desde la oscuridad de 0xCD04
 L_829F:
 	ret			;829f
 baja_volumen:		; Baja el volumen de los tres canales un paso cada 30 cuadros hasta 8

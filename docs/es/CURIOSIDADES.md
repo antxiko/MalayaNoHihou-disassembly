@@ -1,0 +1,29 @@
+# Curiosidades
+
+## Una firma escondida
+
+Justo antes del mundo, en b1:AC2C, hay 19 bytes que nadie lee: <code>*ﾖｼﾀﾞ ﾏﾘｺ*No.43363*</code>, &laquo;Yoshida Mariko&raquo; en katakana de media anchura y un n&uacute;mero. Ese nombre no sale en los cr&eacute;ditos del final.
+
+## Erratas en la ROM
+
+&laquo;てにいれ<b>なけば</b>&raquo; por なければ (mensaje 0x14); &laquo;まいど ありがとう <b>こざいます</b>&raquo;, sin el tenten de ございます (0x30 y 0x34); y &laquo;10ゴ<b>-</b>ルド&raquo;, con un guion donde va ー (0x24), que en el mensaje 0x28 s&iacute; est&aacute; bien.
+
+## Cabeceras del editor
+
+Las pantallas comprimidas empiezan con 4 bytes que el juego no lee: b6:8000 dice 370 pantallas que acaban en 0xBFF8 (y es exacto); b7:B600 dice 48 que acaban en 0x89A1: su final si empezaran en 0x8004, as&iacute; que se montaron en otra direcci&oacute;n. Detr&aacute;s de ese final quedan 95 bytes de pantallas viejas (b7:BFA1).
+
+## Restos de otra versi&oacute;n
+
+Hay c&oacute;digo detr&aacute;s de condiciones que nunca cambian: <code>ld a,1 / or a</code> y un salto que nunca se toma (b0:4215) protege una salida que devuelve la m&aacute;quina a la BIOS y salta a 0xC003 (b0:4004); dos rutinas que copiar&iacute;an 0x1900 bytes entre 0xC000 y la p&aacute;gina 0 con la RAM puesta en lugar de la BIOS (b0:451A, 452B) salen nada m&aacute;s entrar. Huele a una versi&oacute;n que guardaba o cargaba algo, compilada con banderas fijas.
+
+## 1988, no 1989
+
+TOSEC fecha el cartucho en 1989, pero el propio juego dice &laquo;(C) 1988 PONY CANYON INC.&raquo; en el t&iacute;tulo y en los cr&eacute;ditos.
+
+## 29 pantallas que no se pueden montar
+
+29 de las 508 entradas del mundo llevan objetos de tipos mayores que 0x6E, fuera de la tabla de 111 rutinas (b0:5E18): la rutina de esos tipos ser&iacute;a cualquier cosa. En nuestro emulador, al entrar en varias de ellas el juego se cuelga; por eso los tipos 0x16 y 0x21, que solo salen en esas entradas, no tienen GIF en Los enemigos. En el mapa salen con su fondo.
+
+## El katakana que no est&aacute;
+
+La orden 0xF7 del texto cambia a katakana sumando 0x60 a la letra (b0:54CA), pero ah&iacute; la fuente no tiene katakana: tiene piezas de dibujo (el marco del marcador, iconos, cifras grandes y la palabra ネックレス, &laquo;collar&raquo;, que sale en el final). Ning&uacute;n mensaje usa 0xF7.

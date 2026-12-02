@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Las imagenes de la web, pintadas EJECUTANDO el cartucho en tools/malaya_run.py: nada se dibuja a mano.
 
-  pantallas   cada entrada del mundo montada con la rutina del juego (b0:55C4: casillas, paleta de su zona,
-              objetos) y fotografiada del V9938: work/pantallas/NNN.png (256 x 144, la zona de juego)
+  pantallas   el fondo de cada entrada del mundo montado con las rutinas del juego (b0:5730 descomprime,
+              b0:5688 pinta las 144 casillas, b0:5886 pone la paleta de su zona) y fotografiado del V9938:
+              work/pantallas/NNN.png (256 x 144, la zona de juego). Sin los objetos: 29 entradas llevan tipos
+              fuera de la tabla de b0:5E18 (mayores que 0x6E) y su rutina seria cualquier cosa.
   mapa        el mosaico de las 508 entradas, 10 por fila como las recorre el juego (b0:5627): work/mapa.png
 
 Uso:  imagenes.py pantallas | mapa
@@ -33,8 +35,10 @@ def pantallas():
         g.mem[0xCC8E] = e["dir"] & 255
         g.mem[0xCC8F] = e["dir"] >> 8
         try:
-            g.rutina_con_cuadros(0x55C4)
-            g.rutina_con_cuadros(0x594F)                        # aparece: la paleta sin oscuridad
+            g.rutina_con_cuadros(0x5730)
+            g.rutina_con_cuadros(0x5688)
+            g.mem[0xCD04] = 0                       # sin oscuridad
+            g.rutina_con_cuadros(0x5886)
         except Exception as ex:                    # noqa: BLE001
             print("b1:%04X %s" % (e["dir"], ex))
             continue
