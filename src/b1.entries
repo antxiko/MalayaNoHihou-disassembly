@@ -1,0 +1,5 @@
+# Rutinas que nadie llama (mismo barrido que en b0.entries).
+0x8576  # busca un objeto libre (bit 7 de +0 a cero) entre los 12 de 0xD25B; CF si no hay
+0x8606  # compara la X del protagonista (CCA2) con la del objeto y su sentido (+8 bit 7)
+0x865C  # suma a la X (ix+2) lo que da b1:8678, con signo segun +9 bit 7
+0xA913

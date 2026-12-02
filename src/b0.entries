@@ -1,0 +1,19 @@
+0x4026  # INIT de la cabecera AB (bytes 2-3 de la ROM)
+0x44FE  # la interrupcion: b0:44D7 pone jp 44FE en H.KEYI (0xFD9A)
+# Rutinas que nadie llama: ni call ni jp ni palabra con su direccion en los 128 KB (barrido de bytes; la unica
+# coincidencia en codigo, b0:6348 para 4F10, es un operando de `add a,10h`) y ninguna corre en la partida medida
+# (work/cob.py: titulo, intro y 1800 cuadros jugando). Se siembran para que se lean como lo que son.
+0x4D98  # pone IY = 4DE8 y salta dentro de la rutina de detras
+0x4EFF  # entradas del mismo cierre que b0:4F10 con otros valores para CC8C/CC8B
+0x4F08
+0x4F10
+0x4F73  # orden del VDP con R32-R46 escritos uno a uno (out (c))
+0x4FA3
+0x5098  # escribe B bytes en la VRAM (otir) tras poner la direccion
+0x50DF  # lee B bytes de la VRAM (inir) tras poner la direccion
+0x53EC
+0x5506
+0x5DA7  # pone CCF6 a 1 (5DAB: a 0)
+0x5DAB
+0x796E  # espera a que b0:797C de distinto de cero
+0x7975  # espera a que b0:7996 de distinto de cero
