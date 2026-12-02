@@ -1,0 +1,5 @@
+D 0x8000 0x8004 cabecera_pantallas Cabecera del editor que el juego no lee: 0x0172 = 370 pantallas y 0xBFF8 su final
+D 0x8004 0xBFF8 pantallas_mapas_0_1 Las 370 pantallas comprimidas de los mapas 0 y 1 (b0:579F; tools/formatos.py las descomprime igual que el juego)
+D 0xBFF8 0xC000 relleno_b6 Relleno
+F 0x8000 4
+F 0x8004 16

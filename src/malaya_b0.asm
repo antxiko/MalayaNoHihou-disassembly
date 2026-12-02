@@ -2654,7 +2654,7 @@ L_5226:
 	cp 0f5h		;5263   ; 0xF5: vuelve al cursor guardado
 	jp z,texto_vuelve_cursor		;5265   ; texto_vuelve_cursor: 0xF5
 	cp 0f3h		;5268   ; 0xF3: letras con sombra
-	jp z,texto_sombra		;526a
+	jp z,texto_sombra		;526a   ; texto_sombra: 0xF3
 	cp 0f2h		;526d   ; 0xF2 n: velocidad
 	jp z,texto_velocidad		;526f   ; texto_velocidad: 0xF2 n
 	cp 0f1h		;5272   ; 0xF1: con o sin ruido de maquina

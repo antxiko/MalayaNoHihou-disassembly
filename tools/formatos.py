@@ -191,61 +191,62 @@ def _palabra_ram(copia, d):
     return _byte_ram(copia, d) | _byte_ram(copia, d + 1) << 8
 
 
-def lee_pista(copia, ini, usados):
+def lee_pista(copia, ini, usados, en_sub=False, vistos=None):
     """Recorre una pista desde ini (RAM) como b0:4701-487C; apunta en usados {direccion RAM: que es}. Devuelve las
-    envolventes y secuencias de ruido que nombra."""
+    envolventes y secuencias de ruido que nombra. 0xEC solo vuelve dentro de una subrutina (b0:47DE: fuera no hace
+    nada) y una 0xFF dentro de una subrutina se salta (b0:47C1)."""
     env = set()
-    pila = []
-    pendientes = [ini]
-    vistos = set()
-    while pendientes:
-        d = pendientes.pop()
-        while True:
-            if d in vistos:
-                break
-            vistos.add(d)
-            x = _byte_ram(copia, d)
-            usados[d] = "pista"
-            if x >= 0xEC:
-                o = 0x100 - x
-                if o == 0x14:                           # 0xEC: vuelve de la subrutina
-                    break
-                if o == 1:                              # 0xFF nn: subrutina
-                    w = _palabra_ram(copia, d + 1)
-                    usados[d + 1] = usados[d + 2] = "pista"
-                    pendientes.append(w)
-                    d += 3
-                    continue
-                if o == 2:                              # 0xFE n nn: repite
-                    usados[d + 1] = usados[d + 2] = usados[d + 3] = "pista"
-                    pendientes.append(_palabra_ram(copia, d + 2))
-                    d += 4
-                    continue
-                if o in (3, 4, 7):                      # envolventes y ruido
-                    w = _palabra_ram(copia, d + 1)
-                    usados[d + 1] = usados[d + 2] = "pista"
-                    env.add(({3: "volumen", 4: "tono", 7: "ruido"}[o], w))
-                    d += 3
-                    continue
-                if o in (5, 6, 9):                      # duracion, tempo, atenuacion
-                    usados[d + 1] = "pista"
-                    d += 2
-                    continue
-                if o in (8, 10, 11):
-                    d += 1
-                    continue
-                break                                   # 0xED-0xF4: fin de la pista
-            # una nota: con bit 7 la duracion por defecto; si no, 1 o 2 bytes de duracion
-            if x & 0x80:
+    vistos = set() if vistos is None else vistos
+    d = ini
+    while (d, en_sub) not in vistos:
+        vistos.add((d, en_sub))
+        x = _byte_ram(copia, d)
+        usados[d] = "pista"
+        if x >= 0xEC:
+            o = 0x100 - x
+            if o == 0x14:                               # 0xEC: vuelve (solo en una subrutina)
+                if en_sub:
+                    return env
                 d += 1
                 continue
-            dur = _byte_ram(copia, d + 1)
-            usados[d + 1] = "pista"
-            if dur & 0x80:
-                usados[d + 2] = "pista"
+            if o == 1:                                  # 0xFF nn: subrutina
+                usados[d + 1] = usados[d + 2] = "pista"
+                if not en_sub:
+                    env |= lee_pista(copia, _palabra_ram(copia, d + 1), usados, True, vistos)
                 d += 3
-            else:
+                continue
+            if o == 2:                                  # 0xFE n nn: repite n veces; n = 0, salto para siempre
+                usados[d + 1] = usados[d + 2] = usados[d + 3] = "pista"
+                w = _palabra_ram(copia, d + 2)
+                if _byte_ram(copia, d + 1) == 0:
+                    d = w
+                    continue
+                env |= lee_pista(copia, w, usados, en_sub, vistos)
+                d += 4
+                continue
+            if o in (3, 4, 7):                          # envolventes y ruido
+                usados[d + 1] = usados[d + 2] = "pista"
+                env.add(({3: "volumen", 4: "tono", 7: "ruido"}[o], _palabra_ram(copia, d + 1)))
+                d += 3
+                continue
+            if o in (5, 6, 9):                          # duracion, tempo, atenuacion
+                usados[d + 1] = "pista"
                 d += 2
+                continue
+            if o in (8, 10, 11):
+                d += 1
+                continue
+            return env                                  # 0xED-0xF4: fin de la pista
+        if x & 0x80:                                    # nota con la duracion por defecto
+            d += 1
+            continue
+        dur = _byte_ram(copia, d + 1)
+        usados[d + 1] = "pista"
+        if dur & 0x80:
+            usados[d + 2] = "pista"
+            d += 3
+        else:
+            d += 2
     return env
 
 

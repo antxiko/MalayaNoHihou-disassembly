@@ -3438,8 +3438,10 @@ L_983C:
 	ret			;984c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x984d..0x9851  (4 bytes)
-DATA_984D:
+; DATOS entrada_sin_uso: `ld c,65h / jr` que nadie llama: otra entrada de
+;   b1:9853
+;   0x984d..0x9851  (4 bytes)
+DATA_entrada_sin_uso:
 	defb 00eh,065h,018h,002h	; 984d
 
 ; ======================================================================

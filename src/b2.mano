@@ -1,0 +1,3 @@
+D 0x8000 0xA000 casillas_juego_0 Las 64 casillas del juego 0: 16 x 16 a 4 bits, 128 bytes cada una (b0:5709 con el juego en 0xCC9E)
+D 0xA000 0xC000 casillas_juego_1 Las 64 casillas del juego 1 (tambien el marcador, b0:5F36)
+F 0x8000 16

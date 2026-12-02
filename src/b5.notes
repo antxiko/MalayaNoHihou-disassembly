@@ -1,1 +1,9 @@
+D 0x8000 0x8700 posturas_derecha Las 14 posturas del protagonista mirando a la derecha: 4 patrones (128 bytes) cada una; van a la VRAM 0x14000 (linea 0x280 + postura) y b0:6C57 las copia con YMMM
+D 0x8700 0x8780 ceros_8700 128 bytes a cero entre las posturas y las canciones
+D 0x8780 0x9000 canciones Las 11 canciones (tabla de 6 bytes y pistas); b0:4472 las copia a 0xC000; tools/formatos.py las recorre
+D 0x9000 0x9700 posturas_izquierda Las 14 posturas mirando a la izquierda (linea 0x2A0 + postura)
+D 0x9700 0x9800 ceros_9700 256 bytes a cero
+D 0x9800 0xA000 colores_sprites Los colores de linea de 128 sprites (16 bytes cada uno); b0:425F los copia a 0xDB4B
+D 0xA000 0xC000 fuente La fuente: 256 letras de 8 x 8 a 4 bits (32 bytes). 0x00-0x7F las letras del texto (0x40-0x7F hiragana), 0x80-0xFF las piezas de dibujo (marcador, iconos, cifras grandes)
+F 0x8000 16
 # --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

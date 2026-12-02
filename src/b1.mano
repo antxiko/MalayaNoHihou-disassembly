@@ -484,3 +484,4 @@ D 0x9A9D 0x9AA3 restos_9A9D 6 bytes que nadie lee: ni `ld` ni palabra en la ROM 
 D 0xAC2C 0xAC3F firma Una firma en katakana de media anchura: "*ﾖｼﾀﾞ ﾏﾘｺ*No.43363*" (Yoshida Mariko); nadie la lee
 D 0xAC3F 0xBEE3 mundo El mundo: 508 entradas (separador 0xF0-0xFE con el mapa, pantalla y sus objetos); tools/formatos.py lo recorre entero
 F 0xAC2C 19
+D 0x984D 0x9851 entrada_sin_uso `ld c,65h / jr` que nadie llama: otra entrada de b1:9853

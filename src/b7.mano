@@ -1,0 +1,16 @@
+D 0x8000 0x8FC8 rotulo_titulo El rotulo del titulo: 40 lineas de 202 puntos a 4 bits (101 bytes), pintadas con HMMC por b0:4C93
+D 0x8FC8 0x9000 restos_8FC8 56 bytes detras del rotulo que nadie lee (b0:4C93 pinta 40 x 101)
+D 0x9000 0x9F00 dibujo_final El dibujo del final: 80 lineas de 96 puntos (48 bytes), pintadas por b0:4C87
+D 0x9F00 0xA300 efectos Los 25 efectos de sonido (tabla de palabras y pistas); b0:4472 los copia a 0xC880
+D 0xA300 0xA400 choque_por_juego El byte de choque de cada casilla de los 4 juegos (64 cada uno; b0:5761)
+D 0xA400 0xA5F8 paletas Las 42 paletas de zona: 8 colores x 3 componentes a 4 bits (12 bytes; b0:5891)
+D 0xA5F8 0xA600 restos_A5F8 8 bytes detras de la paleta 42 que nadie lee
+D 0xA600 0xA880 texto_final El texto del final (b0:7A25), en dos partes acabadas en 0xEF (b7:A733 y A87F)
+D 0xA880 0xB5FF mensajes Los 92 mensajes (0x00-0x5B) acabados en 0 (b0:6358; tools/textos.py los decodifica)
+D 0xB5FF 0xB600 byte_suelto Un byte (0x98) detras del ultimo mensaje que nadie lee
+D 0xB600 0xB604 cabecera_pantallas_2 Cabecera del editor que el juego no lee: 0x0030 = 48 pantallas, fin 0x89A1 (contado desde 0x8004)
+D 0xB604 0xBFA1 pantallas_mapas_2 Las 48 pantallas comprimidas de los mapas 2 en adelante (b0:5730)
+D 0xBFA1 0xC000 restos_BFA1 95 bytes de pantallas viejas detras del final que dice la cabecera; nadie los lee
+F 0x8000 16
+F 0xA400 12
+F 0xA300 16

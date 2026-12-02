@@ -1,0 +1,5 @@
+D 0x8000 0x9000 patrones_0_7F Los patrones de sprite 0x00-0x7F (16 x 16, 32 bytes; b0:4BDC). Todo el banco va tambien a la VRAM 0x10000 al arrancar (b0:4619)
+D 0x9000 0xA000 patrones_80_juego_0 Los patrones 0x80-0xFF del juego 0 (0xCD1F = 0)
+D 0xA000 0xB000 patrones_80_juego_1 Los patrones 0x80-0xFF del juego 1 (0xCD1F = 1)
+D 0xB000 0xC000 patrones_80_juego_2 Los patrones 0x80-0xFF del juego 2 (0xCD1F = 2)
+F 0x8000 16
