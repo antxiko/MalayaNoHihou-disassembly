@@ -28,9 +28,9 @@ Sweeping the 128 KB (no <code>call</code>, no <code>jp</code>, no address as a w
 
 TOSEC dates the cartridge 1989, but the game itself says &ldquo;(C) 1988 PONY CANYON INC.&rdquo; on the title and in the credits.
 
-## 29 screens that cannot be built
+## 29 screens with objects past the table
 
-29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): the routine for those types would be anything. In our emulator the game hangs when entering several of them; that is why types 0x16 and 0x21, which only appear in those entries, have no GIF on the Characters and enemies page. The map shows their background.
+29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): for those types the game jumps wherever the word after the table says. Tested in openMSX (Sony HB-F900, <code>tools/lanza_salta.ps1</code>: jumping to each one like the secret selector and counting main-loop passes over 300 frames): 15 keep playing normally; 12 derail, with the CPU running inside the BIOS or through RAM variables; and 2 (b1:B495, BA3B) stall waiting for the frame. Our emulator does not follow those jumps into the BIOS, which is why types 0x16 and 0x21, which only appear in those entries, have no GIF on the Characters and enemies page. The map shows their background.
 
 ## The missing katakana
 

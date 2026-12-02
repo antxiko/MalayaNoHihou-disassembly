@@ -156,11 +156,15 @@ def curiosidades(i, img):
             "## 1988, no 1989", "",
             "TOSEC fecha el cartucho en 1989, pero el propio juego dice &laquo;(C) 1988 PONY CANYON INC.&raquo; en "
             "el t&iacute;tulo y en los cr&eacute;ditos.", "",
-            "## 29 pantallas que no se pueden montar", "",
+            "## 29 pantallas con objetos fuera de la tabla", "",
             "29 de las 508 entradas del mundo llevan objetos de tipos mayores que 0x6E, fuera de la tabla de 111 "
-            "rutinas (b0:5E18): la rutina de esos tipos ser&iacute;a cualquier cosa. En nuestro emulador, al entrar "
-            "en varias de ellas el juego se cuelga; por eso los tipos 0x16 y 0x21, que solo salen en esas entradas, "
-            "no tienen GIF en Personajes y enemigos. En el mapa salen con su fondo.", "",
+            "rutinas (b0:5E18): para esos tipos, el juego salta a lo que diga la palabra que hay detr&aacute;s de la "
+            "tabla. Probado en openMSX (Sony HB-F900, <code>tools/lanza_salta.ps1</code>: se salta a cada una como el "
+            "selector secreto y se cuentan las vueltas del bucle en 300 cuadros): 15 siguen jugando con normalidad; "
+            "12 se descarrilan, con el procesador ejecutando dentro de la BIOS o las variables de la RAM; y 2 "
+            "(b1:B495, BA3B) se quedan parados esperando el cuadro. Nuestro emulador no sigue esos saltos a la BIOS, "
+            "por eso los tipos 0x16 y 0x21, que solo salen en esas entradas, no tienen GIF en Personajes y enemigos. "
+            "En el mapa salen con su fondo.", "",
             "## El katakana que no est&aacute;", "",
             "La orden 0xF7 del texto cambia a katakana sumando 0x60 a la letra (b0:54CA), pero ah&iacute; la "
             "fuente no tiene katakana: tiene piezas de dibujo (el marco del marcador, iconos, cifras grandes y la "
@@ -198,11 +202,14 @@ def curiosidades(i, img):
         "## 1988, not 1989", "",
         "TOSEC dates the cartridge 1989, but the game itself says &ldquo;(C) 1988 PONY CANYON INC.&rdquo; on the "
         "title and in the credits.", "",
-        "## 29 screens that cannot be built", "",
-        "29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): the "
-        "routine for those types would be anything. In our emulator the game hangs when entering several of them; "
-        "that is why types 0x16 and 0x21, which only appear in those entries, have no GIF on the Characters and enemies page. The "
-        "map shows their background.", "",
+        "## 29 screens with objects past the table", "",
+        "29 of the 508 world entries carry object types above 0x6E, past the 111-routine table (b0:5E18): for those "
+        "types the game jumps wherever the word after the table says. Tested in openMSX (Sony HB-F900, "
+        "<code>tools/lanza_salta.ps1</code>: jumping to each one like the secret selector and counting main-loop "
+        "passes over 300 frames): 15 keep playing normally; 12 derail, with the CPU running inside the BIOS or "
+        "through RAM variables; and 2 (b1:B495, BA3B) stall waiting for the frame. Our emulator does not follow "
+        "those jumps into the BIOS, which is why types 0x16 and 0x21, which only appear in those entries, have no "
+        "GIF on the Characters and enemies page. The map shows their background.", "",
         "## The missing katakana", "",
         "Text command 0xF7 switches to katakana by adding 0x60 to the letter (b0:54CA), but there the font has no "
         "katakana: it holds drawing pieces (the marker frame, icons, big digits and the word ネックレス, "
