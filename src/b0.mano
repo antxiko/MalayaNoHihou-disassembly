@@ -401,9 +401,9 @@ L 0x58E6 siguiente_nibble El siguiente nibble de HL (alto, luego bajo; C bit 0 d
 L 0x58FA paleta_sin_fundido Pone la paleta sin oscurecer (si no esta fundiendo)
 L 0x5908 empieza_fundido Fundido de entrada: oscuridad 7 y cuenta 0xFF
 L 0x591B paleta_negra Los 16 colores a negro
-L 0x5930 aparece Fundido de negro a la paleta (8 pasos, uno cada 2 cuadros)
-L 0x5934 aparece_desde Fundido desde la oscuridad de 0xCD04
-L 0x594F desaparece Fundido a negro (8 pasos)
+L 0x5930 funde_a_negro Fundido de la paleta a negro: oscuridad de 0 a 7 (un paso cada 2 cuadros)
+L 0x5934 funde_a_negro_desde Fundido a negro desde la oscuridad de 0xCD04
+L 0x594F aparece Fundido de negro a la paleta: oscuridad de 7 a 0
 L 0x5965 sigue_fundido Un paso del fundido de entrada (cada 4 cuadros)
 L 0x598A paleta_12 Los 12 primeros colores con la oscuridad de 0xCD04
 L 0x598E paleta_16 Los 16 colores de 0xD002 con la oscuridad de 0xCD04
@@ -1228,7 +1228,7 @@ C 0x5DC0 sus atributos en la RAM
 C 0x5DCA los patrones del juego de dibujos
 C 0x5DCF su primer patron
 C 0x5DDD los colores
-C 0x7A25 la lista de colores del color 9 (b0:7CA5) cada 5 cuadros
+C 0x7A25 la lista de colores del color 9 (b0:7CA5) cada 5 cuadros; funde a negro
 C 0x7A51 el dibujo de b7:9000
 C 0x7A54 el marco
 C 0x7A57 copia la pantalla a la pagina 1 (0x100)

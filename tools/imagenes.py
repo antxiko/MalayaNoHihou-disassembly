@@ -33,8 +33,8 @@ def pantallas():
         g.mem[0xCC8E] = e["dir"] & 255
         g.mem[0xCC8F] = e["dir"] >> 8
         try:
-            g.rutina(0x55C4)
-            g.rutina(0x5934)                        # aparece: la paleta sin oscuridad
+            g.rutina_con_cuadros(0x55C4)
+            g.rutina_con_cuadros(0x594F)                        # aparece: la paleta sin oscuridad
         except Exception as ex:                    # noqa: BLE001
             print("b1:%04X %s" % (e["dir"], ex))
             continue

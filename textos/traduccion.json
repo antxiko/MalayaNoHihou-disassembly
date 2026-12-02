@@ -1,0 +1,286 @@
+{
+ "01": [
+  "¡Bienvenido a la ciudad maldita...! En este pueblo tan tranquilo, sin saber cómo, se han instalado los monstruos. Te lo ruego: ve a ver al jefe del pueblo.",
+  "Welcome to the cursed town... Somehow, monsters have settled in this peaceful village. Please, go and see the village elder."
+ ],
+ "02": [
+  "¿Buscas el tesoro de la leyenda? Yo no sé mucho, pero el viejo del pueblo de al lado quizá sepa algo.",
+  "Looking for the legendary treasure? I don't know much, but the old man in the next town might know something."
+ ],
+ "03": [
+  "En los pasadizos de la cueva hay una puerta cerrada con llave. Si te vas de viaje, llévate llaves.",
+  "In the cave's passages there is a locked door. If you set out on a journey, take keys with you."
+ ],
+ "05": [
+  "Soy el jefe de este pueblo. Viajero: con esta espada mágica destruye a los monstruos malvados y devuelve la paz al pueblo.",
+  "I am the elder of this village. Traveller: with this magic sword, destroy the evil monsters and bring peace back to the village."
+ ],
+ "06": [
+  "El bosque de más allá está lleno de criaturas malvadas.",
+  "The forest ahead is full of evil creatures."
+ ],
+ "07": [
+  "Pásate por el sótano: puede que haya algo útil.",
+  "Drop by the basement: there may be something useful."
+ ],
+ "08": [
+  "El sello de esta entrada lo guardan 3 estatuas de piedra. Si no las destruyes, ¡no podrás romper el sello!",
+  "The seal on this entrance is guarded by 3 stone statues. Unless you destroy them, you cannot break the seal!"
+ ],
+ "09": [
+  "¿Has encontrado el tesoro? ¡Ah, ya sé! Te doy unas bombas: te serán útiles.",
+  "Found the treasure yet? Oh, I know! I'll give you some bombs: they'll come in handy."
+ ],
+ "0A": [
+  "Hace poco, cavando en el suelo, salió esto. Quizá haya cosas enterradas en muchos sitios.",
+  "The other day, digging in the ground, this turned up. Maybe things are buried all over the place."
+ ],
+ "0C": [
+  "La puerta de roca se abre con este cristal. Si lo necesitas, llévatelo.",
+  "The rock door opens with this crystal. Take it if you need it."
+ ],
+ "0D": [
+  "¿El tesoro de la leyenda? Será el tesoro de Malaya. En la cima de la montaña más alta hay un gran templo maldito: tiene que estar en algún sitio de dentro.",
+  "The legendary treasure? That must be the treasure of Malaya. On top of the towering mountain there is a great cursed temple: it must be somewhere inside."
+ ],
+ "0E": [
+  "¡Eh! Nos volvemos a ver. ¿Tú también buscas el tesoro de Malaya?",
+  "Hey! We meet again. Are you after the treasure of Malaya too?"
+ ],
+ "0F": [
+  "En el acantilado sin salida tiene que haber un pasadizo escondido. Prueba con una bomba.",
+  "There should be a hidden passage in the dead-end cliff. Try a bomb."
+ ],
+ "10": [
+  "¡Oh! ¡Bien has dado con este sitio! Te daré algo bueno de recuerdo: llévatelo.",
+  "Oh! Well done finding this place! I'll give you something nice to remember it by: take it."
+ ],
+ "11": [
+  "Saliendo de este pueblo hay un lago. He oído que debajo hay una cueva enorme.",
+  "Past this town there is a lake. I've heard there is a huge cave beneath it."
+ ],
+ "12": [
+  "He oído que hay una vieja hechicera que mueve el lago a su antojo, pero yo nunca la he visto.",
+  "I've heard of an old sorceress who controls the lake at will, but I've never met her."
+ ],
+ "13": [
+  "Bienvenido a la ciudad en ruinas. Este pueblo también fue tranquilo antaño.",
+  "Welcome to the ruined town. This town, too, was peaceful once."
+ ],
+ "14": [
+  "Para llegar al gran templo hay que romper el sello de la entrada y conseguir el cristal de la puerta.",
+  "To reach the great temple you must break the entrance seal and obtain the door crystal."
+ ],
+ "15": [
+  "Vaya, ¿vas en busca del tesoro de Malaya? Si lo encuentras, ¿me darías un poco?",
+  "Oh, off to find the treasure of Malaya? If you find it, would you share some with me?"
+ ],
+ "16": [
+  "En este pueblo hay un hechicero que comercia con magia de pacotilla. Ten cuidado.",
+  "In this town there is a wizard who peddles bogus magic. Be careful."
+ ],
+ "17": [
+  "Por miedo a los monstruos vivo así, escondido bajo tierra.",
+  "I live like this, hidden underground, for fear of the monsters."
+ ],
+ "18": [
+  "Busco a la hechicera que mueve el lago, pero parece que aquí tampoco está.",
+  "I'm looking for the sorceress who controls the lake, but it seems she isn't here either."
+ ],
+ "19": [
+  "Lo del sello no lo sé, pero el cristal de la puerta, creo, lo tiene la vieja del pueblo de al lado.",
+  "I don't know about the seal, but I believe the old woman in the next town has the door crystal."
+ ],
+ "1A": [
+  "¡Eh! ¡No me apagues la luz del cuarto sin permiso! Por cierto, la del sótano también se quedó encendida: ya que vas, ¿me la apagas?",
+  "Hey! Don't switch off my room light without asking! By the way, I left the basement light on too: could you switch it off while you're at it?"
+ ],
+ "1B": [
+  "La entrada al gran templo, como ves, está cerrada... He oído que bajo la montaña hay unas estatuas que guardan el sello. Si consigues romperlas, se abrirá el camino.",
+  "The entrance to the great temple, as you see, is sealed... I've heard that under the mountain there are statues that hold the seal. If you can destroy them, the way will open."
+ ],
+ "1C": [
+  "He venido porque oí que las estatuas que guardan el sello de la entrada al gran templo duermen en lo más hondo del subsuelo de por aquí.",
+  "I came because I heard that the statues holding the seal of the great temple's entrance sleep deep underground around here."
+ ],
+ "1D": [
+  "¡Por fin se ha abierto la entrada al gran templo!",
+  "At last the entrance to the great temple has opened!"
+ ],
+ "1E": [
+  "¿Te empeñas en ir bajo el lago?",
+  "Are you set on going beneath the lake?"
+ ],
+ "1F": [
+  "Me habré equivocado...",
+  "I must have been mistaken..."
+ ],
+ "20": [
+  "Está bien: con mi magia romperé el sello...",
+  "Very well: with my magic I shall break the seal..."
+ ],
+ "21": [
+  "El sello hacia el subsuelo está roto. Ve al lago.",
+  "The seal to the underground is broken. Go to the lake."
+ ],
+ "22": [
+  "¡Héroe, bien has llegado hasta aquí! En honor a tu valor, te devolveré las fuerzas.",
+  "Hero, well done coming this far! In honour of your courage, I shall restore your strength."
+ ],
+ "23": [
+  "Es la última batalla: ve con cuidado.",
+  "This is the final battle: take care."
+ ],
+ "24": [
+  "Si me das 10 de oro, te cuento algo bueno. ¿Pagas?",
+  "Give me 10 gold and I'll tell you something good. Will you pay?"
+ ],
+ "25": [
+  "No es gran cosa: no te obligo.",
+  "It's nothing much, so I won't force you."
+ ],
+ "26": [
+  "Con tan poco oro no te lo puedo contar.",
+  "I can't tell you for that little gold."
+ ],
+ "27": [
+  "Pues mira: a la vieja de al lado le dan pánico los sitios oscuros.",
+  "Here's the thing: the old woman next door can't stand dark places."
+ ],
+ "28": [
+  "Soy la hechicera que mueve el lago. Si me das 20 de oro, haré salir a la superficie la entrada al subsuelo. ¿Pagas?",
+  "I am the sorceress who controls the lake. For 20 gold I'll make the entrance to the underground rise up. Will you pay?"
+ ],
+ "2A": [
+  "¡Tacaño!",
+  "Cheapskate!"
+ ],
+ "2B": [
+  "Pe... perdón, me ha salido mal...",
+  "S... sorry, it didn't work..."
+ ],
+ "2C": [
+  "¡Lo conseguí! ¡Ve al lago ahora mismo!",
+  "Success! Head to the lake right now!"
+ ],
+ "2D": [
+  "¡Allá va! ¡Ea!",
+  "Here goes! Hah!"
+ ],
+ "2E": [
+  "Soy el comerciante de este pueblo. Vendo 10 bombas por 20 de oro. ¿Las compras?",
+  "I am this town's merchant. I sell 10 bombs for 20 gold. Will you buy them?"
+ ],
+ "2F": [
+  "Cliente, no le llega el oro.",
+  "You don't have enough gold, sir."
+ ],
+ "30": [
+  "¡Muchas gracias!",
+  "Thank you very much!"
+ ],
+ "31": [
+  "No puede llevar tantas.",
+  "You can't carry that many."
+ ],
+ "32": [
+  "¿Una llave hecha a mano? 30 de oro cada una. ¿Me la compra?",
+  "How about a handmade key? 30 gold each. Will you buy one?"
+ ],
+ "33": [
+  "No le llega el oro.",
+  "You don't have enough gold."
+ ],
+ "34": [
+  "¡Muchas gracias!",
+  "Thank you very much!"
+ ],
+ "35": [
+  "Con mi magia te devolveré las fuerzas, pero ¡cuesta 40 de oro! ¿Pagas?",
+  "My magic will restore your strength, but it costs 40 gold! Will you pay?"
+ ],
+ "36": [
+  "No te llega el oro.",
+  "You don't have enough gold."
+ ],
+ "37": [
+  "Si no quieres, no te obligo.",
+  "If you don't want to, I won't force you."
+ ],
+ "38": [
+  "Si te hieren, vuelve cuando quieras.",
+  "If you get hurt, come back any time."
+ ],
+ "39": [
+  "Sí / No",
+  "Yes / No"
+ ],
+ "3A": [
+  "No tienes llave: no se puede abrir.",
+  "You have no key, so it can't be opened."
+ ],
+ "3B": [
+  "La puerta está cerrada con llave. ¿Usas una?",
+  "The door is locked. Use a key?"
+ ],
+ "3C": [
+  "-- CONTRASEÑA --",
+  "-- PASSWORD --"
+ ],
+ "3D": [
+  "¡CLEAR!",
+  "CLEAR!"
+ ],
+ "3E": [
+  "STAGE (fase)",
+  "STAGE"
+ ],
+ "46": [
+  "El héroe, en busca del tesoro de la leyenda, llegó a un pequeño pueblo. Pero lo que allí le esperaba...",
+  "The hero, seeking the legendary treasure, arrived at a small town. But what awaited him there..."
+ ],
+ "47": [
+  "El héroe, malherido, murió sin llegar al tesoro de la leyenda...",
+  "Mortally wounded, the hero perished without ever reaching the legendary treasure..."
+ ],
+ "48": [
+  "W (el selector secreto de pantallas)",
+  "W (the secret screen selector)"
+ ],
+ "49": [
+  "El alfabeto de la contraseña: ◎, 1-9 y A-U (32 letras)",
+  "The password alphabet: ◎, 1-9 and A-U (32 letters)"
+ ],
+ "4B": [
+  "Introduce la contraseña",
+  "Enter the password"
+ ],
+ "4C": [
+  "Corrige la contraseña",
+  "Correct the password"
+ ],
+ "4D": [
+  "La contraseña no es correcta",
+  "The password is wrong"
+ ],
+ "59": [
+  "¡Tú! ¿Quién eres? Más allá está la sala de nuestro señor demonio: ¡pase lo que pase, no te dejaré pasar!",
+  "You! Who are you?! Beyond here lies the chamber of our demon lord: whatever happens, I shall not let you through!"
+ ],
+ "5A": [
+  "¡Vaya! Parece que bajo el suelo hay algo...",
+  "Oh! There seems to be something under the ground..."
+ ],
+ "5B": [
+  "Parece que se me han adelantado... Pero acabar con ese señor demonio... ¡qué sorpresa! ¿Qué vas a hacer ahora? Yo me vuelvo de viaje en busca de otro tesoro que duerma en algún lugar. ¡Ojalá nos volvamos a ver!",
+  "Looks like someone beat me to it... But to think you defeated that demon lord... what a surprise! What will you do now? I'm off on another journey, after some other treasure sleeping somewhere. Hope we meet again!"
+ ],
+ "final": [
+  "El héroe consiguió destruir a los monstruos malvados que dominaban el tesoro de Malaya. Al abrir el viejo cofre, dentro rebosaban las riquezas. Pero el héroe tomó de entre ellas un pequeño collar sin adornos y se marchó... Así, a los pueblos y aldeas de esta región volvieron los días de paz, y el tesoro de Malaya quedó sumido en un profundo sueño en lo más hondo de la tierra. Y el héroe partió por un camino sin fin en busca de nuevas riquezas...",
+  "The hero succeeded in destroying the evil monsters that ruled over the treasure of Malaya. When he opened the old chest, it was overflowing with riches. But from among them the hero took only a small, plain necklace, and left... And so peaceful days returned to the towns and villages of this land, and the treasure of Malaya fell into a deep sleep far beneath the earth. And the hero set off on an endless road in search of new treasures..."
+ ],
+ "creditos": [
+  "PRODUCER Masa Hirano, Seiichi Nakajima / PROGRAMMER Makoto Ichinoseki / SCENARIO Makoto Ichinoseki, Tony Arimoto / ENEMY CHARACTER DESIGN Hiroshi Ino / GRAPHIC DESIGN Makoto Ichinoseki / MUSIC COMPOSER Takeshi Yasuda / PROMOTER Mutsuko Arata / DIRECTOR Kazuhiko Arimoto / (C) 1988 Pony Canyon",
+  "PRODUCER Masa Hirano, Seiichi Nakajima / PROGRAMMER Makoto Ichinoseki / SCENARIO Makoto Ichinoseki, Tony Arimoto / ENEMY CHARACTER DESIGN Hiroshi Ino / GRAPHIC DESIGN Makoto Ichinoseki / MUSIC COMPOSER Takeshi Yasuda / PROMOTER Mutsuko Arata / DIRECTOR Kazuhiko Arimoto / (C) 1988 Pony Canyon"
+ ]
+}

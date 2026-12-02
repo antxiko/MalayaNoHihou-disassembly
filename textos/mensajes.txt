@@ -377,3 +377,39 @@ PASSWORD
 [pausa]しかし、あの まおうを たおしてしまうとは
 [cursor]おどろきの ひとことだよ[pausa][pausa][vuelve+borra]これから どうするつもりだい?[pausa][pausa][vuelve+borra]おれは また どこかにねむる[vuelve+borra]ひほうを もとめて たびにでるよ[pausa][pausa][vuelve+borra]また どこかで あえるのを[vuelve+borra]たのしみに してるぜ!
 
+== el final  b7:A600
+[ruido+espera]ゆうしゃは マラヤのひほうを しはいしていた
+[ruido+espera]じゃあくなまものを ほろぼすことに せいこうした
+[ruido+espera]ふるびた たからのはこをあけると なかには
+[ruido+espera]あふれんばかりの ざいほうが みちあふれていた
+[ruido+espera]しかし ゆうしゃは ざいほうのなかから
+[ruido+espera]かざりけのない ちいさな[dibujo]{3B}{3C}{3D}{3E}{3F}[/dibujo]を てにとると
+[ruido+espera]そのばを あとにした...
+[ruido+espera]かくして このちほうの まちやむらにも
+[ruido+espera]ふたたび へいわなひびが おとずれ
+[ruido+espera]マラヤのひほうも ちていのおくふかくで
+[ruido+espera]ふかいねむりに ついた
+[ruido+espera]そして ゆうしゃも あらたなざいほうを もとめて
+[ruido+espera]はてしない たびじに ついた...
+[ruido+espera]STAFF
+[ruido+espera]PRODUCER
+[ruido+espera]MASA_HIRANO
+[ruido+espera]SEIICHI_NAKAJIMA
+[ruido+espera]PROGRAMMER
+[ruido+espera]MAKOTO_ICHINOSEKI
+[ruido+espera]SCENARIO
+[ruido+espera]MAKOTO ICHINOSEKI
+[ruido+espera]TONY ARIMOTO
+[ruido+espera]ENEMY CHARACTER DESIGN
+[ruido+espera]HIROSHI INO
+[ruido+espera]GRAPHIC DESIGN
+[ruido+espera]MAKOTO ICHINOSEKI
+[ruido+espera]MUSIC_COMPOSER
+[ruido+espera]TAKESHI_YASUDA
+[ruido+espera]PROMOTER
+[ruido+espera]MUTSUKO_ARATA
+[ruido+espera]DIRECTOR
+[ruido+espera]KAZUHIKO ARIMOTO
+[ruido+espera]COPYRIGHT (C) 1988 BY
+[ruido+espera]__PONY CANYON INC.
+

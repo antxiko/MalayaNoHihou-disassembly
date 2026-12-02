@@ -94,12 +94,27 @@ def texto(bs):
     return "".join(s)
 
 
+def final():
+    """Las cadenas del texto del final (b7:A600-A87F, dos partes acabadas en 0xEF): [(direccion, texto)]."""
+    t = F.tramo(7, 0xA600, 0x280)
+    out, a = [], 0
+    while a < len(t):
+        j = t.index(0, a) if 0 in t[a:] else len(t)
+        if j > a:
+            out.append((0xA600 + a, texto(t[a:j].replace(bytes([0xEF]), b""))))
+        a = j + 1
+    return out
+
+
 def main():
     os.makedirs(os.path.join(RAIZ, "textos"), exist_ok=True)
     with open(os.path.join(RAIZ, "textos", "mensajes.txt"), "w", encoding="utf-8", newline="\n") as f:
         for n, (a, bs) in enumerate(mensajes()):
             f.write("== 0x%02X  b7:%04X\n%s\n\n" % (n, a, texto(bs)))
-    print("%d mensajes" % CUANTOS)
+        f.write("== el final  b7:A600\n")
+        for a, s in final():
+            f.write("%s\n" % s)
+    print("%d mensajes y el final" % CUANTOS)
 
 
 if __name__ == "__main__":

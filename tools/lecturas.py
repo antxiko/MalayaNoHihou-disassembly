@@ -30,12 +30,12 @@ def mide():
         g.mem[0xCC8E] = e["dir"] & 255
         g.mem[0xCC8F] = e["dir"] >> 8
         try:
-            g.rutina(0x55C4)
+            g.rutina_con_cuadros(0x55C4)
         except Exception:
             pass
     for m in range(93):
         try:
-            g.rutina(0x51CF, l=m, d=2, e=3)
+            g.rutina_con_cuadros(0x51CF, l=m, d=2, e=3)
         except Exception:
             pass
     for c in range(16):

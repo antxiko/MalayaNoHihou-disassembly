@@ -60,6 +60,28 @@ class Malaya(Partida):
         self.llama(pc, **regs)
         self.pc, self.sp, self.iff = guarda
 
+    VUELTA = 0xE700            # `jr $` en RAM libre (la pila del juego empieza en 0xE470 y baja)
+
+    def rutina_con_cuadros(self, pc, tope=3000, **regs):
+        """Llama a una rutina dejando correr los cuadros y la interrupcion (las que esperan al cuadro, b0:44B4):
+        vuelve a un `jr $` en 0xE700 y se para ahi; despues el juego sigue donde estaba."""
+        guarda = (self.pc, self.sp, self.iff)
+        self.mem[self.VUELTA] = 0x18
+        self.mem[self.VUELTA + 1] = 0xFE
+        for k, x in regs.items():
+            setattr(self, k, x)
+        self.sp = (self.sp - 2) & 0xFFFF
+        self._escribir16(self.sp, self.VUELTA)
+        self.pc = pc
+        self.iff = True
+        for _ in range(tope):
+            self.cuadros(1)
+            if self.pc == self.VUELTA:
+                break
+        else:
+            raise RuntimeError("la rutina 0x%04X no vuelve en %d cuadros" % (pc, tope))
+        self.pc, self.sp, self.iff = guarda
+
 
 def cobertura(n, salida=None):
     import time
