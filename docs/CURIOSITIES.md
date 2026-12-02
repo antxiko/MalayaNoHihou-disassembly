@@ -16,6 +16,14 @@ The packed screens start with 4 bytes the game never reads: b6:8000 says 370 scr
 
 There is code behind conditions that never change: <code>ld a,1 / or a</code> and a jump never taken (b0:4215) guard an exit that hands the machine back to the BIOS and jumps to 0xC003 (b0:4004); two routines that would copy 0x1900 bytes between 0xC000 and page 0 with RAM instead of the BIOS (b0:451A, 452B) return straight away. It smells of a version that saved or loaded something, built with fixed flags.
 
+## ESC to quit, disabled
+
+In the main loop, behind <code>ld a,1 / or a</code>, there is a <code>call z</code> to the ESC check (b0:4218) and a <code>jp c</code> to the exit at b0:4004: ESC would have quit the game. OR clears both Z and CF, so the key is never read and the game never quits.
+
+## Code nobody calls
+
+Sweeping the 128 KB (no <code>call</code>, no <code>jp</code>, no address as a word) and measured by playing: a VDP command written register by register (b0:4F73), writing and reading VRAM blocks (b0:5098, 50DF), three key entries (b0:7A0B), two button waits (b0:796E, 7975), several entries of the VDP command library (b0:4EFF-4F10) and, in bank 1, finding a free object (b1:8576), checking which way the hero is heading (b1:8606) and a Y path step (b1:865C). They are in the listing with the reason (<code>src/b0.entries</code>, <code>b1.entries</code>).
+
 ## 1988, not 1989
 
 TOSEC dates the cartridge 1989, but the game itself says &ldquo;(C) 1988 PONY CANYON INC.&rdquo; on the title and in the credits.

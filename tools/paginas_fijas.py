@@ -141,6 +141,18 @@ def curiosidades(i, img):
             "a 0xC003 (b0:4004); dos rutinas que copiar&iacute;an 0x1900 bytes entre 0xC000 y la p&aacute;gina 0 "
             "con la RAM puesta en lugar de la BIOS (b0:451A, 452B) salen nada m&aacute;s entrar. Huele a una "
             "versi&oacute;n que guardaba o cargaba algo, compilada con banderas fijas.", "",
+            "## ESC para salir, desactivado", "",
+            "En el bucle, detr&aacute;s de <code>ld a,1 / or a</code>, hay un <code>call z</code> a la lectura de "
+            "ESC (b0:4218) y un <code>jp c</code> a la salida de b0:4004: con ESC se habr&iacute;a salido del juego. "
+            "OR deja Z y CF a cero, as&iacute; que ni se lee la tecla ni se sale.", "",
+            "## C&oacute;digo que nadie llama", "",
+            "Barridos los 128 KB (ni <code>call</code>, ni <code>jp</code>, ni la direcci&oacute;n como palabra) "
+            "y medido jugando: una orden del VDP escrita a mano registro a registro (b0:4F73), escribir y leer "
+            "bloques de la VRAM (b0:5098, 50DF), tres entradas de teclas (b0:7A0B), dos esperas de bot&oacute;n "
+            "(b0:796E, 7975), varias entradas de la biblioteca de &oacute;rdenes del VDP (b0:4EFF-4F10) y, en el "
+            "banco 1, buscar un objeto libre (b1:8576), mirar hacia d&oacute;nde va el h&eacute;roe (b1:8606) y "
+            "un paso de recorrido en Y (b1:865C). Est&aacute;n en el listado con su porqu&eacute; "
+            "(<code>src/b0.entries</code>, <code>b1.entries</code>).", "",
             "## 1988, no 1989", "",
             "TOSEC fecha el cartucho en 1989, pero el propio juego dice &laquo;(C) 1988 PONY CANYON INC.&raquo; en "
             "el t&iacute;tulo y en los cr&eacute;ditos.", "",
@@ -172,6 +184,17 @@ def curiosidades(i, img):
         "routines that would copy 0x1900 bytes between 0xC000 and page 0 with RAM instead of the BIOS (b0:451A, "
         "452B) return straight away. It smells of a version that saved or loaded something, built with fixed "
         "flags.", "",
+        "## ESC to quit, disabled", "",
+        "In the main loop, behind <code>ld a,1 / or a</code>, there is a <code>call z</code> to the ESC check "
+        "(b0:4218) and a <code>jp c</code> to the exit at b0:4004: ESC would have quit the game. OR clears both Z "
+        "and CF, so the key is never read and the game never quits.", "",
+        "## Code nobody calls", "",
+        "Sweeping the 128 KB (no <code>call</code>, no <code>jp</code>, no address as a word) and measured by "
+        "playing: a VDP command written register by register (b0:4F73), writing and reading VRAM blocks "
+        "(b0:5098, 50DF), three key entries (b0:7A0B), two button waits (b0:796E, 7975), several entries of the "
+        "VDP command library (b0:4EFF-4F10) and, in bank 1, finding a free object (b1:8576), checking which way the "
+        "hero is heading (b1:8606) and a Y path step (b1:865C). They are in the listing with the reason "
+        "(<code>src/b0.entries</code>, <code>b1.entries</code>).", "",
         "## 1988, not 1989", "",
         "TOSEC dates the cartridge 1989, but the game itself says &ldquo;(C) 1988 PONY CANYON INC.&rdquo; on the "
         "title and in the credits.", "",

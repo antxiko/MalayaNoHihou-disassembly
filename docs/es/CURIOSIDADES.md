@@ -16,6 +16,14 @@ Las pantallas comprimidas empiezan con 4 bytes que el juego no lee: b6:8000 dice
 
 Hay c&oacute;digo detr&aacute;s de condiciones que nunca cambian: <code>ld a,1 / or a</code> y un salto que nunca se toma (b0:4215) protege una salida que devuelve la m&aacute;quina a la BIOS y salta a 0xC003 (b0:4004); dos rutinas que copiar&iacute;an 0x1900 bytes entre 0xC000 y la p&aacute;gina 0 con la RAM puesta en lugar de la BIOS (b0:451A, 452B) salen nada m&aacute;s entrar. Huele a una versi&oacute;n que guardaba o cargaba algo, compilada con banderas fijas.
 
+## ESC para salir, desactivado
+
+En el bucle, detr&aacute;s de <code>ld a,1 / or a</code>, hay un <code>call z</code> a la lectura de ESC (b0:4218) y un <code>jp c</code> a la salida de b0:4004: con ESC se habr&iacute;a salido del juego. OR deja Z y CF a cero, as&iacute; que ni se lee la tecla ni se sale.
+
+## C&oacute;digo que nadie llama
+
+Barridos los 128 KB (ni <code>call</code>, ni <code>jp</code>, ni la direcci&oacute;n como palabra) y medido jugando: una orden del VDP escrita a mano registro a registro (b0:4F73), escribir y leer bloques de la VRAM (b0:5098, 50DF), tres entradas de teclas (b0:7A0B), dos esperas de bot&oacute;n (b0:796E, 7975), varias entradas de la biblioteca de &oacute;rdenes del VDP (b0:4EFF-4F10) y, en el banco 1, buscar un objeto libre (b1:8576), mirar hacia d&oacute;nde va el h&eacute;roe (b1:8606) y un paso de recorrido en Y (b1:865C). Est&aacute;n en el listado con su porqu&eacute; (<code>src/b0.entries</code>, <code>b1.entries</code>).
+
 ## 1988, no 1989
 
 TOSEC fecha el cartucho en 1989, pero el propio juego dice &laquo;(C) 1988 PONY CANYON INC.&raquo; en el t&iacute;tulo y en los cr&eacute;ditos.

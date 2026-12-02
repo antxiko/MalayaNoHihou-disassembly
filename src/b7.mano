@@ -14,3 +14,5 @@ D 0xBFA1 0xC000 restos_BFA1 95 bytes de pantallas viejas detras del final que di
 F 0x8000 16
 F 0xA400 12
 F 0xA300 16
+D 0xB5FF 0xB600 byte_suelto Un byte (0x98) detras del ultimo mensaje: entra en la copia fija de 0x180 bytes del mensaje 0x5B (b0:6367) pero no se usa
+D 0xB600 0xB604 cabecera_pantallas_2 Cabecera del editor que el juego no usa (solo la arrastra la copia del mensaje 0x5B): 0x0030 = 48 pantallas, fin 0x89A1 (contado desde 0x8004)

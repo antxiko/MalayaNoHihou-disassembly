@@ -939,16 +939,18 @@ DATA_mensajes:
 	defb 0a6h,0edh,0c0h,0c9h,0bch,0d0h,0c6h,020h,0bch,0c3h,0d9h,0beh,0deh,021h,000h	; b5f0  ....... .....!.
 
 ; ----------------------------------------------------------------------
-; DATOS byte_suelto: Un byte (0x98) detras del ultimo mensaje que nadie lee
+; DATOS byte_suelto: Un byte (0x98) detras del ultimo mensaje: entra en la
+;   copia fija de 0x180 bytes del mensaje 0x5B (b0:6367) pero no se usa
 ;   0xb5ff..0xb600  (1 bytes)
-DATA_byte_suelto:
+DATA_B5FF:
 	defb 098h	; b5ff
 
 ; ----------------------------------------------------------------------
-; DATOS cabecera_pantallas_2: Cabecera del editor que el juego no lee: 0x0030
-;   = 48 pantallas, fin 0x89A1 (contado desde 0x8004)
+; DATOS cabecera_pantallas_2: Cabecera del editor que el juego no usa (solo la
+;   arrastra la copia del mensaje 0x5B): 0x0030 = 48 pantallas, fin 0x89A1
+;   (contado desde 0x8004)
 ;   0xb600..0xb604  (4 bytes)
-DATA_cabecera_pantallas_2:
+DATA_B600:
 	defb 030h,000h,0a1h,089h	; b600
 
 ; ----------------------------------------------------------------------
